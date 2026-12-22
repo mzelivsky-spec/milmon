@@ -1,7 +1,7 @@
 'use strict';
 let WORLD=WORLDS.world;const VW=480,VH=320,T=28,Z=3;
 const cv0=document.createElement('canvas');cv0.width=VW;cv0.height=VH;const g=cv0.getContext('2d');
-const IMG={},FILES=['objects','mons','icons','chars','fx','battle','balls','font','fonts','lab','center','gym','gym2','gym3','h1','h2','cave','temple','stones','items'];
+const IMG={},FILES=['objects','mons','icons','chars','fx','battle','balls','font','fonts','lab','center','gym','gym2','gym3','h1','h2','cave','temple','stones','items','deco','gym4','gym5','gym6','krater','kolo'];
 // země regionů se načítají až když jsou potřeba (šetří paměť telefonu)
 const GN={world:'ground',w1:'g1_',w2:'g2_'},GL={};
 function loadImg(f){if(IMG[f])return Promise.resolve();return GL[f]||(GL[f]=new Promise((res,rej)=>{const i=new Image();i.onload=()=>{IMG[f]=i;delete GL[f];res();};i.onerror=()=>{delete GL[f];rej(f);};i.src='assets/'+f+'.png';}));}
@@ -39,11 +39,12 @@ const ui={msg:null,menu:null},anims=[];
 function anim(ms,fn){return new Promise(res=>anims.push({ms,fn,t:0,res}));}
 const wait=ms=>anim(ms,()=>{});
 const MW=()=>mode=='battle'?440:434;
-function say(t,o){t=femT(t);return new Promise(res=>{const L=wrap(t,MW()),p=[],n=mode=='battle'?3:3;for(let i=0;i<L.length;i+=n)p.push(L.slice(i,i+n));ui.msg=Object.assign({p,i:0,n:0,res},o||{});});}
-function show(t){t=femT(t);const w=mode=='battle'?200:MW();ui.msg={p:[wrap(t,w).slice(0,3)],i:0,n:1e9,res:null};}
+const voc=n=>{if(/[aA]$/.test(n))return n.slice(0,-1)+'o';if(/[ei]e?$|[íýéoóuúy]$/i.test(n))return n;if(/ek$/.test(n)&&n.length>3)return n.slice(0,-2)+'ku';if(/el$/.test(n)&&/(Pav|Kar)el$/.test(n))return n.slice(0,-2)+'le';if(/tr$/.test(n))return n.slice(0,-1)+'ře';if(/[kgh]$|ch$/.test(n))return n+'u';if(/[šžčřjcďťň]$/.test(n))return n+'i';return n+'e';},nameT=t=>String(t).split('\u0001').map((s,i)=>i&1||!G||!G.name||G.name=='Milan'?s:s.replace(/Milane/g,voc(G.name)).replace(/Milan(?![a-zěščřžýáíéúů])/g,G.name)).join('');
+function say(t,o){t=nameT(femT(t));return new Promise(res=>{const L=wrap(t,MW()),p=[],n=mode=='battle'?3:3;for(let i=0;i<L.length;i+=n)p.push(L.slice(i,i+n));ui.msg=Object.assign({p,i:0,n:0,res},o||{});});}
+function show(t){t=nameT(femT(t));const w=mode=='battle'?200:MW();ui.msg={p:[wrap(t,w).slice(0,3)],i:0,n:1e9,res:null};}
 function choose(items,o){return new Promise(res=>{ui.menu=Object.assign({items,i:0,top:0,x:300,y:8,w:172,cols:1,rows:Math.min(items.length,8),cancel:true,res},o||{});if(ui.menu.i>=ui.menu.rows)ui.menu.top=ui.menu.i-ui.menu.rows+1;});}
 async function yes(q){show(q);const i=await choose(['Ano','Ne'],{x:380,y:172,w:90});ui.msg=null;return i==0;}
-async function run(f){busy++;try{await f();}catch(e){console.error(e);}finally{busy--;if(!busy)ui.msg=null;}}
+async function run(f){if(!busy&&G&&G.party&&G.party.length&&mode=='world'&&performance.now()-savAt>1500)autoSave(1);busy++;try{await f();}catch(e){console.error(e);}finally{busy--;if(!busy)ui.msg=null;}}
 async function fadeTo(a,ms,c){fadeC=c||'10,12,24';const f=fade;await anim(ms||260,t=>{fade=f+(a-f)*t;});}
 function drawMsg(){const m=ui.msg;if(!m)return;const bt=mode=='battle';const L=m.p[m.i];let n=m.n;let x,y,c,sh;if(bt){x=22;y=247;c='#f8f8f8';sh='#685870';}else{win(8,234,464,80);x=24;y=242;c='#303848';sh='#d0d4e0';}
  L.forEach((l,i)=>{if(n>0)txt(l.slice(0,Math.floor(n)),x,y+i*21,c,{sh});n-=l.length;});
@@ -66,7 +67,7 @@ function part(o){parts.push(Object.assign({x:0,y:0,vx:0,vy:0,g:0,l:30,t:0,c:'#ff
 function stepParts(){for(const p of parts){p.t++;p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;}parts=parts.filter(p=>p.t<p.l);}
 function drawParts(){for(const p of parts){const s=p.shr?Math.max(1,p.s*(1-p.t/p.l)):p.s;if(p.star){const k=Math.round(p.s*(1-Math.abs(p.t/p.l*2-1)));r(p.x-k,p.y,k*2+1,1,p.c);r(p.x,p.y-k,1,k*2+1,p.c);if(k>2)r(p.x-1,p.y-1,3,3,'#fff');}else if(p.leaf){const f=(p.t>>2)&3;r(p.x,p.y,f&1?4:2,f&1?2:4,p.c);r(p.x+1,p.y+1,1,1,'rgba(255,255,255,.4)');}else if(p.ring){g.strokeStyle=p.c;g.lineWidth=1;g.beginPath();g.arc(Math.round(p.x),Math.round(p.y),p.s,0,7);g.stroke();}else r(p.x,p.y,s,s,p.c);}}
 /* ---------- pouto ---------- */
-const bond=m=>m.bo==null?40:m.bo,hearts=m=>clamp(Math.floor(bond(m)/50),0,5),addBo=(m,n)=>{m.bo=clamp(bond(m)+n,0,255);};
+const bond=m=>m.bo==null?40:m.bo,hearts=m=>clamp(Math.floor(bond(m)/50),0,5),addBo=(m,n)=>{if(n>0&&(dev('pouto')||(evNow()||{}).k=='valentyn'))n*=2;m.bo=clamp(bond(m)+n,0,255);};
 function heart(x,y,c,s){s=s||1;['.##.##.','#######','#######','.#####.','..###..','...#...'].forEach((l,j)=>[...l].forEach((q,i)=>{if(q=='#')r(x+i*s,y+j*s,s,s,c);}));}
 function drawHearts(m,x,y){const n=hearts(m);for(let i=0;i<5;i++)heart(x+i*13,y,i<n?'#f05878':'rgba(40,40,60,.25)',1.5);}
 /* ---------- pravidla ---------- */

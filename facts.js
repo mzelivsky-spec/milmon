@@ -30,4 +30,9 @@ const FACT=[
 'Umí přesně jeden povel: ne.','Květy na ocase mu opadají, jen když ho někdo okřikne. Tak ho neokřikuj.','Sluneční ocas mu funguje i jako topení. V zimě se o něj perou všichni.','Jednou si lehl na cestu a cesta se od té doby jmenuje Zatáčka.','Šála z polární záře hřeje, i když v ní nic není.',
 'Kvítek na obojku si vybrala sama. Všechny ostatní snědla.','Když usne, měsíc na boku jí začne slabě svítit. Podle něj poznáš, že má hezký sen.','Obláček pod tlapkami je na omak jako cukrová vata. I tak chutná.',
 'Za první týden doma zničila tři pantofle, jeden polštář a nulu důkazů.','Úsměv má po mamince. Zuby taky.','Její zavrčení otřese okny. Její kňučení otřese každým srdcem.',
-'Každý její ocas má jinou náladu, ale všechny vrtí stejně.','Zkázu světa odkládá pokaždé, když někdo zašustí pytlíkem s pamlsky.'];
+'Každý její ocas má jinou náladu, ale všechny vrtí stejně.','Zkázu světa odkládá pokaždé, když někdo zašustí pytlíkem s pamlsky.',
+'Čelenka se nesmí prát. Prý by z ní vyprchala síla. A voní podle toho.','Před zápasem se vždycky ukloní. Po zápase vždycky nabídne med.','Na světě je jediná váha, která ho zváží. Stojí na ní Hvozdín.',
+'Lucerničky zhasne, když se stydí. Pak do všeho naráží.','Kdo mu zazpívá ukolébavku, tomu se tu noc bude zdát o létání.','Její prach z křídel voní po levanduli a po deštích.',
+'Krystaly z ocasu mu vypadávají jako mléčné zuby. Dává je pod polštář.','Na horkém vzduchu dokáže usnout za letu. Budí se nárazem.','Jeho zívnutí ohřálo jednou celé jezero. Rybáři mu dodnes nosí čaj.',
+'Objetí od něj bolí jen poprvé.','Klobouk dostal od potulného zpěváka. Zpíval prý hrozně, ale srdce měl dobré.',
+'Knoflíky má z uhlí a každý rok mu jeden chybí. Nikdo neví proč.','Uvnitř dýně hoří svíčka, kterou ještě nikdo nesfoukl.','Vajíčko nikdy nerozbije. Má v něm totiž schovanou mrkev.'];

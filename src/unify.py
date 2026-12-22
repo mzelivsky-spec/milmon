@@ -4,7 +4,7 @@ import sys,json,numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 from scipy.cluster.vq import kmeans2
-CW,CH,NW,NH,NC,NR=232,136,236,140,10,10; N=94
+CW,CH,NW,NH,NC,NR0,NR=232,136,236,140,10,10,11; N=108
 X4=np.array([[0,1,0],[1,1,1],[0,1,0]],bool); X8=np.ones((3,3),bool)
 def lab(c):
     c=np.asarray(c,float)/255; c=np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4); M=np.array([[.4122214708,.5363325363,.0514459929],[.2119034982,.6806995451,.1073969566],[.0883024619,.2817188376,.6299787005]]); q=np.cbrt(c@M.T)
@@ -65,24 +65,27 @@ def quant(r,m,e,PA,PO,nc=26):
         keep.append(k)
     keep=np.array(keep); a=keep[d[:,keep].argmin(1)]; o[i,:3]=rgb(PA[a]); v=r[e]*S; a=((v[:,None]-PO[None]*S)**2).sum(2).argmin(1); o[e,:3]=rgb(PO[a]); o[m,3]=255; return o,len(keep)
 if __name__=='__main__':
-    A=np.array(Image.open('src/mons_raw.png').convert('RGBA')); cell=lambda k,b:A[(k//NC+b*NR)*CH:(k//NC+b*NR+1)*CH,k%NC*CW:k%NC*CW+CW]
+    A=np.array(Image.open('src/mons_raw.png').convert('RGBA')); cell=lambda k,b:A[(k//NC+b*NR0)*CH:(k//NC+b*NR0+1)*CH,k%NC*CW:k%NC*CW+CW]
     try: over=dict(np.load('src/over.npz'))
     except FileNotFoundError: over={}
-    cs={(k,b):work(over.get(f'{k}_{b}',cell(k,b)),b) for k in range(N) for b in(0,1)}
-    PA,PO=master([cs[k,0] for k in range(N)]); B=np.zeros((NH*NR*2,NW*NC,4),np.uint8); meta=[]; nk=[]
+    cs={(k,b):work(over[f'{k}_{b}'] if f'{k}_{b}' in over else cell(k,b),b) for k in range(N) for b in(0,1)}
+    import os
+    if os.path.exists('src/pal3.npz'): PA,PO=(np.load('src/pal3.npz')[q] for q in('PA','PO'))
+    else: PA,PO=master([cs[k,0] for k in range(N)])
+    B=np.zeros((NH*NR*2,NW*NC,4),np.uint8); meta=[]; nk=[]
     for k in range(N):
         t=[]
         for b in(0,1):
             o,c=quant(*cs[k,b],PA,PO); nk.append(c); y,x=(k//NC+b*NR)*NH,k%NC*NW; B[y:y+NH,x:x+NW]=o; ys,xs=np.where(o[...,3]>0); t+=[int(xs.max()-xs.min()+1),int(NH-ys.min())]
         meta.append(t)
-    Image.fromarray(B).save('game/assets/mons.png'); np.savez('src/pal.npz',PA=PA,PO=PO); json.dump(meta,open('src/mons_meta.json','w')); print('barev',len(np.unique(B[B[...,3]>0][:,:3],axis=0)),'na druh',np.mean(nk),max(nk))
+    Image.fromarray(B).save('game/assets/mons.png'); np.savez('src/pal3.npz',PA=PA,PO=PO); json.dump(meta,open('src/mons_meta.json','w')); print('barev',len(np.unique(B[B[...,3]>0][:,:3],axis=0)),'na druh',np.mean(nk),max(nk))
     # ---- ikony: stejná paleta i obrys, šest nových z čerstvých modelů
     from assets8_icon import icon
-    I=np.array(Image.open('src/icons_raw.png').convert('RGBA')); m0=json.loads(open('game_v26/meta.js').read().split('META=')[1].split('\nWORLDS')[0].split(',\nATLAS')[0])['mons']; J=np.zeros_like(I)
-    ISC={9:.40,10:.42,11:.42,12:.36,13:.36,14:.30}
+    I=np.array(Image.open('src/icons_raw.png').convert('RGBA')); m0=json.loads(open('game_v26/meta.js').read().split('META=')[1].split('\nWORLDS')[0].split(',\nATLAS')[0])['mons']; J=np.zeros((48*NR,560,4),np.uint8)
+    ISC={9:.40,10:.42,11:.42,12:.36,13:.36,14:.30,94:.55,95:.42,96:.34,97:.62,98:.46,99:.32,100:.58,101:.40,102:.335,103:.60,104:.38,105:.46,106:.46,107:.47}
     D=(34,20,24); EYE={9:{(21,26):D,(22,26):D,(21,25):D,(13,24):D,(14,24):D},10:{(19,24):D,(20,24):D,(19,25):D,(20,25):(255,255,255),(15,24):D},11:{(17,26):(178,164,236),(18,27):(178,164,236),(19,27):(178,164,236),(20,26):(178,164,236)},12:{(23,18):D,(24,18):D,(25,18):D,(24,19):(255,216,64),(25,19):D,(20,19):D},13:{(17,33):(255,255,255)},14:{(18,24):(24,40,96),(18,25):(24,40,96),(20,24):(24,40,96)}}
     for k in range(N):
-        y,x=k//NC*48,k%NC*56; c=I[y:y+48,x:x+56].copy()
+        y,x=k//NC*48,k%NC*56; c=I[y:y+48,x:x+56].copy() if y+48<=I.shape[0] else np.zeros((48,56,4),np.uint8)
         if k in ISC:
             o=over[f'{k}_0']; ys,xs=np.where(o[...,3]>0); o=o[ys.min():ys.max()+1,xs.min():xs.max()+1]; ic=icon(o,ISC[k]); c[:]=0; w=ic.shape[1]; c[48-ic.shape[0]:,(56-w)//2:(56-w)//2+w]=ic
         m=c[...,3]>127; L=lab(c[...,:3]); e=edge(m); q=tone(L,m); core=m&~e; nb,ok=nearmean(q,core,m,1); nb=np.where(ok[...,None],nb,q); z=e&(ok|(L[...,0]<.4)); q[z]=ink(nb)[z]; o,_=quant(q,m,z,PA,PO,18)
