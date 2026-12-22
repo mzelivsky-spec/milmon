@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>MILMON: Seasons of Legends (GBA edice)</title>
+<meta name="claude:search" content="MILMON: Seasons of Legends (GBA edice) je hratelná pixel art RPG hra ve stylu kapesních konzolí. 81 druhů Milmonů v 18 typech, evoluce do tří až čtyř podob, legendární božstva, tahové souboje s trenéry a arénou, chytání v trávě, dvě městečka a čtyři sezóny. Tělo konzole s křížem a tlačítky A, B, L, R, SELECT, START a režim na celou obrazovku na šířku; monster-taming, creature collector.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0c0b12">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MILMON">
+<link rel="apple-touch-icon" href="assets/icon180.png"><link rel="icon" href="assets/icon180.png"><link rel="manifest" href="manifest.json">
+<style>
+@font-face{font-family:Jersey;src:url(assets/jersey.ttf);font-display:swap}@font-face{font-family:Jersey;src:url(assets/jersey-ext.ttf);font-display:swap;unicode-range:U+0100-02AF}
+:root{--s1:#6d60bd;--s2:#4d4296;--s3:#352c70;--edge:#241d52;--lip:#8f83dc;--ink:#cfc8f6;--dim:#8d83c8;--key:#26213c;--key2:#3d3658;--keyd:#110e1f;--ab1:#e0587f;--ab2:#b62f5c;--abd:#6d1739}
+#gba[data-skin=led]{--s1:#e6eaf2;--s2:#c3cad8;--s3:#99a2b6;--edge:#6b7388;--lip:#ffffff;--ink:#3f4760;--dim:#737c93;--ab1:#8f98b4;--ab2:#5f6884;--abd:#363c52}
+#gba[data-skin=noc]{--s1:#3b3f4b;--s2:#262932;--s3:#16181e;--edge:#08090c;--lip:#5a5f6e;--ink:#b9bfd0;--dim:#6d7385;--key:#111218;--key2:#2c2f3a;--keyd:#000}
+#gba[data-skin=les]{--s1:#2fa58c;--s2:#1b7a68;--s3:#0f5348;--edge:#083530;--lip:#74dcc4;--ink:#d2f7ee;--dim:#7cc4b3;--ab1:#f0b040;--ab2:#c67e1c;--abd:#734608}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0b0a14;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+body{font-family:Jersey,ui-monospace,monospace;color:var(--ink)}
+button{font:inherit;color:inherit;border:0;padding:0;background:none;touch-action:none}
+button:focus-visible{outline:2px solid #ffe890;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#gba{position:fixed;left:0;top:0;width:var(--W,100vw);height:var(--H,100dvh);overflow:hidden;display:flex;flex-direction:column;align-items:center;
+ background:radial-gradient(120% 60% at 20% 34%,rgba(255,255,255,.16),transparent 60%),linear-gradient(168deg,var(--s1),var(--s2) 46%,var(--s3))}
+#gba.rot{left:100vw;transform-origin:0 0;transform:rotate(90deg)}
+/* sklo displeje */
+#bez{width:100%;background:linear-gradient(#17151f,#0c0b12);border-radius:0 0 26px 26px;box-shadow:0 2px 0 var(--edge),0 3px 0 var(--lip),0 14px 22px -8px rgba(10,6,40,.55);display:flex;flex-direction:column;align-items:center;padding-top:env(safe-area-inset-top)}
+#bar{width:100%;max-width:calc(var(--CW)*1px + 16px);height:26px;display:flex;align-items:center;padding:0 14px;color:#77738c;font-size:14px;letter-spacing:.06em}
+#led{width:7px;height:7px;border-radius:50%;background:#6cf28a;box-shadow:0 0 7px #4be070;margin-right:7px}
+#logo{margin:0 auto;font-size:17px;letter-spacing:.2em;color:#a9a4c4;padding:3px 8px}#logo b{font-weight:400;color:#f3cf62}
+#fs,#fx{display:grid;place-items:center}
+#fs{width:34px;height:26px;color:#a9a4c4;margin-right:-8px}
+#fs svg,#fx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+#c{display:block;width:calc(var(--CW)*1px);height:calc(var(--CH)*1px);background:#141a2c}
+#bot{height:14px}
+/* ovládání */
+#pad{position:relative;flex:1;width:100%;max-width:520px;min-height:0}
+#pad>*{position:absolute}
+.sh{top:12px;width:78px;height:26px;border-radius:8px 8px 13px 13px;background:linear-gradient(var(--key2),var(--key));box-shadow:0 3px 0 var(--keyd),inset 0 1px 0 rgba(255,255,255,.18);font-size:17px;color:#b9b3d6;display:flex;align-items:center;justify-content:center;gap:7px}
+.sh small{font-size:13px;color:#7d7799;letter-spacing:.05em}
+#bl{left:14px}#br{right:14px}
+#bl.lit{color:#a8ffbc}#bl.lit small{color:#6cf28a}
+#dpad{--d:132px;left:18px;top:calc(50% - 72px);width:var(--d);height:var(--d);border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(0,0,0,.30),rgba(0,0,0,.10) 62%,transparent 70%)}
+#dpad svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:transform .05s}
+#dpad[data-d=up] svg{transform:perspective(420px) rotateX(11deg)}#dpad[data-d=down] svg{transform:perspective(420px) rotateX(-11deg)}#dpad[data-d=left] svg{transform:perspective(420px) rotateY(-11deg)}#dpad[data-d=right] svg{transform:perspective(420px) rotateY(11deg)}
+#dpad path.ar{fill:#6f6893}#dpad[data-d=up] .u,#dpad[data-d=down] .n,#dpad[data-d=left] .l,#dpad[data-d=right] .r{fill:#ffe890}
+#ab{right:16px;top:calc(50% - 76px);width:142px;height:128px}
+#ab::before{content:"";position:absolute;left:-3px;top:28px;width:148px;height:72px;border-radius:40px;background:rgba(0,0,0,.16);box-shadow:inset 0 2px 5px rgba(0,0,0,.25),0 1px 0 rgba(255,255,255,.14);transform:rotate(-27deg)}
+.rb{position:absolute;width:60px;height:60px;border-radius:50%;color:#fff;font-size:28px;text-shadow:0 2px 0 var(--abd);background:radial-gradient(circle at 36% 28%,var(--ab1),var(--ab2) 68%);box-shadow:0 4px 0 var(--abd),0 6px 9px rgba(0,0,0,.35),inset 0 2px 1px rgba(255,255,255,.35)}
+#ba{right:2px;top:12px}#bb{left:2px;top:54px}
+.rb.on,.sh.on{transform:translateY(3px)}.rb.on{box-shadow:0 1px 0 var(--abd),inset 0 2px 1px rgba(255,255,255,.2)}.sh.on{box-shadow:0 0 0 var(--keyd)}
+#ss{left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:20px}
+.pl{width:60px;padding:8px 0;text-align:center;font-size:14px;letter-spacing:.08em;color:var(--ink)}
+.pl::before{content:"";display:block;width:46px;height:13px;margin:0 auto 5px;border-radius:8px;background:linear-gradient(var(--key2),var(--key));box-shadow:0 2px 0 var(--keyd),inset 0 1px 0 rgba(255,255,255,.2)}
+.pl.on::before{transform:translateY(2px);box-shadow:none}
+#spk{right:20px;bottom:calc(26px + env(safe-area-inset-bottom));display:flex;gap:6px;transform:skewX(-14deg)}#spk i{width:5px;height:34px;border-radius:4px;background:rgba(0,0,0,.34);box-shadow:1px 1px 0 rgba(255,255,255,.16)}
+#skin{left:18px;bottom:calc(28px + env(safe-area-inset-bottom));width:44px;height:30px;color:var(--dim)}
+#skin span{display:block;width:26px;height:26px;border-radius:50%;border:2px solid rgba(0,0,0,.25);background:conic-gradient(#6d60bd 0 25%,#dfe4ee 0 50%,#2fa58c 0 75%,#33363f 0);box-shadow:0 1px 0 rgba(255,255,255,.25)}
+#fx{display:none}
+/* celá obrazovka: jen hra a tlačítka */
+#gba.full{background:#000;display:block}
+#gba.full #bez{position:absolute;inset:0;width:auto;background:#000;border-radius:0;box-shadow:none;padding:0;justify-content:center}
+#gba.full #bar,#gba.full #bot,#gba.full #spk,#gba.full #skin,#gba.full .sh{display:none}
+#gba.full #pad{position:absolute;inset:0;max-width:none;pointer-events:none}#gba.full #pad>*{pointer-events:auto}
+#gba.full #dpad{--d:calc(var(--M)*1px);left:calc(var(--MX)*1px + env(safe-area-inset-left)*var(--sa,1));top:auto;bottom:calc(var(--H)*.13);background:none;opacity:var(--op)}
+#gba.full #ab{right:calc(var(--MX)*1px + env(safe-area-inset-right)*var(--sa,1));top:auto;bottom:calc(var(--H)*.13);width:calc(var(--M)*1px);height:calc(var(--M)*1px);opacity:var(--op)}#gba.full #ab::before{display:none}
+#gba.full .rb{width:47%;height:47%;background:rgba(200,60,105,.34);box-shadow:inset 0 0 0 2px rgba(255,150,185,.75);text-shadow:none;font-size:calc(var(--M)*.2px)}#gba.full #ba{right:0;top:10%}#gba.full #bb{left:0;top:46%}
+#gba.full .rb.on{background:rgba(255,120,165,.7)}
+#gba.full #dpad .bd{fill:rgba(150,145,190,.20);stroke:rgba(205,200,240,.65);stroke-width:2}#gba.full #dpad .hi,#gba.full #dpad .ct{display:none}#gba.full #dpad path.ar{fill:rgba(225,220,255,.75)}
+#gba.full #ss{position:static;transform:none;display:block}#gba.full .pl{position:absolute;top:calc(var(--H)*.07);width:calc(var(--M)*1px);color:#a9a4c4;opacity:var(--op)}#gba.full .pl::before{background:rgba(150,145,190,.20);box-shadow:inset 0 0 0 1.5px rgba(205,200,240,.6)}
+#gba.full .pl.on::before{background:rgba(225,220,255,.6)}
+#gba.full #be{left:calc(var(--MX)*1px + env(safe-area-inset-left)*var(--sa,1))}#gba.full #bs{right:calc(var(--MX)*1px + env(safe-area-inset-right)*var(--sa,1))}
+#gba.full #fx{display:grid;right:calc(var(--MX)*1px + var(--M)*.5px - 18px + env(safe-area-inset-right)*var(--sa,1));bottom:4px;width:36px;height:32px;color:#6f6a88}
+#err{position:fixed;left:0;right:0;top:40%;text-align:center;font-size:20px}
+</style>
+</head>
+<body>
+<div id="gba" data-skin="">
+ <div id="bez"><div id="bar"><span id="led"></span><span>POWER</span><button id="logo" aria-label="MILMON Advance, změnit barvu konzole"><b>MILMON</b> ADVANCE</button><button id="fs" aria-label="Celá obrazovka"><svg viewBox="0 0 16 16"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5"/></svg></button></div>
+ <canvas id="c" width="1440" height="960" aria-label="Herní obrazovka MILMON"></canvas><div id="bot"></div></div>
+ <div id="pad">
+  <button class="sh" id="bl" aria-label="L, zapnout nebo vypnout běh">L <small>BĚH</small></button><button class="sh" id="br" aria-label="R, tvůj tým"><small>TÝM</small> R</button>
+  <div id="dpad" role="group" aria-label="Směrový kříž"><svg viewBox="0 0 132 132"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4366"/><stop offset=".5" stop-color="#2b2542"/><stop offset="1" stop-color="#1c182d"/></linearGradient></defs>
+   <path class="ct" d="M51 13h30a7 7 0 0 1 7 7v27h27a7 7 0 0 1 7 7v30a7 7 0 0 1-7 7H88v27a7 7 0 0 1-7 7H51a7 7 0 0 1-7-7V91H17a7 7 0 0 1-7-7V54a7 7 0 0 1 7-7h27V20a7 7 0 0 1 7-7Z" fill="#0e0b1a"/>
+   <path class="bd" d="M51 8h30a7 7 0 0 1 7 7v29h29a7 7 0 0 1 7 7v30a7 7 0 0 1-7 7H88v29a7 7 0 0 1-7 7H51a7 7 0 0 1-7-7V88H15a7 7 0 0 1-7-7V51a7 7 0 0 1 7-7h29V15a7 7 0 0 1 7-7Z" fill="url(#dg)"/>
+   <path class="hi" d="M46 44V15a5 5 0 0 1 5-5h30a5 5 0 0 1 5 5M10 51a5 5 0 0 1 5-5h31M88 46h29a5 5 0 0 1 5 5" fill="none" stroke="#746c9a" stroke-width="1.6"/><circle class="ct" cx="66" cy="66" r="13" fill="#1a162a"/><circle class="hi" cx="66" cy="67.5" r="13" fill="none" stroke="#4b4468" stroke-width="1.4"/>
+   <path class="ar u" d="M66 17l8 11H58Z"/><path class="ar n" d="M66 115l8-11H58Z"/><path class="ar l" d="M17 66l11-8v16Z"/><path class="ar r" d="M115 66l-11-8v16Z"/></svg></div>
+  <div id="ab"><button class="rb" id="bb" aria-label="B, zpět a běh">B</button><button class="rb" id="ba" aria-label="A, potvrdit">A</button></div>
+  <div id="ss"><button class="pl" id="be" aria-label="Select, mapa">SELECT</button><button class="pl" id="bs" aria-label="Start, nabídka">START</button></div>
+  <button id="skin" aria-label="Změnit barvu konzole"><span></span></button><div id="spk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <button id="fx" aria-label="Ukončit celou obrazovku"><svg viewBox="0 0 16 16"><path d="M6 1v5H1M15 6h-5V1M10 15v-5h5M1 10h5v5"/></svg></button>
+ </div>
+</div>
+<div id="err" role="status"></div>
+<script src="meta.js"></script><script src="data.js"></script><script src="audio.js"></script><script src="core.js"></script><script src="battle.js"></script><script src="game.js"></script>
+</body>
+</html>
