@@ -8,7 +8,7 @@ def base(m,fur=RED,cre=CRE,**kw):
     m.mat('ti',['#241210','#3c2018','#54301e','#704428','#8c5a38','#a87450'],w=1.3)
     m.mat('sc',['#123c2c','#1c5c40','#2a8058','#44a474','#74c898','#b4ecc4']); m.mat('sw',['#2a5c48','#8cc4a0','#c0e8cc','#e4f8e8','#ffffff','#ffffff'],w=1.2)
     m.mat('ro',['#5c1420','#8c2030','#b83444','#dc5458','#f08078','#fcb0a0'],w=1.4); m.mat('st',['#2c2c38','#4c4c5c','#707084','#9898a8','#c0c0cc','#ecece8'],w=1.6)
-def head(m,c,s=1.,mz=1.,fur='fu',cr='cr',ear=1.,tip=None,cheek=1.,smile=True,grp='head',open_=0,dots=None,tan=None):
+def head(m,c,s=1.,mz=1.,fur='fu',cr='cr',ear=1.,tip=None,cheek=1.,smile=True,grp='head',open_=0,dots=None,tan=None,lay=0,snarl=0,teeth=True):
     P=lambda x,y,z:(c[0]+x*s,c[1]+y*s,c[2]+z*s); r=lambda *a:tuple(q*s for q in a)
     m.ell(fur,grp,P(0,0,0),r(14.6,13.4,15.2)); m.ell(fur,grp,P(3,4,0),r(12,9.4,13),None,4*s)
     for z in(1,-1): m.ell(fur,grp,P(1.5,-5.2,z*8.4),r(10.6,8.6,8.4),None,5*s)
@@ -21,12 +21,23 @@ def head(m,c,s=1.,mz=1.,fur='fu',cr='cr',ear=1.,tip=None,cheek=1.,smile=True,grp
     m.ell(cr,grp,P(6,-15,0),r(16,6.6,15),None,0,mode=1)
     m.ell('no','nose',P(L+4.3,-4.0,0),r(2.6,2.1,3.1))
     if open_: m.ell('to','tong',P(L+1.4,-12.6,.6),r(3.2,3.4,2.7),(0,0,-24)); 
+    if snarl:
+        # otevřená tlama: spodní čelist, temný chřtán, zuby
+        d=snarl; m.cap(cr,'jaw',P(5,-14.4,0),P(L-2.4,-17.6-5*d,0),5.6*s,3.5*s,2); m.ell(tan or fur,'jaw',P(3,-17,0),r(9,6.4,12),None,0,mode=1); m.ell('mo','maw',P(L-4,-12.6-2.2*d,0),r(6.6,3.4+1.9*d,5.4),(0,0,-14),0); teeth and m.ell('to','tong',P(L-3.4,-15.6-3.4*d,0),r(5,1.5,2.7),(0,0,-20))
+        # řezáky v řadě a čtyři pořádné tesáky (zepředu je kreslí razítko SN*)
+        if teeth:
+            m.cap('fg','tu0',P(L+1.8,-10.9,-2.6),P(L+1.8,-10.9,2.6),1.0*s,None,0); m.cap('fg','td0',P(L-.6,-15.6-4.4*d,-2),P(L-.6,-15.6-4.4*d,2),.9*s,None,0)
+            for z in(1,-1):
+                m.cap('fg',f'tv{z}',P(L+.4,-10.6,z*4),P(L-6,-10.4,z*6.6),.95*s,.7*s,0); m.cap('fg',f'tw{z}',P(L-1.6,-15.2-4*d,z*3),P(L-6.6,-14-2.6*d,z*4.6),.8*s,.6*s,0)
+                m.cap('fg',f'tu{z}',P(L+1.2,-10,z*3.9),P(L+2,-16.6,z*4.1),1.75*s,.35); m.cap('fg',f'td{z}',P(L-.8,-16-4.2*d,z*2.9),P(L-.2,-10.8-3.4*d,z*3.2),1.45*s,.3)
+        for z in(1,-1):
+            m.ell(fur,grp,P(12.4,4.0,z*7.6),r(4.4,1.9,4.6),(z*22,0,-24),1.2*s); m.ell(fur,grp,P(L-1,-1.8,z*2.6),r(3.4,1.1,1.6),(0,0,24),.8*s)
     # tlusté trojúhelníkové uši nakloněné dopředu
     for z in(1,-1):
         g=f'er{z}'; e=ear
-        for dz,q in((3.0,3.5),(12.6,3.5),(7.8,4.1)): m.cap(fur,g,P(-1.5,6.6,z*dz),P(2.6,8+13*e,z*(9.8+1.4*e)),q*s,.9*s,1.5*s)
+        for dz,q in((3.0,3.5),(12.6,3.5),(7.8,4.1)): m.cap(fur,g,P(-1.5,6.6,z*dz),P(2.6-10*lay,8+13*e-3*lay,z*(9.8+1.4*e+3*lay)),q*s,.9*s,1.5*s)
         if tip: m.ell(tip,g,P(1.2,8+14.4*e,z*(10.4+.6*e)),r(4,2.9,3.4),None,0,mode=1)
-        m.poly('ea',f'ei{z}',P(5.0,8.2,z*7.7),(-.12,0,z),(-.02,1,z*.2),[(-3.6*s,0),(4.2*s,0),(1.9*s,8.6*e*s),(.9*s,9.2*e*s)],1.2*s,2*s)
+        m.poly('ea',f'ei{z}',P(5.0,8.2,z*7.7),(-.12,0,z),(-.02-.72*lay,1-.1*lay,z*(.2+.2*lay)),[(-3.6*s,0),(4.2*s,0),(1.9*s,8.6*e*s),(.9*s,9.2*e*s)],1.2*s,2*s)
         for i,(dy,l) in enumerate(((-4,5.2),(-9,6.4),(-13,5))): m.blade(cr if i else fur,grp,P(0,dy+1,z*13),P(-5.5-l*.3,dy-2.4-i,z*(14.2+l*.52*cheek)),3.6*s,2.2*s,side=(0,1,0),k=1.6*s)
     return P,L
 EY=dict(B='#140c12',b='#4c2414',o='#8a4a20',I='#ffffff',i='#d8b8a8')

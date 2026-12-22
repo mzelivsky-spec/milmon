@@ -125,93 +125,121 @@ def tayastra(v='f'):
     for z in(1,-1): m.chain('ni',f'lk{z}',[P(2,7,z*14.6),P(-1,-4,z*18.6),P(-3,-15,z*18),P(1,-25,z*18)],[2.8,3.4,2.8,.7],1); m.ell('ne',f'lk{z}',P(1,-24,z*18),(3,4,3),None,0,mode=1); m.ell('go',f'lk{z}',P(-3,-14,z*18),(3.3,1.5,3.3)); m.ell('ne','head',P(9,-1.6,z*13),(5,1.4,4),(0,0,20),0,mode=1)
     m.stamp(P(12.6,.4,7.9),[".BBBBB.","BBBBBBB","BIIBooB","BIByooB","BByyooB",".BByoB.","..BBB.."],TE); m.stamp(P(14.4,.4,-6.2),[".BBBB.","BBBBBB","BIIooB","BIyooB","BByyoB",".BBB.."],TE); mouth(m,P,L,'#7a5450'); m.home(); return m
 # ------------------------------------------------------------------ KIMI
+RG=(['#780818','#c41828','#f8403c','#ff8c5c','#ffd8a0','#fff8e0'],['#5c0814','#9c1020','#e02c2c','#ff6840','#ffb868','#fff0c0'])
+TL=(['#0a8478','#14c4a4','#44f0c8','#94ffe4','#dcfff6','#ffffff'],['#086858','#10a088','#28d8b0','#70ffdc','#c8fff0','#ffffff'])
+GLOW=RG
 def kbase(m):
-    base(m,['#0a0810','#1a1622','#2e2838','#484054','#706680','#aca2bc'],['#5a4c50','#a49294','#d4c6c4','#f0e8e2','#fffaf4','#ffffff']); m.mats['fu'].update(t=(.16,.30,.47,.66,.85))
-    m.mat('ta',['#5c2812','#a05222','#d47c34','#f0a858','#fccc8c','#ffecc4']); m.mat('ho',['#281c30','#54405c','#846c80','#b8a4a4','#e0d2c0','#fbf4e2'],w=1.5); m.mat('sb',['#120c20','#261a3c','#40305c','#605080','#9080ac','#ccc0e0'],t=(.16,.31,.48,.66,.85)); m.mat('sl',['#140e24','#2c1e4a','#4a3478','#7454ac','#a888dc','#e4d4fc'],t=(.14,.28,.44,.62,.82),w=1.2)
-    m.mat('me',['#2c0a50','#541a8c','#8434c4','#b45cec','#dc9cff','#f8dcff'],t=(.10,.22,.38,.58,.80)); m.mat('m2',['#1c0838','#3c1468','#6224a0','#8c40cc','#bc78f0','#ecc8ff'],t=(.12,.26,.42,.62,.84)); m.mat('gl',['#0a8478','#14c4a4','#44f0c8','#94ffe4','#dcfff6','#ffffff'],t=(.03,.09,.2,.4,.65),glow=1,w=2,soft=1); m.mat('gd',['#086858','#10a088','#28d8b0','#70ffdc','#c8fff0','#ffffff'],t=(.08,.18,.32,.52,.74),glow=1,w=1.3,soft=1); m.mat('fg',['#a8a0a0','#d8d0cc','#f4f0ea','#ffffff','#ffffff','#ffffff'],w=2)
-KE=dict(B='#080610',b='#0c6c68',o='#2ce4c0',y='#c8fff0',I='#ffffff')
+    base(m,['#08060c','#15121a','#28222e','#403844','#645a68','#a096a2'],['#5a4c50','#a49294','#d4c6c4','#f0e8e2','#fffaf4','#ffffff']); m.mats['fu'].update(t=(.16,.30,.47,.66,.85))
+    m.mat('ta',['#54200c','#96441a','#c8682c','#e4944a','#f8c080','#ffe4b8']); m.mat('ho',['#201820','#483840','#7c6460','#b49c8c','#e0d0b4','#fbf4e2'],w=1.5); m.mat('sb',['#100a18','#221630','#382a4a','#54466a','#80709a','#c0b0d4'],t=(.16,.31,.48,.66,.85)); m.mat('sl',['#140a1c','#30163c','#521e58','#842e74','#b85c94','#f0b4d0'],t=(.14,.28,.44,.62,.82),w=1.2)
+    m.mat('me',['#30041c','#640c34','#9c1840','#d03450','#f87468','#ffc8a8'],t=(.10,.22,.38,.58,.80)); m.mat('m2',['#1c0424','#3c0a3c','#64124c','#90204c','#c84858','#fca48c'],t=(.12,.26,.42,.62,.84)); m.mat('gl',GLOW[0],t=(.03,.09,.2,.4,.65),glow=1,w=2,soft=1); m.mat('gd',GLOW[1],t=(.08,.18,.32,.52,.74),glow=1,w=1.3,soft=1); m.mat('fg',['#a8a0a0','#d8d0cc','#f4f0ea','#ffffff','#ffffff','#ffffff'],w=2.6); m.mat('mo',['#18040a','#340810','#5c1018','#8c2028','#b84040','#e08070'],w=1.6); m.mat('ir',['#24242c','#50505c','#8c8c9c','#c4c4d0','#f0f0f8','#ffffff'],w=1.6,t=(.12,.26,.42,.6,.78))
+KE=dict(B='#0a0408',b='#5c0c10',o='#f03020',y='#ffd860',I='#ffffff',s='#f0b8a8')
+E1=[".....BBB","...BBBBB",".BBBBboB","BBBooyoB",".BBoyyoB","..BBooB."]; E2=["BB.....","BBBB...","BobBBB.","BoyoBBB","BoyyoB.",".BooB.."]
+# vyceněná tlama: K pysk, W/w zuby, M/R chřtán, T/t jazyk, S sliny
+SN1=["..KK......KKK....",".KWWKKKKKKWWKKK..","KMWWMWMWMKWWKWKK.","KMWwMMMMMMWwMMWKK","KMwMMRRRRMWwMRMWK","KMMMRTTTTRwMRRMK.","KWMRTTttTTRRRMWK.",".KWMRTTTTRRMWWK..",".KWWMWMWMWMWWK...","..KKKKKKKKKKK...."]
+SN2=["...KKK......KKKK....","..KWWKKKKKKKWWWKKK..",".KMWWMWWMWWMWWWKWKK.",".KMWWMWMMWMMWWwMWMWK","KMMWwMMMMMMMWWwMMMWK","KMMwMMMRRRMMMWwMRRMK","KMMMMRRTTTRRMwMRRMWK","KMWMRTTttTTRRMRRMWK.",".KWWRTTttTTRRRRMWWK.",".KWWMRTTTTRRRMMWWK..","..KWWMWMWMWMWMWWK...","...KKKKKKKKKKKKK...."]
+SK=dict(K='#120a12',W='#ffffff',w='#cfc4c4',M='#2c060e',R='#7c1420',T='#c83c48',t='#f08078'); SF=dict(SK,R='#d83020',T='#ff8c3c',t='#fff0b0',M='#480810')
+WR=["..K..K.",".K.KK.K"]
 def horn(m,g,Q,r0,mat='ho',rings=True):
     n=len(Q)-1; m.chain(mat,g,Q,[r0*(1-.86*i/n) for i in range(n+1)],.8)
     if rings:
         for i in range(1,n): m.ell(mat,g+'r',tuple(Q[i]),((r0*(1-.86*i/n))*1.16,)*3) if i%2 else None
-def spade(m,g,p,d,L,w,F,mat='sl'): p=A(*p); d=N(d); s=np.cross(F,d); m.poly(mat,g,tuple(p),s,d,[(0,-.1*L),(.42*w,.02*L),(w,.36*L),(.36*w,.66*L),(0,L),(-.36*w,.66*L),(-w,.36*L),(-.42*w,.02*L)],1.2,2)
+def spade(m,g,p,d,L,w,F,mat='sl'): p=A(*p); d=N(d); s=np.cross(F,d); m.poly(mat,g,tuple(p),s,d,[(0,-.1*L),(.42*w,.02*L),(1.15*w,.24*L),(.36*w,.60*L),(0,L),(-.36*w,.60*L),(-1.15*w,.24*L),(-.42*w,.02*L)],1.2,2)
 def runes(m,g,c,z,s=1.,mat='gl'):
-    """svítící runa: oko draka ve spirále"""
+    """tři šrámy po drápech, které svítí zevnitř"""
     x,y=c
-    for i in range(12): a=i/11*4.6+.4; R0=(5.4-i*.26)*s; m.ell(mat,g,(x+R0*math.cos(a),y+R0*math.sin(a),z),(1.05*s,1.05*s,5),None,0,mode=1)
-    m.ell(mat,g,(x,y,z),(1.5*s,1.5*s,5),None,0,mode=1)
+    for i in(-1,0,1):
+        for q in range(7): t=q/6; w=(.25+.85*math.sin(math.pi*t))*s; m.ell(mat,g,(x+i*4.5*s+(t-.5)*6*s,y+(.5-t)*13*s*(1 if i==0 else .8),z),(w,w*1.7,5),None,0,mode=1)
+def hackle(m,F,pts,L,w=2.9,k=0):
+    for i,(p,d) in enumerate(pts): d=N(A(*d)); m.blade('fu',f'hk{i%2}{k}',p,A(*p)+d*L*(1.15 if i%2 else .85),w,1.5,side=np.cross(d,F),sharp=1.1,k=.6)
 def kimi(v='f'):
     m=Mon(); kbase(m); F=F_(v)
-    # hravá poklona: předek dole, zadek a ocas nahoře
+    # vrčí a chystá se skočit: předek dole, hřbet naježený
     m.ell('fu','body',(-12,18.5,0),(10.6,10,10)); m.cap('fu','body',(-9,19,0),(8,12.4,0),9.6,8.6,5); m.ell('cr','body',(12,10.4,0),(6.6,7.6,7.6),None,3); m.ell('cr','body',(-2,6,0),(12,4,7),None,0,mode=1)
     for z in(5.8,-5.8):
-        dx=0 if z>0 else 3; g=f'pf{z}'; m.cap('fu',g,(7+dx,11,z*1.1),(9+dx,4.6,z*1.2),4.6,3.8,3); m.cap('ta',g,(9+dx,3.8,z*1.2),(15+dx,3,z*1.2),3.6,3.2,2); m.cap('cr',g,(14+dx,3,z*1.2),(16+dx,3,z*1.2),3.3,3.2,1); paws(m,g,18.4+dx,2.6,z*1.2,(4.6,2.7,4))
+        dx=0 if z>0 else 3; g=f'pf{z}'; m.cap('fu',g,(7+dx,11,z*1.3),(9+dx,4.6,z*1.5),4.8,3.9,3); m.cap('ta',g,(9+dx,3.8,z*1.5),(14+dx,3,z*1.55),3.7,3.3,2); m.cap('cr',g,(13+dx,3,z*1.55),(15.4+dx,3,z*1.55),3.4,3.3,1); paws(m,g,17.8+dx,2.7,z*1.55,(4.8,2.8,4.4))
+        for q in(-2.6,0,2.6): m.crystal('ho',f'cl{z}{q}',(20.6+dx,2.6,z*1.55+q),(25+dx,.6,z*1.55+q*1.2),1.2,5,.7,.3,1)
         g=f'pb{z}'; m.ell('fu',g,(-15+dx,15.5,z),(7.6,9,5.4)); m.chain('fu',g,[(-15+dx,11,z),(-19+dx,8,z),(-17.4+dx,5,z)],[5,3.8,3.6],2); m.ell('ta',g,(-19+dx,7.4,z),(5.4,4.4,6),None,0,mode=1); m.cap('cr',g,(-17.6+dx,5,z),(-17+dx,3.4,z),3.7,3.5,1); paws(m,g,-14.8+dx,2.6,z,(4.8,2.7,4.1))
-    pts,r=curl(m,-20,35.5,1,8.4,[4.4,5.4,5.8,5.4,4.4,2.6],-100,-405,n=12,dz=3); m.ell('ta','tail',(-20.4,35.4,2),(6.2,6.2,9),None,0,mode=1); spade(m,'sp',A(*pts[-1])+F*2.4,A(*pts[-1])-A(*pts[-3])+A(4,5,0),10,5.6,F); m.ell('gl','sp',tuple(A(*pts[-1])+N(A(*pts[-1])-A(*pts[-3])+A(4,5,0))*5+F*3),(1.7,2.2,1.7),None,0,mode=1)
-    for z in(1,-1): dwing(m,z,(-5,26,6.4),(-8,36,11),(-6,43,14) if z>0 else (-2,43,14),[(-13,52,19),(-23,45,20),(-22,35,17)] if z>0 else [(-4,54,19),(-14,49,20),(-16,38,17)],F,.62)
-    for i in range(4): x=-1-i*5; m.crystal('sl',f'sk{i}',(x,21.4+i*2.3,0),(x-3,28-abs(i-1)+i*2.4,0),2.2,4,.7,.78,.8)
-    m.ell('sl','co',(12.6,19.4,0),(6.4,9,9.8),(0,0,22)) if 0 else None
-    m.at((12,20,0),(0,-10 if v=='b' else -30,12 if v=='f' else 4)); P,L=head(m,(18,26.6,0),1.05,.52,ear=.92,tan='ta',open_=1)
-    for z in(1,-1): Q=bez([P(1.5,11,z*4.4),P(-2,16.5,z*5.4),P(-3,20.5,z*6.2)],3); horn(m,f'hn{z}',Q,2.7)
-    m.crystal('gl','rg',P(12.8,7.6,0),P(15.2,11.8,0),2.2,4,.5,.78,.6)
-    m.cap('fg','fn',P(L+1,-9.4,3.4),P(L+1.4,-12.4,3.5),1.2,.4)
-    m.stamp(P(12.4,.4,8.2),[".BBBB.","BBBBBB","BIIBBB","BIIBoB","BBBooB","BByooB",".BBBB."],KE); m.stamp(P(14.6,.4,-6.4),[".BBB.","BBBBB","BIIBB","BIIoB","BBooB","ByooB",".BBB."],KE); m.stamp(P(L+3.4,-9.2,.2),["B...B...B",".BBB.BBB."],dict(B='#4c2c2c')); m.home()
+    pts,r=curl(m,-20,35.5,1,8.4,[4.4,5.4,5.8,5.4,4.4,2.6],-100,-405,n=12,dz=3); m.ell('ta','tail',(-20.4,35.4,2),(6.2,6.2,9),None,0,mode=1); spade(m,'sp',A(*pts[-1])+F*2.4,A(*pts[-1])-A(*pts[-3])+A(4,5,0),11,5.6,F); m.ell('gl','sp',tuple(A(*pts[-1])+N(A(*pts[-1])-A(*pts[-3])+A(4,5,0))*5+F*3),(1.6,2.6,1.6),None,0,mode=1)
+    for i in range(3,11): p=A(*pts[i]); q=N(p-A(-20,35.5,2)); m.blade('fu','tail',tuple(p+q*r[i]*.5),tuple(p+q*(r[i]+3.6)+A(-1,1,0)),2.4,1.6,side=np.cross(q,F),k=.8)
+    for z in(1,-1): dwing(m,z,(-5,26,6.4),(-8,37,11),(-6,45,14) if z>0 else (-1,45,14),[(-12,56,19),(-24,49,20),(-24,37,17)] if z>0 else [(-2,58,19),(-14,53,20),(-17,41,17)],F,.64)
+    hackle(m,F,[((x,y,z_),(-.7,1,.12*z_)) for x,y,z_ in((5,19,2),(1,22,-2),(-3,24.6,2),(-7,26.6,-2),(-11,27.6,2))],9)
+    m.at((12,20,0),(0,-10 if v=='b' else -26,15 if v=='f' else 4)); 
+    P,L=head(m,(19,25.4,0),1.05,.62,ear=.90,tan='ta',lay=.85,snarl=.8,teeth=v=='b')
+    # obojek s hroty
+    m.home(); 
+    for i,(p,n) in enumerate(ringpts(22,(11.6,17.6,0),(.80,.60,0),9.6,10.4)): m.ell('ro','co',p,(2,1.9,2)); 
+    for i,(p,n) in enumerate(ringpts(9,(11.6,17.6,0),(.80,.60,0),10.6,11.4,.3)): m.crystal('ir',f'cs{i}',p,p+n*5,1.7,5,.85,.3,1)
+    m.at((12,20,0),(0,-10 if v=='b' else -26,15 if v=='f' else 4))
+    for z in(1,-1): Q=bez([P(2,10.6,z*4.6),P(-1,17,z*6),P(3,23,z*7.6)],4); horn(m,f'hn{z}',Q,2.9)
+    for i,(x,l) in enumerate(((0,8),(-5,9),(-9,8))): m.blade('fu','head',P(x,11.6-i,0),P(x-6,12+l-i,(1 if i%2 else -1)),3,1.6,side=(.4,.2,1),k=1)
+    m.stamp(P(12.8,-.2,8.4),E1,KE); m.stamp(P(14.8,-.2,-6.2),E2,KE); m.stamp(P(L-1,-14.6,1),SN1,SK); m.home()
     return m
 def ktan(m,far=7,sock='cr'):
     for z,dx in((6.8,0),(-6.8,far)): m.ell('ta',f'l{z:.0f}',(17+dx,14,z),(8,9,8),None,0,mode=1); m.ell(sock,f'l{z:.0f}',(18+dx,4,z),(9,5.4,8),None,0,mode=1); d2=-dx*.75; m.ell('ta',f'h{z:.0f}',(-26+d2,14,z),(8,9,8),None,0,mode=1); m.ell(sock,f'h{z:.0f}',(-24+d2,4,z),(9,5.4,8),None,0,mode=1)
+def claws(m,far,z0,L=7,r=1.8):
+    for z in(z0,-z0):
+        dx=far if z<0 else 0
+        for x in(24+dx,-17.6-dx*.75):
+            for q in(-2.6,0,2.6): m.crystal('ho',f'cw{z}{x:.0f}{q}',(x-1,3.4,z+q),(x+L-1.6,.4,z+q*1.3),r,5,.7,.3,1)
+def scar(m,P):
+    """jizva přes bližší oko"""
+    for a,b in(((12.6,8.6,10.6),(11.8,-6.4,12.2)),): m.cap('sk','head',P(*a),P(*b),.75,.75,0,mode=1)
 def kimira(v='f'):
-    m=Mon(); kbase(m); F=F_(v); adult(m,v,far=9,sock='ta',paw='cr'); ktan(m,9)
-    pts,r=curl(m,-27,56,1,12.4,[6,7.4,8.2,7.6,6,3.4],-110,-440,n=15,dz=4); m.ell('ta','tail',(-27.4,56,3),(9,9,12),None,0,mode=1); d=A(*pts[-1])-A(*pts[-3])+A(-3,6,0); spade(m,'sp',A(*pts[-1])+F*4,d,17,8.6,F); m.ell('gl','sp',tuple(A(*pts[-1])+N(d)*8+F*4.6),(2,3.6,2),None,0,mode=1)
-    for i in range(2,13): p=A(*pts[i]); q=N(p-A(-27,56,1+4*i/15)); m.crystal('sl',f'ts{i}',tuple(p+q*r[i]*.8),tuple(p+q*(r[i]+5.4)+A(-.6,0,0)),2,4,.7,.78,.9)
-    for z in(1,-1): dwing(m,z,(1,49,8.6),(-3,65,16),(-1,79,20) if z>0 else (9,80,20),[(-9,101,27),(-29,96,31),(-39,79,30),(-33,63,25)] if z>0 else [(12,103,27),(-6,103,31),(-20,90,30),(-18,70,25)],F,1.)
-    for i in range(7): x=16-i*5.6; y=57-i*1.6-(3 if i>1 else 0); m.crystal('sl',f'sk{i}',(x,y-3,0),(x-5,y+7.4-abs(i-2)*.7,0),3,4,.7,.78,.8)
-    # šupiny na ramenou a hrudi, runy
+    m=Mon(); kbase(m); F=F_(v); m.mat('sk',['#8c4038','#b86458','#e09484','#f4b8a8','#fcd8cc','#ffffff'],w=2.4); adult(m,v,far=9,sock='ta',paw='cr'); ktan(m,9); claws(m,9,6.8)
+    pts,r=curl(m,-27,56,1,12.4,[6,7.4,8.2,7.6,6,3.4],-110,-440,n=15,dz=4); m.ell('ta','tail',(-27.4,56,3),(9,9,12),None,0,mode=1); d=A(*pts[-1])-A(*pts[-3])+A(-3,6,0); spade(m,'sp',A(*pts[-1])+F*4,d,18,8.2,F); m.ell('gl','sp',tuple(A(*pts[-1])+N(d)*8+F*4.6),(1.6,4.4,2),None,0,mode=1)
+    for i in range(2,13): p=A(*pts[i]); q=N(p-A(-27,56,1+4*i/15)); m.crystal('sl',f'ts{i}',tuple(p+q*r[i]*.8),tuple(p+q*(r[i]+8)+A(-1.4,1,0)),2.3,4,.8,.78,.9)
+    for z in(1,-1): dwing(m,z,(1,49,8.6),(-3,66,16),(-1,81,20) if z>0 else (10,82,20),[(-8,106,27),(-30,100,31),(-42,82,30),(-35,65,25)] if z>0 else [(14,107,27),(-6,108,31),(-22,94,30),(-20,72,25)],F,1.05)
+    hackle(m,F,[((17-i*5.4,57-i*1.7-(3 if i>1 else 0),(1.6 if i%2 else -1.6)),(-.75,1,.1)) for i in range(8)],14,4.2); 
+    for i in range(5): x=13-i*7.4; y=56-i*2.2-(2 if i>1 else 0); m.crystal('sl',f'sk{i}',(x,y-3,0),(x-7,y+12-abs(i-1.4)*1.3,0),3.2,4,.8,.78,.8)
     for z in(1,-1):
-        for i,(x,y,r0) in enumerate(((8,48,5),(15,47,4.8),(5,42,4.8),(12,41,5),(18.4,41,4.4),(8,35.4,4.4),(14.6,35,4.4))): m.poly('sl' if i%2 else 'sb',f'sc{z}{i%3}{i}',(x,y+1,z*(12.6-.06*abs(y-42))),(1,0,z*-.18),(-.12,1,z*-.12),[(-r0*.8,r0*.5),(r0*.8,r0*.5),(r0*.62,-r0*.5),(0,-r0*1.1),(-r0*.62,-r0*.5)],1,1.4,by=.0)
-    runes(m,'h7',(-21.4,39),13,1.); runes(m,'h-7',(-21.4,39),-13,1.)
-    m.ell('ho','co',(21.4,51,0),(11.4,2.4,12),(0,0,-32)); m.crystal('gl','cg',(33,46.6,1.4),(35.4,38.6,1.8),3.2,4,.5,.78,.6)
-    turn(m,v,-26,0); P,L=head(m,(29,68.4,0),1.03,.8,ear=1.02,tan='ta',open_=1)
+        for i,(x,y,r0) in enumerate(((8,48,5),(15,47,4.8),(5,42,4.8),(12,41,5),(18.4,41,4.4),(8,35.4,4.4),(14.6,35,4.4))): m.poly('sl' if i%2 else 'sb',f'sc{z}{i%3}{i}',(x,y+1,z*(12.6-.06*abs(y-42))),(1,0,z*-.18),(-.12,1,z*-.12),[(-r0*.8,r0*.5),(r0*.8,r0*.5),(r0*.62,-r0*.5),(0,-r0*1.4),(-r0*.62,-r0*.5)],1,1.4)
+        m.crystal('ho',f'sh{z}',(9,50,z*12),(1,60,z*19),3,5,.8,.3,.9)
+    runes(m,'h7',(-21.4,38),13,1.05); runes(m,'h-7',(-21.4,38),-13,1.05)
+    for i,(p,n) in enumerate(ringpts(26,(20.4,49,0),(.62,.78,0),11.8,12.6)): m.ell('ro','co',p,(2.3,2.2,2.3))
+    for i,(p,n) in enumerate(ringpts(11,(20.4,49,0),(.62,.78,0),12.8,13.6,.3)): m.crystal('ir',f'cs{i}',p,p+n*6.4,2.1,5,.85,.3,1)
+    m.at((24,58,0),(0,-6 if v=='b' else -23,5)); P,L=head(m,(30,66.6,0),1.03,.9,ear=.98,tan='ta',lay=1,snarl=1.1,teeth=v=='b')
     for z in(1,-1):
-        horn(m,f'hn{z}',bez([P(2,10,z*5),P(-6,20,z*7),P(-14,25,z*9),P(-19,34,z*10)],7),3.6); m.blade('gd',f'fl{z}',P(-1,-2,z*14),P(-15,1,z*20),3.6,1.4,side=(0,1,0)); m.blade('gd',f'fm{z}',P(-1,-8,z*13.6),P(-13,-10,z*19),3,1.3,side=(0,1,0)); m.cap('fg',f'fn{z}',P(L+.6,-9.6,z*3.6),P(L+1,-13.6,z*3.7),1.3,.4)
-    m.crystal('gl','rg',P(12.4,7.8,0),P(15.6,13.4,0),2.6,4,.5,.78,.6)
-    m.stamp(P(12.6,.4,7.9),["BB.....","BBBBBB.","BIIBooB","BIBoyoB",".BBooB.","..BBB.."],KE); m.stamp(P(14.4,.4,-6.2),["....BB",".BBBBB","BIIooB","BIoyoB",".BooB.","..BB.."],KE); m.stamp(P(L+3.2,-9.4,.2),["B...B...B",".BBB.BBB."],dict(B='#4c2c2c')); m.home(); return m
+        horn(m,f'hn{z}',bez([P(3,10,z*5),P(-7,19,z*8),P(-13,27,z*12),P(-6,39,z*13)],8),4)
+        for i,(y,l) in enumerate(((0,12),(-6,14),(-12,11))): d=N(A(-1,.35-i*.32,z*.5)); m.blade('fu' if i<2 else 'ta',f'fl{z}',P(-1,y,z*13.4),tuple(A(*P(-1,y,z*13.4))+d*l),3.6,1.6,side=(0,1,0))
+    m.crystal('gl','rg',P(13,8.4,0),P(15.4,14.4,0),2.3,4,.6,.78,.6); scar(m,P)
+    m.stamp(P(12.8,-.4,8.2),E1,KE); m.stamp(P(14.6,-.4,-6),E2,KE); m.stamp(P(L-1,-15.4,1),SN2,SK); m.home(); return m
 def kimeragon(v='f'):
-    m=Mon(); kbase(m); F=F_(v); adult(m,v,far=10,sock='ta',b=1.06,paw='cr'); ktan(m,10)
-    # ocas obtočený kolem dračí perly
-    c=A(-36,55,1); pts,r=curl(m,*c,17,[6.6,8.2,8.4,7.4,5.6,3],-105,-395,n=18,dz=6,sq=.16); d=A(*pts[-1])-A(*pts[-3]); m.chain('fu','tb',[(-23,42,0),(-28,41,0),(-34,39.6,1)],[8.6,7.8,6.8],3)
-    m.ell('gl','pe',tuple(c+A(0,0,7)),(7.4,7.4,7.4)); m.ell('gd','pe',tuple(c+A(2,-3,8)),(6.4,5,7),None,0,mode=1); 
-    for i in range(7): a=i*.9; m.blade('gd',f'pf{i}',tuple(c+A(5*math.cos(a),5*math.sin(a),7)),tuple(c+A(10.4*math.cos(a+.5),10.4*math.sin(a+.5)+2,8)),2.4,1,side=np.cross(F,A(math.cos(a),math.sin(a),0)))
-    for i in range(3,17): p=A(*pts[i]); q=N(p-c-A(0,0,6*i/18)); m.crystal('sl' if i%2 else 'ho',f'ts{i}',tuple(p+q*r[i]*.8),tuple(p+q*(r[i]+(7 if i%2 else 5))),2.4,4,.7,.78,.9)
-    e=A(*pts[-1]); [m.blade(('gd','gl')[q%2],f'tf{q}',tuple(e),tuple(e+N(A(-.5+.32*q,1,.1))*(15-abs(q-1.5)*2)),3,1.4,side=np.cross(F,A(0,1,0)),sharp=1.2) for q in range(4)]
-    for z in(1,-1): dwing(m,z,(2,51,9),(-3,71,19),(3,88,25) if z>0 else (17,90,26),[(-2,117,34),(-26,115,40),(-46,103,42),(-54,85,38),(-38,71,28)] if z>0 else [(30,115,34),(9,121,40),(-10,113,42),(-22,96,38),(-18,76,28)],F,1.3)
-    for i in range(8): x=17-i*5.6; y=59-i*1.6-(3 if i>1 else 0); m.crystal('sl',f'sk{i}',(x,y-3,0),(x-6,y+10-abs(i-2)*.9,0),3.6,4,.7,.78,.8)
-    # hrudní krunýř z obsidiánových šupin
-    for r_,(y,x0,n) in enumerate(((52,31,3),(46,33,4),(39.4,32.4,3),(33,29.6,2))):
-        for i in range(n): t=(i-(n-1)/2)*.62; p=A(16+(x0-16)*math.cos(t),y,13.4*math.sin(t)); m.poly('sl' if (i+r_)%2 else 'sb',f'cp{r_}{i}',tuple(p),(-math.sin(t),0,math.cos(t)),(-.14,1,0),[(-4.4,3),(4.4,3),(3.6,-2.6),(0,-6.4),(-3.6,-2.6)],1.2,1.6)
+    m=Mon(); kbase(m); F=F_(v); m.mat('sk',['#8c4038','#b86458','#e09484','#f4b8a8','#fcd8cc','#ffffff'],w=2.4); adult(m,v,far=10,sock='ta',b=1.08,paw='cr'); ktan(m,10); claws(m,10,7.3,8.6,2.2)
+    c=A(-36,55,1); pts,r=curl(m,*c,17,[6.6,8.2,8.4,7.4,5.6,3],-105,-395,n=18,dz=6,sq=.16); m.chain('fu','tb',[(-23,42,0),(-28,41,0),(-34,39.6,1)],[8.6,7.8,6.8],3)
+    m.ell('gl','pe',tuple(c+A(0,0,7)),(7.4,7.4,7.4)); m.ell('gd','pe',tuple(c+A(2,-3,8)),(6.4,5,7),None,0,mode=1); m.ell('mo','pe',tuple(c+A(-.4,.4,12)),(1.7,6,5),(0,0,12),0,mode=1)
+    for i in range(8): a=i*.785; m.blade('gd',f'pf{i}',tuple(c+A(5*math.cos(a),5*math.sin(a),7)),tuple(c+A(11.4*math.cos(a+.5),11.4*math.sin(a+.5)+3,8)),2.4,1,side=np.cross(F,A(math.cos(a),math.sin(a),0)))
+    for i in range(3,17): p=A(*pts[i]); q=N(p-c-A(0,0,6*i/18)); m.crystal('sl' if i%2 else 'ho',f'ts{i}',tuple(p+q*r[i]*.8),tuple(p+q*(r[i]+(10 if i%2 else 7))+A(-1.6,1.4,0)),2.7,4,.8,.78,.9)
+    e=A(*pts[-1]); [m.blade(('gd','gl')[q%2],f'tf{q}',tuple(e),tuple(e+N(A(-.5+.32*q,1,.1))*(17-abs(q-1.5)*2)),3.2,1.4,side=np.cross(F,A(0,1,0)),sharp=1.2) for q in range(4)]
+    for z in(1,-1): dwing(m,z,(2,51,9),(-4,71,19),(2,89,25) if z>0 else (17,91,26),[(-1,119,34),(-26,117,40),(-49,104,42),(-58,85,38),(-40,71,28)] if z>0 else [(33,117,34),(10,122,40),(-11,115,42),(-24,98,38),(-19,77,28)],F,1.35)
+    hackle(m,F,[((18-i*5.4,60-i*1.8-(3 if i>1 else 0),(2 if i%2 else -2)),(-.75,1,.1)) for i in range(8)],16,4.6)
+    for i in range(6): x=15-i*7; y=59-i*2.1-(2 if i>1 else 0); m.crystal('sl',f'sk{i}',(x,y-3,0),(x-9,y+16-abs(i-1.6)*1.8,0),3.9,4,.8,.78,.8)
+    for r_,(y,x0,n) in enumerate(((51,31,3),(45,33,4),(38.4,32.4,3),(32,29.6,2))):
+        for i in range(n): t=(i-(n-1)/2)*.62; p=A(16+(x0-16)*math.cos(t),y,13.4*math.sin(t)); m.poly('sl' if (i+r_)%2 else 'sb',f'cp{r_}{i}',tuple(p),(-math.sin(t),0,math.cos(t)),(-.14,1,0),[(-4.4,3),(4.4,3),(3.6,-2.6),(0,-8),(-3.6,-2.6)],1.2,1.6)
     for z in(1,-1):
-        for i,(x,y,r0) in enumerate(((6,51,5.4),(13.4,51,5.2),(2,44.4,5.2),(9.4,44,5.4),(16.6,44,5),(5.4,37,5),(12.6,36.6,5),(9.4,30,4.2))): m.poly('sl' if i%2 else 'sb',f'sc{z}{i}',(x,y+1,z*(13.4-.05*abs(y-42))),(1,0,z*-.18),(-.12,1,z*-.12),[(-r0*.8,r0*.5),(r0*.8,r0*.5),(r0*.62,-r0*.5),(0,-r0*1.1),(-r0*.62,-r0*.5)],1.1,1.5)
-        m.crystal('ho',f'sh{z}',(8,53,z*13),(1,63,z*20),3.4,5,.7,.3,.9)
-        for x,y in((25.4+(10 if z<0 else 0),3),(-16.6-(7.5 if z<0 else 0),3)):
-            for q in(-2,0,2): m.crystal('ho',f'cw{z}{x}{q}',(x-2.6,y,z*7+q*1.2),(x+3,y-1.8,z*7+q*1.5),1.5,5,.6,.3,1)
-    runes(m,'h7',(-21.6,40),13.4,1.2); runes(m,'h-7',(-21.6,40),-13.4,1.2)
+        for i,(x,y,r0) in enumerate(((6,51,5.4),(13.4,51,5.2),(2,44.4,5.2),(9.4,44,5.4),(16.6,44,5),(5.4,37,5),(12.6,36.6,5),(9.4,30,4.2))): m.poly('sl' if i%2 else 'sb',f'sc{z}{i}',(x,y+1,z*(13.6-.05*abs(y-42))),(1,0,z*-.18),(-.12,1,z*-.12),[(-r0*.8,r0*.5),(r0*.8,r0*.5),(r0*.62,-r0*.5),(0,-r0*1.4),(-r0*.62,-r0*.5)],1.1,1.5)
+        for q,(x,y,dx,dy,rr) in enumerate(((10,53,-7,13,4),(15,47,-3,11,3.2),(3,49,-10,9,3.2))): m.crystal('ho',f'sh{z}{q}',(x,y,z*13),(x+dx,y+dy,z*(22-q)),rr,5,.8,.3,.9)
+    runes(m,'h7',(-21.8,39),13.6,1.25); runes(m,'h-7',(-21.8,39),-13.6,1.25)
     for z,x,y in((7.2,16.4,17),(-7.2,25,17),(7.2,-26,17),(-7.2,-33,17)):
-        for i in range(6): a=i*1.047+.3; m.blade('gd',f'an{x}{i}',(x+4*math.cos(a),y-3,z+4*math.sin(a)),(x+4*math.cos(a)-3,y+(7 if i%2 else 5),z+6*math.sin(a)),2.4,1.1,side=np.cross((0,1,0),F))
-    # plamenná hříva
-    for k,(cx,cy,R0,n,L_,w) in enumerate(((13,56,11,10,16,4.6),(19,61,10,9,14,4.2))):
+        for i in range(6): a=i*1.047+.3; m.blade('gd',f'an{x}{i}',(x+4*math.cos(a),y-3,z+4*math.sin(a)),(x+4*math.cos(a)-4,y+(9 if i%2 else 6),z+6*math.sin(a)),2.5,1.1,side=np.cross((0,1,0),F))
+    for k,(cx,cy,R0,n,L_,w) in enumerate(((13,55,11,10,18,4.6),(19,59,10,9,16,4.2))):
         for i,(p,q) in enumerate(ringpts(n,(cx,cy,0),(.62,.78,0),R0,R0*1.08,.2+k*.3)):
             if q[0]>.35: continue
-            e_=N(q+A(-.8,.6,0)); m.blade('gd',f'mf{k}{i}',p,p+e_*L_*(1.15 if i%2 else .85),w,1.6,side=np.cross(e_,F),curve=2 if i%2 else -2,sharp=1.2); 
+            e_=N(q+A(-.9,.6,0)); m.blade('gd',f'mf{k}{i}',p,p+e_*L_*(1.15 if i%2 else .85),w,1.6,side=np.cross(e_,F),curve=2 if i%2 else -2,sharp=1.2)
             if i%2==k: m.blade('gl',f'mg{k}{i}',p+q*1.6,p+q*1.6+e_*L_*.55,w*.5,1.2,side=np.cross(e_,F),sharp=1.2)
-    turn(m,v,-26,0); P,L=head(m,(29,70,0),1.08,.88,ear=.98,tan='ta',open_=1)
+    m.at((24,58,0),(0,-6 if v=='b' else -23,6)); P,L=head(m,(31,67.6,0),1.09,1.0,ear=.96,tan='ta',lay=1,snarl=1.35,teeth=v=='b')
     for z in(1,-1):
-        horn(m,f'hn{z}',bez([P(3,10,z*5),P(-6,22,z*8),P(-20,26,z*13),P(-24,42,z*14)],9),4.6); horn(m,f'ho{z}',bez([P(-3,6,z*12),P(-12,9,z*18),P(-17,2,z*22),P(-10,-8,z*22)],7),3.2); m.cap('fg',f'fn{z}',P(L+.6,-9.6,z*3.8),P(L+1,-15,z*3.9),1.5,.4); m.crystal('sl',f'ck{z}',P(2,-9,z*14),P(-9,-13,z*21),2.8,4,.7,.78,.9)
-        m.ell('gl','head',P(9.4,-2.4,z*13),(5,1.2,4),(0,0,20),0,mode=1)
-    m.crystal('sl','nh0',P(5,11.4,0),P(6,21,0),2.6,4,.7,.78,.8)
-    m.crystal('gl','rg',P(13.6,5.8,0),P(16.6,9.8,0),2.6,4,.5,.78,.6)
-    m.stamp(P(12.6,.2,7.9),["BB.....","BBBBBB.","BIIoooB","BIoyyoB",".BoooB.","..BBB.."],KE); m.stamp(P(14.4,.2,-6.2),["....BB",".BBBBB","BIoooB","BIyyoB",".BooB.","..BB.."],KE); m.stamp(P(L+3.2,-9.4,.2),["B...B...B",".BBB.BBB."],dict(B='#4c2c2c')); m.home()
-    for i,(x,y,R0) in enumerate(((-58,68,2.2),(-60,48,1.6),(-52,88,1.8),(46,96,1.8))): m.ell('gl',f'em{i}',(x,y,6),(R0,R0*1.3,R0))
+        horn(m,f'hn{z}',bez([P(4,10,z*5),P(-8,20,z*9),P(-20,28,z*15),P(-10,48,z*15)],9),5); horn(m,f'ho{z}',bez([P(-3,4,z*13),P(-13,6,z*20),P(-16,-6,z*23),P(-2,-14,z*22)],7),3.6)
+        for i,(y,l) in enumerate(((-2,13),(-8,15),(-13,12))): d=N(A(-1,.3-i*.34,z*.5)); m.blade('fu' if i<2 else 'ta',f'fl{z}',P(-1,y,z*13.4),tuple(A(*P(-1,y,z*13.4))+d*l),3.8,1.6,side=(0,1,0))
+        m.ell('gl','head',P(9.4,-3.4,z*13),(5,1.1,4),(0,0,20),0,mode=1)
+    m.crystal('ho','nh',P(L+1,-1.6,0),P(L+3.4,6.6,0),2.2,5,.8,.3,1); m.crystal('gl','rg',P(13.4,8.4,0),P(15.8,15,0),2.5,4,.6,.78,.6); scar(m,P)
+    # žár v tlamě
+    m.ell('gl','maw',P(L-5,-14.5,0),(3.4,2.6,3.4),None,0); 
+    for z in(1,-1):
+        for i,(x,l) in enumerate(((L-4,10),(L-7,13))): m.blade(('gl','gd')[i],f'br{z}{i}',P(x,-13,z*(6+i)),tuple(A(*P(x,-13,z*(6+i)))+N(A(-.6,.35+i*.3,z*.5))*l),2.5,1.2,side=(0,1,.2),sharp=1.2)
+    m.stamp(P(12.8,-.4,8.2),E1,KE); m.stamp(P(14.6,-.4,-6),E2,KE); m.stamp(P(L-1,-16,1),SN2,SF); m.home()
+    for i,(x,y,R0) in enumerate(((-62,70,2.2),(-60,50,1.6),(-56,94,1.8),(50,96,1.8),(56,78,1.4))): m.ell('gl',f'em{i}',(x,y,6),(R0,R0*1.3,R0))
     return m
-SC=dict(taya=1.08,kimi=1.08,tayari=1.06,kimira=1.04,tayastra=1.0,kimeragon=.98)
+SC=dict(taya=1.08,kimi=1.08,tayari=1.06,kimira=1.02,tayastra=1.0,kimeragon=.95)
 if __name__=='__main__':
     o=[]
     for n in sys.argv[2:]: f=globals()[n]; o+=[render(f('f'),scale=SC[n],W=260,H=210,SS=4),render(f('b'),'b',scale=SC[n],W=260,H=210,SS=4)]
