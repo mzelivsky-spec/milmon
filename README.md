@@ -10,7 +10,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 - 94 Milmonů, 18 typů, legendy, které se ukážou jen v jedné sezóně
 - **14 míčků**, každý s vlastním efektem, ukazatel šance a hod na přesnost: zmáčkni A, když se kruhy potkají
 - **Vlohy:** každý typ má vlastní schopnost. V souboji tlačítko TYPY ukáže, co na soupeře platí, celá tabulka je v nabídce
-- přes 70 předmětů: léky, toniky, vitamíny, 12 svitků s útoky, bobule a věci, které Milmon drží
+- 68 předmětů: míčky, léky, toniky, vitamíny, 12 svitků s útoky, bobule a věci, které Milmon drží
 - **Milmodex se zajímavostmi:** ke každému druhu vloha, slabiny, výška, váha a kde žije
 - **Třpytiví Milmoni** ve vzácném zbarvení, 23 trofejí, denní dárek a každý den nová třpytivá místa
 - **Šiba Shibble** se vyvíjí šutrem, každý sezónní kámen z ní udělá jinou podobu. Štěňata sedávají v Kvítkově u Sezónního kamene
