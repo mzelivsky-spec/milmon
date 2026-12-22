@@ -2,6 +2,7 @@ import numpy as np, ctypes, colorsys, math
 from PIL import Image
 lib=ctypes.CDLL('/home/claude/m3/sculpt/rm.so')
 NP=164
+LAST=[None]*4   # projekce posledního snímku: x=p@R+LAST[2], y=LAST[3]-p@U
 class CP(ctypes.Structure): _fields_=[('type',ctypes.c_int),('mat',ctypes.c_int),('grp',ctypes.c_int),('mode',ctypes.c_int),('k',ctypes.c_float),('bc',ctypes.c_float*3),('br',ctypes.c_float),('n',ctypes.c_int),('p',ctypes.c_float*NP)]
 A=lambda *a:np.array(a,float)
 def N(a): a=np.asarray(a,float); return a/(np.linalg.norm(a)+1e-9)
@@ -132,7 +133,7 @@ def pix(m,view,mat,grp,prm,dep,sh,nr,SS,W,H,cam,lines,tiny=False):
                 if ch in cols: 
                     Y,X=y-rh//2+j,x-rw//2+i
                     if 0<=Y<H and 0<=X<W and rgb[Y,X,3]: rgb[Y,X,:3]=cols[ch]
-    ys,xs=np.where(rgb[...,3]>0); return rgb[ys.min():ys.max()+1,xs.min():xs.max()+1]
+    ys,xs=np.where(rgb[...,3]>0); LAST[:]=[R,U,W/2-xs.min(),H*.80-ys.min()]; return rgb[ys.min():ys.max()+1,xs.min():xs.max()+1]
 def sheet(ims,path,S=4,bg=(168,208,140),H=None,pad=8):
     H=H or max(i.shape[0] for i in ims)+pad; W=sum(i.shape[1]+pad for i in ims)+pad; o=Image.new('RGBA',(W*S,(H+pad)*S),(*bg,255)); x=pad
     for i in ims: q=Image.fromarray(i); o.alpha_composite(q.resize((q.width*S,q.height*S),0),(x*S,(H-i.shape[0])*S)); x+=i.shape[1]+pad
