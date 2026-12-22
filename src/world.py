@@ -25,7 +25,7 @@ R(19,17,20,61,'#')
 R(19,25,20,46,'.')                         # route has its own winding road
 R(6,52,33,53,'#'); 
 R(19,42,20,47,'#'); R(9,42,20,43,'#'); R(9,35,10,43,'#'); R(9,35,27,36,'#'); R(26,28,27,36,'#'); R(19,28,27,29,'#'); R(19,22,20,29,'#')
-R(7,18,58,19,'#'); R(46,9,47,33,'#')
+R(7,18,61,19,'#'); R(13,24,18,25,'#'); R(46,9,47,33,'#')
 R(7,53,8,59,'#')
 # ---- buildings
 build('house',9,47,4,3,1,'home'); R(10,50,10,51,'#')
@@ -57,7 +57,7 @@ F(5,50,8); F(14,50,17); F(22,50,25); F(31,50,34); F(17,57,18); F(22,45,34); F(4,
 F(21,21,24); F(33,16,36)
 for x,y in [(13,49),(14,49),(30,49),(8,49),(16,58),(17,58),(24,55),(23,55),(15,15),(16,15),(24,14),(32,14),(7,15),(16,23),(11,23),(37,17),(37,20)]:
     if g[y][x]=='.': g[y][x]='b'
-SIGNS={'21,48':'KVÍTKOV\nMěstečko, kde začínají legendy.','16,59':'LABORATOŘ\nprofesorky Jasany','21,44':'CESTA 1\nNa sever: Hvozdín. V trávě žijí divocí Milmoni!','21,20':'HVOZDÍN\nMěsto pod Hromovou plání','24,16':'ARÉNA HVOZDÍN\nVedoucí: Aurelia','38,20':'HROMOVÁ PLÁŇ\nPozor, silní Milmoni!','22,34':'TIP: Přes srázy se dá skákat dolů. Nahoru musíš oklikou.'}
+SIGNS={'21,48':'KVÍTKOV\nMěstečko, kde začínají legendy.','16,59':'LABORATOŘ\nprofesorky Jasany','21,44':'CESTA 1\nNa sever: Hvozdín. V trávě žijí divocí Milmoni!','21,20':'HVOZDÍN\nMěsto pod Hromovou plání','24,16':'ARÉNA HVOZDÍN\nVedoucí: Aurelia','38,20':'HROMOVÁ PLÁŇ\nPozor, silní Milmoni!','56,20':'CESTA 2\nNa východ: pobřeží a město Perlov','22,34':'TIP: Přes srázy se dá skákat dolů. Nahoru musíš oklikou.'}
 SIGNS={k:v for k,v in SIGNS.items()}
 for k in list(SIGNS):
     x,y=map(int,k.split(','))
@@ -73,9 +73,9 @@ for k in ITEMS:
 tr(0,0,W,4); tr(0,64,W,66); tr(0,4,4,64); tr(58,4,62,64); 
 tr(34,34,58,64) ; tr(36,54,58,64)
 tr(4,4,8,12); tr(8,4,18,10); tr(22,4,38,10); tr(16,10,18,16) ;tr(32,10,36,16)
-tr(4,24,18,30); tr(4,20,10,24); tr(32,22,38,46); tr(16,20,18,24); tr(28,20,38,24)
+tr(4,26,18,30); tr(4,20,10,26); tr(10,24,12,26); tr(16,20,18,22); tr(32,22,38,46); tr(28,20,38,24)
 tr(4,54,6,64); tr(22,62,36,64); tr(8,62,18,64)
-tr(48,4,58,8); tr(38,4,46,8); tr(20,45,20,45)
+tr(48,4,58,8); tr(38,4,46,8)
 tr(28,42,34,44); tr(4,43,8,45); tr(18,4,22,12); tr(18,14,22,16)
 import random; random.seed(5)
 for _ in range(46):

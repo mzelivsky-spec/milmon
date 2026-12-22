@@ -4,12 +4,22 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 **Hrát:** https://mzelivsky-spec.github.io/milmon/
 
+## Co ve hře je (verze 2.0)
+
+- 4 města a vesnice, 3 kraje, jeskyně, chrám a 3 arény s vlastní hádankou, 37 trenérů, zlý Tým Zatmění a souboj o titul šampiona
+- 81 Milmonů, 18 typů, legendy, které se ukážou jen v jedné sezóně
+- 28 předmětů včetně těch, které Milmon drží v souboji
+- **Pouto:** parťáka pohladíš, on pak ustojí ránu navíc a hledá pro tebe věci
+- **Výpravy:** Milmoni z boxu sbírají zkušenosti a předměty, i když je hra zavřená
+- **Deník úkolů**, rybaření, bobule a přelety po mapě
+- **Sezóny mění svět:** v zimě zamrzne moře a dojdeš až na ostrov
+
 ## Ovládání
 
 | Tlačítko | Klávesa | Co dělá |
 |---|---|---|
 | Kříž | šipky / WASD | chůze, výběr |
-| A | Z, mezerník | potvrdit, mluvit |
+| A | Z, mezerník | potvrdit, mluvit, pohladit parťáka, nahodit udici |
 | B | X | zpět, běh |
 | START | Enter | nabídka |
 | SELECT | M | mapa |
@@ -21,7 +31,9 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 ## Soubory
 
 - `index.html` – konzole a tlačítka
-- `core.js`, `battle.js`, `game.js` – jádro, souboje, svět a příběh
+- `core.js`, `battle.js`, `game.js` – jádro, souboje a svět
+- `story.js` – kraje, výskyt Milmonů, trenéři, příběh a úkoly (tady se upravují texty a týmy)
+- `extras.js` – pouto, výpravy, deník, rybaření, mapa, obchod a závěr
 - `data.js` – Milmoni, útoky, předměty
 - `audio.js` – hudba a zvuky
 - `meta.js` – mapy a rozměry obrázků (generované)

@@ -1,7 +1,11 @@
 'use strict';
-const VW=480,VH=320,T=WORLD.T,Z=3;
+let WORLD=WORLDS.world;const VW=480,VH=320,T=28,Z=3;
 const cv0=document.createElement('canvas');cv0.width=VW;cv0.height=VH;const g=cv0.getContext('2d');
-const IMG={},FILES=['ground0','ground1','ground2','ground3','objects','mons','icons','chars','fx','battle','balls','font','fonts','lab','center','gym'];
+const IMG={},FILES=['objects','mons','icons','chars','fx','battle','balls','font','fonts','lab','center','gym','gym2','gym3','h1','h2','cave','temple'];
+// země regionů se načítají až když jsou potřeba (šetří paměť telefonu)
+const GN={world:'ground',w1:'g1_',w2:'g2_'},GL={};
+function loadImg(f){if(IMG[f])return Promise.resolve();return GL[f]||(GL[f]=new Promise((res,rej)=>{const i=new Image();i.onload=()=>{IMG[f]=i;delete GL[f];res();};i.onerror=()=>{delete GL[f];rej(f);};i.src='assets/'+f+'.png';}));}
+async function needGround(m,s){const n=GN[m]+s;for(let q=0;q<4;q++){try{await loadImg(n);break;}catch(e){await wait(500);}}for(const k in IMG)if(/^(ground|g\d_)\d$/.test(k)&&!k.startsWith(GN[m]))delete IMG[k];}
 const CW=232,CH=136;
 let tick=0,mode='load',G=null,B=null,SCR=null,fade=0,fadeC='10,12,24',busy=0,mv=null,stepN=0,parts=[],shake=0;
 const R=Math.random,ri=(a,b)=>a+Math.floor(R()*(b-a+1)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pickW=(o)=>{let s=0;for(const k in o)s+=o[k];let r=R()*s;for(const k in o){r-=o[k];if(r<=0)return k;}return Object.keys(o)[0];};
@@ -61,6 +65,10 @@ function drawBall(k,x,y,rot){g.drawImage(IMG.balls,((Math.round(rot||0)%8)+8)%8*
 function part(o){parts.push(Object.assign({x:0,y:0,vx:0,vy:0,g:0,l:30,t:0,c:'#fff',s:2},o));}
 function stepParts(){for(const p of parts){p.t++;p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;}parts=parts.filter(p=>p.t<p.l);}
 function drawParts(){for(const p of parts){const s=p.shr?Math.max(1,p.s*(1-p.t/p.l)):p.s;if(p.star){const k=Math.round(p.s*(1-Math.abs(p.t/p.l*2-1)));r(p.x-k,p.y,k*2+1,1,p.c);r(p.x,p.y-k,1,k*2+1,p.c);if(k>2)r(p.x-1,p.y-1,3,3,'#fff');}else if(p.leaf){const f=(p.t>>2)&3;r(p.x,p.y,f&1?4:2,f&1?2:4,p.c);r(p.x+1,p.y+1,1,1,'rgba(255,255,255,.4)');}else if(p.ring){g.strokeStyle=p.c;g.lineWidth=1;g.beginPath();g.arc(Math.round(p.x),Math.round(p.y),p.s,0,7);g.stroke();}else r(p.x,p.y,s,s,p.c);}}
+/* ---------- pouto ---------- */
+const bond=m=>m.bo==null?40:m.bo,hearts=m=>clamp(Math.floor(bond(m)/50),0,5),addBo=(m,n)=>{m.bo=clamp(bond(m)+n,0,255);};
+function heart(x,y,c,s){s=s||1;['.##.##.','#######','#######','.#####.','..###..','...#...'].forEach((l,j)=>[...l].forEach((q,i)=>{if(q=='#')r(x+i*s,y+j*s,s,s,c);}));}
+function drawHearts(m,x,y){const n=hearts(m);for(let i=0;i<5;i++)heart(x+i*13,y,i<n?'#f05878':'rgba(40,40,60,.25)',1.5);}
 /* ---------- pravidla ---------- */
 const xpAt=L=>Math.floor(.8*L*L*L);
 function stats(m){const b=SP[m.id].b,L=m.lv,f=(v,i)=>Math.floor((2*v+(m.iv?m.iv[i]:8))*L/100)+5;return{hp:Math.floor((2*b.hp+(m.iv?m.iv[0]:8))*L/100)+L+10,atk:f(b.atk,1),def:f(b.def,2),mag:f(b.mag,3),spd:f(b.spd,4)};}
@@ -68,7 +76,7 @@ function mk(id,lv){const m={id,lv,xp:xpAt(lv),iv:[0,0,0,0,0].map(()=>ri(0,15)),m
 const nm=m=>SP[m.id].n;
 function eff(t,id){let e=1;for(const d of SP[id].t){const v=EFF[t][d];e*=v==null?1:v;}return e;}
 const sm=n=>n>=0?(2+n)/2:2/(2-n);
-function newGame(){return{v:1,map:'world',x:10,y:51,dir:0,season:0,steps:0,money:1000,party:[],box:[],bag:{},seen:{},got:{},beat:{},items:{},f:{},badge:0,name:'Milan',mus:true,t:0};}
+function newGame(){return{v:1,map:'world',x:10,y:51,dir:0,season:0,steps:0,money:1000,party:[],box:[],bag:{},seen:{},got:{},beat:{},items:{},f:{},q:{},bu:{},vis:{},exp:[],rep:0,badge:0,name:'Milan',mus:true,t:0};}
 const SAVE='milmon_gba_v1';
 const save=()=>{try{localStorage.setItem(SAVE,JSON.stringify(G));return true;}catch(e){return false;}};
 const load=()=>{try{return JSON.parse(localStorage.getItem(SAVE));}catch(e){return null;}};

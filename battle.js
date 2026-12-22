@@ -26,8 +26,8 @@ function drawMini(x,y){r(x,y,8,8,'#303848');r(x+1,y+1,6,6,'#26b0a0');r(x+3,y+3,2
 function drawLvl(L,x,y){win(x,y,150,140);const k=[['HP','hp'],['Útok','atk'],['Obrana','def'],['Magie','mag'],['Rychlost','spd']];k.forEach((q,i)=>{txt(q[0],x+16,y+12+i*23,'#303848',{sh:'#d8dce8'});txt(L.d?'+'+(L.n[q[1]]-L.o[q[1]]):L.n[q[1]],x+134,y+12+i*23,L.d?'#2c9858':'#303848',{al:'right',sh:'#d8dce8'});});}
 const DH=new Map(),dh=m=>DH.has(m)?DH.get(m):m.hp;
 async function tween(m,to){to=clamp(Math.round(to),0,stats(m).hp);const f=m.hp;m.hp=to;const d=Math.abs(f-to)/stats(m).hp;await anim(220+d*800,t=>DH.set(m,f+(to-f)*t));DH.delete(m);}
-function dmg(a,d,m,A,D){const s=stats(a),q=stats(d),ph=m.k=='p';let at=(ph?s.atk*sm(A.atk):s.mag*sm(A.mag)),df=(ph?q.def*sm(D.def):q.mag*sm(D.mag));if(ph&&a.st=='brn')at*=.6;const e=eff(m.t,d.id),stab=SP[a.id].t.includes(m.t)?1.5:1,se=B.bg<4&&SEASONS[G.season].b.includes(m.t)?1.15:1,cr=R()<(m.fx.crit?.18:.06);
- return{d:e?Math.max(1,Math.floor(((2*a.lv/5+2)*m.p*at/df/50+2)*stab*e*se*(cr?1.6:1)*(.86+R()*.14))):0,e,cr};}
+function dmg(a,d,m,A,D){const s=stats(a),q=stats(d),ph=m.k=='p';let at=(ph?s.atk*sm(A.atk):s.mag*sm(A.mag)),df=(ph?q.def*sm(D.def):q.mag*sm(D.mag));if(ph&&a.st=='brn')at*=.6;const e=eff(m.t,d.id),stab=SP[a.id].t.includes(m.t)?1.5:1,se=B.bg<4&&SEASONS[G.season].b.includes(m.t)?1.15:1,cr=R()<(m.fx.crit?.18:.06)+(a.it=='zub'?.14:0)+(a===B.me&&hearts(a)>=4?.06:0);
+ return{d:e?Math.max(1,Math.floor(((2*a.lv/5+2)*m.p*at/df/50+2)*stab*(a.it=='amulet'&&stab>1?1.15:1)*e*se*(cr?1.6:1)*(.86+R()*.14))):0,e,cr};}
 function ai(a,d){const o=a.mv.filter(q=>q.pp>0);if(!o.length)return null;let bs=-1,b=o[0];for(const q of o){const m=MV[q.id];let s=m.p?m.p*eff(m.t,d.id)*(SP[a.id].t.includes(m.t)?1.5:1):(m.fx.st&&!d.st?55:m.fx.heal&&a.hp<stats(a).hp*.4?120:R()<.3?60:12);s*=B.tr?.8+R()*.4:.3+R();if(s>bs){bs=s;b=q;}}return b;}
 const SN={atk:'Útok',def:'Obrana',mag:'Magie',spd:'Rychlost'};
 async function chg(side,k,by){const m=B[side],s=B.sg[side];if(s[k]+by>6||s[k]+by<-6){await say(`${SN[k]} už víc ${by>0?'nevzroste':'neklesne'}.`);return;}s[k]+=by;AU.sfx(by>0?'stat':'down');const p=pos(side),up=by>0;await anim(520,t=>{if(tick%2==0)part({x:p[0]-50+R()*100,y:p[1]-(up?0:80)-R()*20,vy:up?-2.2:2.2,l:26,c:up?'#ff9a5a':'#6aa8ff',s:3});});const f=k!='atk';await say(`${who(side)}: ${SN[k]} ${by>0?'se zvýšil':'se snížil'}${f?'a':''}!`);}
@@ -54,8 +54,10 @@ async function useMove(side,q){const o=side=='me'?'foe':'me',a=B[side],d=B[o],fa
  AU.sfx(h.e>1?'sup':h.e<1?'weak':'hit');B.hit={t:m.t,me:o=='me',f:0};if(h.e>1||h.cr||m.fx.god)shake=m.fx.god?8:5;
  for(let i=0;i<14;i++)part({x:p1[0]-10+R()*20,y:p1[1]-56+R()*20,vx:R()*6-3,vy:R()*5-3.4,g:.18,l:26,c:C[ri(0,2)],s:ri(2,5),shr:1});
  await anim(420,t=>{B.hit.f=t;fd.x=Math.sin(t*26)*5*(1-t);fd.a=t>.3&&Math.floor(t*12)%2?.15:1;});fd.a=1;fd.x=0;B.hit=null;shake=0;if(B.tint>0)anim(300,t=>{if(B)B.tint=.7*(1-t);});
+ let sv=null;if(h.d>=d.hp){if(d.it=='satek'&&d.hp==stats(d).hp&&d.hp>1&&!B.ws.has(d)){sv='s';B.ws.add(d);}else if(o=='me'&&d.hp>1&&!B.bo.has(d)&&hearts(d)>=3&&R()<(hearts(d)-2)*.12){sv='b';B.bo.add(d);}if(sv)h.d=d.hp-1;}
  const real=Math.min(d.hp,h.d);await tween(d,d.hp-h.d);
  if(h.cr)await say('Kritický zásah!');if(h.e>1)await say('Je to super účinné!');else if(h.e<1)await say('Není to moc účinné…');
+ if(sv=='s')await say(`${who(o)} to ustál díky Pevnému šátku!`);if(sv=='b'){for(let i=0;i<8;i++)part({x:MX0[0]-40+R()*80,y:MX0[1]-30-R()*50,vy:-1.2,l:40,c:'#ff7898',star:1,s:6});AU.sfx('heal');await say(`${nm(d)} vydržel, aby tě nezklamal!`);}
  if(m.fx.drain&&a.hp<stats(a).hp){await anim(420,()=>part({x:p1[0]+R()*40-20,y:p1[1]-50+R()*30,vx:(p0[0]-p1[0])/26,vy:(p0[1]-p1[1])/26,l:26,c:'#b8f090',s:3}));await tween(a,a.hp+real*m.fx.drain);await say(`${nm(a)} vysál energii.`);}
  if(d.hp>0&&m.fx.ch&&R()<m.fx.ch){if(m.fx.st)await setSt(o,m.fx.st);else await chg(o,m.fx.foe,m.fx.by);}}
 async function faint(side){const f=B.fx[side];AU.cry(B[side].id,.7);await wait(250);AU.sfx('faint');await anim(420,t=>{f.y=t*70;f.a=1-t;});f.hide=true;f.nohud=true;await say(`${who(side)} omdlel!`);}
@@ -69,7 +71,7 @@ async function throwBall(k){const it=ITEMS[k],f=B.foe,s=stats(f),fx=B.fx.foe;giv
  B.ball={k:it.k,x:60,y:210,r:0};AU.sfx('thr');await anim(620,t=>{B.ball.x=60+(FX0[0]-60)*t;B.ball.y=210+(76-210)*t-Math.sin(t*Math.PI)*80;B.ball.r=t*22;});B.ball.r=0;AU.sfx('open');B.flash=.5;
  await anim(420,t=>{B.flash=.5*(1-t);fx.w=t;fx.s=1-t*.92;fx.y=-60*t;for(let i=0;i<2;i++)part({x:FX0[0]+R()*70-35,y:80+R()*50-25,vx:0,vy:0,l:14,c:'#fff',star:1,s:6});});fx.hide=true;B.flash=0;
  await anim(420,t=>{B.ball.y=76+(FX0[1]-20-76)*Math.min(1,t*1.4)-(t>.71?Math.abs(Math.sin((t-.71)/.29*Math.PI))*10:0);});B.ball.y=FX0[1]-16;AU.sfx('shake');await wait(350);
- let bonus=it.ball;if(k=='season'&&SP[f.id].s==G.season)bonus=3;const a=clamp((3*s.hp-2*f.hp)/(3*s.hp)*SP[f.id].cr*bonus*(f.st=='slp'?2:f.st?1.5:1),1,255),p=a>=255?1:Math.pow(a/255,.5);let ok=true,n=0;
+ let bonus=it.ball;if(k=='season'&&SP[f.id].s==G.season)bonus=3;if(k=='cball'&&(B.bg==5||B.fish))bonus=3;const a=clamp((3*s.hp-2*f.hp)/(3*s.hp)*SP[f.id].cr*bonus*(f.st=='slp'?2:f.st?1.5:1),1,255),p=a>=255?1:Math.pow(a/255,.5);let ok=true,n=0;
  for(;n<3;n++){if(R()>Math.pow(p,.62)){ok=false;break;}AU.sfx('shake');await anim(420,t=>{B.ball.x=FX0[0]+Math.sin(t*Math.PI*2)*5;B.ball.r=Math.round(Math.sin(t*Math.PI*2)*1.2);});B.ball.x=FX0[0];B.ball.r=0;await wait(330);}
  if(!ok){AU.sfx('open');B.ball=null;fx.hide=false;await anim(280,t=>{fx.s=.08+.92*t;fx.w=1-t;fx.y=-60*(1-t);});fx.s=1;fx.w=0;fx.y=0;AU.cry(f.id);await say(['Ale ne! Vyskočil ven!','Škoda, už to skoro bylo!','Ach! Zdálo se, že je chycený!'][n]);return false;}
  AU.sfx('click');for(let i=0;i<10;i++)part({x:FX0[0]+R()*50-25,y:FX0[1]-20-R()*30,vy:-.6,l:34,c:'#ffe060',star:1,s:7});await wait(500);AU.stop();AU.sfx('caught');await say(`Skvěle! ${nm(f)} je chycený!`);
@@ -79,13 +81,15 @@ async function learn(m,k){if(m.mv.some(q=>q.id==k))return;if(m.mv.length<4){m.mv
  await say(`${nm(m)} se chce naučit ${MV[k].n}, ale umí už čtyři útoky.`);show(`Který útok má zapomenout kvůli ${MV[k].n}?`);
  const i=await choose(m.mv.map(q=>({t:MV[q.id].n,r:MV[q.id].p||'–'})).concat([{t:MV[k].n+' neučit'}]),{x:210,y:60,w:260});if(i<0||i==4){await say(`${nm(m)} se ${MV[k].n} nenaučil.`);return;}
  const o=MV[m.mv[i].id].n;m.mv[i]={id:k,pp:MV[k].pp};AU.sfx('item');await say(`Raz, dva… ${nm(m)} zapomněl ${o} a naučil se ${MV[k].n}!`);}
-async function lvlUp(m,inB){const o=stats(m);m.lv++;const n=stats(m);m.hp=Math.min(n.hp,m.hp+n.hp-o.hp);if(m.hp<=0&&!inB)m.hp=0;AU.sfx('lvl');await say(`${nm(m)} dosáhl levelu ${m.lv}!`);if(inB){B.lvl={o,n,d:1};await press1();B.lvl.d=0;await press1();B.lvl=null;}
+async function lvlUp(m,inB){const o=stats(m);m.lv++;const n=stats(m);m.hp=Math.min(n.hp,m.hp+n.hp-o.hp);if(m.hp<=0&&!inB)m.hp=0;addBo(m,2);AU.sfx('lvl');await say(`${nm(m)} dosáhl levelu ${m.lv}!`);if(inB){B.lvl={o,n,d:1};await press1();B.lvl.d=0;await press1();B.lvl=null;}
  for(const[l,k]of SP[m.id].ls)if(l==m.lv)await learn(m,k);}
 const press1=()=>new Promise(res=>{ui.msg={p:[ui.msg?ui.msg.p[ui.msg.i]:['']],i:0,n:1e9,res};});
 async function gainXp(m,v,inB){await say(`${nm(m)} získal ${v} zkušeností.`,inB?{auto:1}:null);const goal=m.xp+v;while(m.lv<100){const z=xpAt(m.lv+1),to=Math.min(goal,z),f=m.xp;if(inB){AU.sfx('xp');await anim(300+400*(to-f)/(z-xpAt(m.lv)),t=>{B.xpv=f+(to-f)*t;});}m.xp=to;B&&(B.xpv=null);if(goal>=z)await lvlUp(m,inB);else break;}}
-async function battle(foes,o){o=o||{};const pm=mode;AU.play(o.boss?'boss':o.tr?'battle':'battle');AU.sfx('enc');parts=[];
+async function foeTurn(q){if(B.hl>0&&B.foe.hp<stats(B.foe).hp*.28){B.hl--;await say(`${B.tr.n} používá Velký lektvar!`,{auto:1});AU.sfx('heal');for(let i=0;i<10;i++)part({x:FX0[0]-40+R()*80,y:FX0[1]-R()*70,vy:-1,l:30,c:'#a8ffb8',star:1,s:5});await tween(B.foe,B.foe.hp+stats(B.foe).hp*.6);await say(`${who('foe')} se uzdravil.`);return;}await useMove('foe',q);}
+const spdOf=(m,s)=>stats(m).spd*sm(B.sg[s].spd)*(m.st=='par'?.5:1)*(m.it=='boty'?1.25:1);
+async function battle(foes,o){o=o||{};const pm=mode;AU.play(o.song||(o.boss?'boss':'battle'));AU.sfx('enc');parts=[];
  await anim(520,t=>{fadeC='255,255,255';fade=Math.floor(t*6)%2?.75:0;});fadeC='10,12,24';WIPE=0;await anim(520,t=>{WIPE=t;});
- const me=G.party.find(m=>m.hp>0);foes.forEach(f=>{});B={foe:foes[0],me,foes,tr:o.tr||null,trX:0,pl:0,in:1,hud:0,dark:1,bg:o.gym?4:G.season,weather:!o.gym,flash:0,fx:{foe:{x:0,y:0,a:1,s:1,w:0,hide:!!o.tr},me:{x:0,y:0,a:1,s:1,w:0,hide:true,nohud:true}},sg:{me:{atk:0,def:0,mag:0,spd:0},foe:{atk:0,def:0,mag:0,spd:0}},used:new Set()};mode='battle';WIPE=0;ui.msg=null;
+ const me=G.party.find(m=>m.hp>0);foes.forEach(f=>{});B={foe:foes[0],me,foes,tr:o.tr||null,trX:0,pl:0,in:1,hud:0,dark:1,bg:o.bg!=null?o.bg:o.gym?4:bgOf(),weather:!o.gym&&(o.bg==null?bgOf():o.bg)<4,ws:new Set(),bo:new Set(),hl:o.hl||0,fish:o.fish,flash:0,fx:{foe:{x:0,y:0,a:1,s:1,w:0,hide:!!o.tr},me:{x:0,y:0,a:1,s:1,w:0,hide:true,nohud:true}},sg:{me:{atk:0,def:0,mag:0,spd:0},foe:{atk:0,def:0,mag:0,spd:0}},used:new Set()};mode='battle';WIPE=0;ui.msg=null;
  await anim(780,t=>{B.in=1-t;});B.in=0;await anim(160,t=>{B.dark=1-t;});B.dark=0;
  if(o.tr){await say(`${o.tr.n} tě vyzývá na souboj!`);await say(`${o.tr.n} posílá ${nm(foes[0])}!`,{auto:1});await anim(260,t=>{B.trX=t*300;});B.fx.foe.nohud=true;B.hud=1;await foeOut(foes[0]);}
  else{seen(B.foe.id);AU.cry(B.foe.id);B.hud=.001;anim(300,t=>{B.hud=t;});await say(o.intro||`Divoký ${nm(B.foe)} vyskočil z trávy!`);}
@@ -97,14 +101,15 @@ async function battle(foes,o){o=o||{};const pm=mode;AU.play(o.boss?'boss':o.tr?'
    else if(c==2){const i=await partyMenu({pick:q=>q.hp>0&&q!==m,title:'Koho pošleš?'});if(i<0)continue;act={k:'sw',i};}
    else{if(o.tr){await say('Ze souboje s trenérem se neutíká!');continue;}if(stats(m).spd>=stats(B.foe).spd||R()<.62){AU.sfx('door');await say('Uf, podařilo se ti utéct!');res='run';act={k:'run'};}else{await say('Útěk se nepovedl!');act={k:'none'};}}}
   if(res)break;const fq=ai(B.foe,m);
-  if(act.k=='mv'){const pa=act.q&&MV[act.q.id].fx.pri||0,pb=fq&&MV[fq.id].fx.pri||0,sa=stats(m).spd*sm(B.sg.me.spd)*(m.st=='par'?.5:1),sb=stats(B.foe).spd*sm(B.sg.foe.spd)*(B.foe.st=='par'?.5:1),first=pa!=pb?pa>pb:sa==sb?R()<.5:sa>sb;
-   for(const s of first?['me','foe']:['foe','me']){if(B.me.hp>0&&B.foe.hp>0)await useMove(s,s=='me'?act.q:fq);}}
+  if(act.k=='mv'){const pa=act.q&&MV[act.q.id].fx.pri||0,pb=fq&&MV[fq.id].fx.pri||0,sa=spdOf(m,'me'),sb=spdOf(B.foe,'foe'),first=pa!=pb?pa>pb:sa==sb?R()<.5:sa>sb;
+   for(const s of first?['me','foe']:['foe','me']){if(B.me.hp>0&&B.foe.hp>0)await(s=='me'?useMove('me',act.q):foeTurn(fq));}}
   else{if(act.k=='sw'){await say(`${nm(m)}, zpátky!`,{auto:1});const f=B.fx.me;AU.sfx('open');await anim(260,t=>{f.w=t;f.s=1-t*.95;});f.hide=true;await sendOut(G.party[act.i]);}
    if(act.k=='item'){give(act.it.k,-1);await say(`Použil jsi: ${ITEMS[act.it.k].n}.`,{auto:1});await applyItem(act.it.k,act.it.m,true);}
    if(act.k=='ball'&&await throwBall(act.b)){res='caught';break;}
-   if(B.foe.hp>0)await useMove('foe',fq);}
+   if(B.foe.hp>0)await foeTurn(ai(B.foe,B.me));}
+  for(const s of['me','foe'])if(B[s].hp>0&&B[s].it=='plast'&&B[s].hp<stats(B[s]).hp&&B.me.hp>0&&B.foe.hp>0){const p=pos(s);AU.sfx('heal');await anim(260,()=>part({x:p[0]+R()*60-30,y:p[1]-R()*50,vy:-1,l:18,c:'#ffd860',star:1,s:4}));await tween(B[s],B[s].hp+Math.max(1,stats(B[s]).hp/14));}
   for(const s of['me','foe'])if(B[s].hp>0&&(B[s].st=='brn'||B[s].st=='psn')&&B.me.hp>0&&B.foe.hp>0){const p=pos(s);await anim(300,()=>part({x:p[0]+R()*60-30,y:p[1]-R()*50,vy:-1.5,l:18,c:B[s].st=='brn'?'#ff8030':'#b860d0',s:4,shr:1}));await tween(B[s],B[s].hp-Math.max(1,stats(B[s]).hp/(B[s].st=='brn'?14:10)));await say(`${who(s)} trpí ${B[s].st=='brn'?'popálením':'otravou'}.`);}
-  if(B.foe.hp<=0){await faint('foe');const v=Math.max(1,Math.floor(SP[B.foe.id].xp*B.foe.lv/7*(o.tr?1.6:1.25)));
+  if(B.foe.hp<=0){await faint('foe');const v=Math.max(1,Math.floor(SP[B.foe.id].xp*B.foe.lv/7*(o.tr?1.6:1.25)*(B.me.it=='vejce'?1.5:1)));addBo(B.me,1);
    if(B.me.hp>0)await gainXp(B.me,v,true);const rest=G.party.filter(q=>q!==B.me&&q.hp>0);if(rest.length){await say('I zbytek týmu získal trochu zkušeností.');for(const q of rest){q.xp+=Math.floor(v*.4);while(q.lv<100&&q.xp>=xpAt(q.lv+1)){const mmm=B.xpv;await lvlUp(q,false);}}}
    const nx=foes.find(q=>q.hp>0);if(nx){await say(`${o.tr.n} posílá ${nm(nx)}!`,{auto:1});await foeOut(nx);}else res='win';}
   if(B.me.hp<=0){await faint('me');if(G.party.some(q=>q.hp>0)){if(res!='win'){const i=await partyMenu({pick:q=>q.hp>0,title:'Koho pošleš?',force:true});await sendOut(G.party[i]);}}else res='lose';}}
@@ -113,7 +118,7 @@ async function battle(foes,o){o=o||{};const pm=mode;AU.play(o.boss?'boss':o.tr?'
  else if(res=='lose'){await say('Nezbývá ti žádný Milmon, který by mohl bojovat…');await say('Všechno se ti zatmělo před očima!');}
  await fadeTo(1,320);const ev=res=='lose'?[]:[...G.party];B=null;parts=[];mode=pm;ui.msg=null;
  if(res=='lose'&&o.safe)healAll();
- else if(res=='lose'){G.money-=Math.floor(G.money/10);healAll();const c=G.f.center?['center',6,5]:['world',10,51];G.map=c[0];G.x=c[1];G.y=c[2];G.dir=c[0]=='center'?1:0;fol=null;}
+ else if(res=='lose'){G.money-=Math.floor(G.money/10);healAll();const c=G.f.center?['center',6,5]:['world',10,51];if(G.f.center)G.f.back=G.f.cback||[9,16,'world'];else await needGround('world',G.season);G.map=c[0];G.x=c[1];G.y=c[2];G.dir=c[0]=='center'?1:0;fol=null;}
  else for(const m of ev)await evoCheck(m);
  AU.stop();mapMusic();await fadeTo(0,320);if(res=='lose'&&!o.safe)await say(G.map=='center'?'Sestra: Tvoji Milmoni už jsou v pořádku. Příště to vyjde!':'Máma: Odpočiň si, zlato. Tvoji Milmoni už jsou zase fit.');save();return res;}
 let WIPE=0;
@@ -142,6 +147,7 @@ async function evolve(m,to){const pm=mode,ps=SCR,from=m.id,on=SP[from].n,nn=SP[t
   const o=stats(m);m.id=to;const n=stats(m);m.hp=Math.min(n.hp,m.hp+n.hp-o.hp);got(to);S.panel={o,n};AU.sfx('evo');await wait(300);await say(god?`Zrodilo se božstvo! ${on} se proměnil v ${nn}!`:`Gratulujeme! ${on} se vyvinul v ${nn}!`);S.panel=null;for(const[l,k]of SP[to].ls)if(l==m.lv)await learn(m,k);}
  await fadeTo(1,300);parts=[];mode=pm;SCR=ps;}
 /* ---------- předměty ---------- */
-async function applyItem(k,m,inB){const it=ITEMS[k];if(it.hp){AU.sfx('heal');const o=m.hp;await tween(m,m.hp+it.hp);await say(`${nm(m)} si doplnil ${m.hp-o} HP.`);}
+async function applyItem(k,m,inB){const it=ITEMS[k];if(it.hp){AU.sfx('heal');const o=m.hp;await tween(m,m.hp+it.hp);if(it.cure2)m.st=null;if(it.bo)addBo(m,it.bo);await say(`${nm(m)} si doplnil ${m.hp-o} HP.`);}
+ if(it.pp){m.mv.forEach(q=>q.pp=MV[q.id].pp);AU.sfx('heal');await say(`${nm(m)} má zase plno PP.`);}if(it.bst)for(const s of it.bst)await chg('me',s,2);
  if(it.cure){m.st=null;AU.sfx('heal');await say(`${nm(m)} je zase v pořádku.`);}if(it.rev){m.hp=Math.floor(stats(m).hp/2);AU.sfx('heal');await say(`${nm(m)} se probral!`);}}
-const canUse=(k,m)=>{const it=ITEMS[k];return it.hp?m.hp>0&&m.hp<stats(m).hp:it.cure?!!m.st&&m.hp>0:it.rev?m.hp<=0:it.lv?m.lv<100&&m.hp>0:it.star?!!SP[m.id].ev&&m.hp>0:false;};
+const canUse=(k,m)=>{const it=ITEMS[k];return it.held?true:it.bst?!!B&&m===B.me:it.pp?m.hp>0&&m.mv.some(q=>q.pp<MV[q.id].pp):it.hp?m.hp>0&&(m.hp<stats(m).hp||(it.cure2&&!!m.st)):it.cure?!!m.st&&m.hp>0:it.rev?m.hp<=0:it.lv?m.lv<100&&m.hp>0:it.star?!!SP[m.id].ev&&m.hp>0:false;};

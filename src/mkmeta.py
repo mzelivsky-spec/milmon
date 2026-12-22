@@ -1,0 +1,13 @@
+import json
+m=json.load(open('game/meta.json')); w0=json.load(open('game/world.json')); w2=json.load(open('game/world2.json')); r=json.load(open('game/rooms.json'))
+for k in('atlas','rowh'): w0.pop(k,None)
+w0['name']='Údolí Kvítkov'; w0['tree']=['tree','tree2']; w0['warps']={'61,18':['w1',1,20,3],'61,19':['w1',1,21,3]}
+A,B=w2['regions']; A['warps']={'0,20':['world',60,18,2],'0,21':['world',60,19,2]}
+def put(R,x,y,c): assert R['grid'][y][x]=='.',(x,y,R['grid'][y][x]); R['grid'][y]=R['grid'][y][:x]+c+R['grid'][y][x+1:]
+put(A,42,27,'M'); put(B,34,12,'M')
+al={'home':'h1','rival':'h2','house3':'h2','p1':'h2','p2':'h1','p3':'h1','m1':'h2','m2':'h1','obs':'lab'}
+for k,a in al.items(): r[k]=dict(r[a],img=a)
+J=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':'))
+s=open('game/meta.js').read() if False else ''
+old=open('game_v13/meta.js').read(); i=old.index('const MC='); META=old[i:old.index(';\nconst WORLD=')]
+open('game/meta.js','w').write(META+',\nATLAS='+J(w2['atlas'])+',ROWH='+str(w2['rowh'])+',\nWORLDS={world:'+J(w0)+',\nw1:'+J(A)+',\nw2:'+J(B)+'},\nROOMS='+J(r)+';\n')
