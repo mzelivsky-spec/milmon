@@ -8,11 +8,14 @@ def base(m,fur=RED,cre=CRE,**kw):
     m.mat('ti',['#241210','#3c2018','#54301e','#704428','#8c5a38','#a87450'],w=1.3)
     m.mat('sc',['#123c2c','#1c5c40','#2a8058','#44a474','#74c898','#b4ecc4']); m.mat('sw',['#2a5c48','#8cc4a0','#c0e8cc','#e4f8e8','#ffffff','#ffffff'],w=1.2)
     m.mat('ro',['#5c1420','#8c2030','#b83444','#dc5458','#f08078','#fcb0a0'],w=1.4); m.mat('st',['#2c2c38','#4c4c5c','#707084','#9898a8','#c0c0cc','#ecece8'],w=1.6)
-def head(m,c,s=1.,mz=1.,fur='fu',cr='cr',ear=1.,tip=None,cheek=1.,smile=True,grp='head',open_=0,dots=None):
+def head(m,c,s=1.,mz=1.,fur='fu',cr='cr',ear=1.,tip=None,cheek=1.,smile=True,grp='head',open_=0,dots=None,tan=None):
     P=lambda x,y,z:(c[0]+x*s,c[1]+y*s,c[2]+z*s); r=lambda *a:tuple(q*s for q in a)
     m.ell(fur,grp,P(0,0,0),r(14.6,13.4,15.2)); m.ell(fur,grp,P(3,4,0),r(12,9.4,13),None,4*s)
     for z in(1,-1): m.ell(fur,grp,P(1.5,-5.2,z*8.4),r(10.6,8.6,8.4),None,5*s)
     L=8+10*mz; m.cap(fur,grp,P(8,-5.6,0),P(L,-6.6,0),7.4*s,4.9*s,5*s)
+    if tan:
+        dots=dots or tan
+        for z in(1,-1): m.ell(tan,grp,P(5,-6.6,z*12.2),r(11.4,8.6,8.8),(0,0,14),0,mode=1); m.ell(tan,grp,P(L-2,-6.8,z*5),r(11,5.6,5),None,0,mode=1)
     # urajiro: tváře, tlama, brada
     for z in(1,-1): m.ell(cr,grp,P(7.6,-9.4,z*11.4),r(10.6,7.4,8.4),(0,0,14),0,mode=1); m.ell(cr,grp,P(L-1,-9.4,z*4.2),r(9.4,5.7,5.2),None,0,mode=1); m.ell(dots or cr,grp,P(11.4,7.3,z*6.6),r(4.4,2.2,2.9),(z*18,0,-20),0,mode=1)
     m.ell(cr,grp,P(6,-15,0),r(16,6.6,15),None,0,mode=1)

@@ -27,7 +27,7 @@ function drawLvl(L,x,y){win(x,y,150,140);const k=[['HP','hp'],['Útok','atk'],['
 const DH=new Map(),dh=m=>DH.has(m)?DH.get(m):m.hp;
 async function tween(m,to){to=clamp(Math.round(to),0,stats(m).hp);const f=m.hp;m.hp=to;const d=Math.abs(f-to)/stats(m).hp;await anim(220+d*800,t=>DH.set(m,f+(to-f)*t));DH.delete(m);}
 function dmg(a,d,m,A,D){const s=stats(a),q=stats(d),ph=m.k=='p';let at=(ph?s.atk*sm(A.atk):s.mag*sm(A.mag)),df=(ph?q.def*sm(D.def):q.mag*sm(D.mag));if(ph&&a.st=='brn')at*=.6;const e=eff(m.t,d.id),stab=SP[a.id].t.includes(m.t)?1.5:1,se=B.bg<4&&SEASONS[G.season].b.includes(m.t)?1.15:1,cr=R()<(m.fx.crit?.18:.06)+(a.it=='zub'?.14:0)+(a===B.me&&hearts(a)>=4?.06:0);
- return{d:e?Math.max(1,Math.floor(((2*a.lv/5+2)*m.p*at/df/50+2)*stab*(a.it=='amulet'&&stab>1?1.15:1)*e*se*(cr?1.6:1)*(.86+R()*.14))):0,e,cr};}
+ return{d:e?Math.max(1,Math.floor(((2*a.lv/5+2)*m.p*at/df/50+2)*(a===B.me&&FEMI(a.id)&&duo()?1.12:1)*stab*(a.it=='amulet'&&stab>1?1.15:1)*e*se*(cr?1.6:1)*(.86+R()*.14))):0,e,cr};}
 function ai(a,d){const o=a.mv.filter(q=>q.pp>0);if(!o.length)return null;let bs=-1,b=o[0];for(const q of o){const m=MV[q.id];let s=m.p?m.p*eff(m.t,d.id)*(SP[a.id].t.includes(m.t)?1.5:1):(m.fx.st&&!d.st?55:m.fx.heal&&a.hp<stats(a).hp*.4?120:R()<.3?60:12);s*=B.tr?.8+R()*.4:.3+R();if(s>bs){bs=s;b=q;}}return b;}
 const SN={atk:'Útok',def:'Obrana',mag:'Magie',spd:'Rychlost'};
 async function chg(side,k,by){const m=B[side],s=B.sg[side];if(s[k]+by>6||s[k]+by<-6){await say(`${SN[k]} už víc ${by>0?'nevzroste':'neklesne'}.`);return;}s[k]+=by;AU.sfx(by>0?'stat':'down');const p=pos(side),up=by>0;await anim(520,t=>{if(tick%2==0)part({x:p[0]-50+R()*100,y:p[1]-(up?0:80)-R()*20,vy:up?-2.2:2.2,l:26,c:up?'#ff9a5a':'#6aa8ff',s:3});});const f=k!='atk';await say(`${who(side)}: ${SN[k]} ${by>0?'se zvýšil':'se snížil'}${f?'a':''}!`);}
@@ -39,7 +39,7 @@ async function useMove(side,q){const o=side=='me'?'foe':'me',a=B[side],d=B[o],fa
  if(a.st=='slp'){if(--a.sl<=0){a.st=null;await say(`${who(side)} se probudil!`);}else{await say(`${who(side)} tvrdě spí.`);return;}}
  if(a.st=='par'&&R()<.25){await say(`${who(side)} je paralyzovaný a nemůže se hýbat!`);return;}
  const m=q?MV[q.id]:MV.naraz;if(q)q.pp--;await say(`${who(side)} použil ${m.n}!`,{auto:1});
- if(m.a&&R()*100>m.a){await wait(200);await say('Ale minul!');return;}
+ if(m.a&&R()*100>m.a){await wait(200);await say('Útok minul!');return;}
  const dir=side=='me'?1:-1,p0=pos(side),p1=pos(o),C=PC[m.t];
  if(m.k=='x'){AU.sfx('stat');await anim(420,t=>{fa.y=-Math.abs(Math.sin(t*Math.PI*2))*8;});fa.y=0;
   if(m.fx.st){await anim(620,()=>{for(let i=0;i<2;i++)part({x:p0[0]+dir*30,y:p0[1]-60+R()*20,vx:dir*(4+R()*3),vy:side=='me'?-1.6-R():1.4+R(),l:40,c:C[ri(0,2)],s:3,leaf:m.t=='L'});});if(!await setSt(o,m.fx.st))await say('Nic se nestalo.');}
@@ -126,7 +126,8 @@ function drawCmd(i){navy(0,232,480,88);const m=ui.msg;if(m)m.p[0].forEach((l,k)=
 function drawMoves(i,u){gold(0,232,330,88);u.items.forEach((q,k)=>{const x=34+(k%2)*152,y=248+(k>>1)*30;if(k==i)arrow(x-16,y+5);txt(MV[q.id].n,x,y,q.pp?'#404048':'#b0a0a0',{sh:'#d0d0d8'});});gold(330,232,150,88);const q=u.items[i],m=MV[q.id];txt('PP',346,246,'#404048',{sh:'#d0d0d8'});txt(q.pp+'/'+m.pp,464,246,'#404048',{al:'right',sh:'#d0d0d8'});badge(m.t,346,270,52);const e=B&&m.p?eff(m.t,B.foe.id):1;small(m.p?'síla '+m.p:'podpora',404,270,'#606878');small(G.got[B.foe.id]||G.seen[B.foe.id]?(e>1?'super účinné':e==0?'nepůsobí':e<1?'slabé':m.p?'běžné':''):'',346,290,e>1?'#2c9858':e<1?'#c05040':'#808898');}
 /* ---------- evoluce ---------- */
 async function evoCheck(m){const e=SP[m.id].ev;if(e&&m.lv>=e[0]&&m.hp>0)await evolve(m,e[1]);}
-const EPAL={F:['#0e2a44','#17505e','#2f8a80','#8cf0dc'],W:['#2a1444','#4c2470','#8448a0','#f0b8ff'],L:['#141c4c','#24387c','#4870b8','#b8d8ff']},GPAL={F:['#0c0414','#2c0c30','#6c1c58','#ffd060'],G:['#04100c','#0c3024','#1c6c48','#a8ffcc'],W:['#040820','#101c54','#2c3c98','#90f0ff']};
+const duo=()=>G.party.some(m=>m.hp>0&&TAY(m.id))&&G.party.some(m=>m.hp>0&&KIM(m.id));
+const EPAL={H:['#1c1440','#3c2c78','#7c5cc0','#ffe8a0'],D:['#0c0818','#241440','#58289c','#70ffdc'],F:['#0e2a44','#17505e','#2f8a80','#8cf0dc'],W:['#2a1444','#4c2470','#8448a0','#f0b8ff'],L:['#141c4c','#24387c','#4870b8','#b8d8ff']},GPAL={F:['#0c0414','#2c0c30','#6c1c58','#ffd060'],G:['#04100c','#0c3024','#1c6c48','#a8ffcc'],W:['#040820','#101c54','#2c3c98','#90f0ff']};
 const SPAL=[['#3c1430','#6c2850','#b85888','#ffd8ec'],['#3c0c08','#7c2410','#d0601c','#ffe890'],['#1c1a14','#40382c','#7c6844','#ffcc68'],['#0c1840','#1c3c74','#3c84b8','#d0fff4']];
 async function evolve(m,to,sea){const pm=mode,ps=SCR,from=m.id,on=SP[from].n,nn=SP[to].n,god=SP[to].lg==2,ty=SP[from].t[0],S={a:0,w:0,cur:from,oth:to,k:1,ray:0,fin:0,panel:null,sh:0,dk:0,ttl:0,run:0};mode='show';ui.msg=null;AU.stop();
  SCR=()=>{const c=sea!=null?SPAL[sea]:(god?GPAL[ty]:EPAL[ty])||EPAL.F,cy=god?146:150;g.save();if(S.sh)g.translate(Math.round(Math.sin(tick*2.3)*S.sh),Math.round(Math.cos(tick*1.9)*S.sh*.6));

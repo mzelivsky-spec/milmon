@@ -39,8 +39,8 @@ const ui={msg:null,menu:null},anims=[];
 function anim(ms,fn){return new Promise(res=>anims.push({ms,fn,t:0,res}));}
 const wait=ms=>anim(ms,()=>{});
 const MW=()=>mode=='battle'?440:434;
-function say(t,o){return new Promise(res=>{const L=wrap(t,MW()),p=[],n=mode=='battle'?3:3;for(let i=0;i<L.length;i+=n)p.push(L.slice(i,i+n));ui.msg=Object.assign({p,i:0,n:0,res},o||{});});}
-function show(t){const w=mode=='battle'?200:MW();ui.msg={p:[wrap(t,w).slice(0,3)],i:0,n:1e9,res:null};}
+function say(t,o){t=femT(t);return new Promise(res=>{const L=wrap(t,MW()),p=[],n=mode=='battle'?3:3;for(let i=0;i<L.length;i+=n)p.push(L.slice(i,i+n));ui.msg=Object.assign({p,i:0,n:0,res},o||{});});}
+function show(t){t=femT(t);const w=mode=='battle'?200:MW();ui.msg={p:[wrap(t,w).slice(0,3)],i:0,n:1e9,res:null};}
 function choose(items,o){return new Promise(res=>{ui.menu=Object.assign({items,i:0,top:0,x:300,y:8,w:172,cols:1,rows:Math.min(items.length,8),cancel:true,res},o||{});if(ui.menu.i>=ui.menu.rows)ui.menu.top=ui.menu.i-ui.menu.rows+1;});}
 async function yes(q){show(q);const i=await choose(['Ano','Ne'],{x:380,y:172,w:90});ui.msg=null;return i==0;}
 async function run(f){busy++;try{await f();}catch(e){console.error(e);}finally{busy--;if(!busy)ui.msg=null;}}
