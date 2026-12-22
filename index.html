@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>MILMON: Seasons of Legends (GBA edice)</title>
-<meta name="claude:search" content="MILMON: Seasons of Legends (GBA edice) je hratelná pixel art RPG hra ve stylu kapesních konzolí. 81 druhů Milmonů v 18 typech, evoluce do tří až čtyř podob, legendární božstva, tahové souboje s trenéry a arénou, chytání v trávě, dvě městečka a čtyři sezóny. Tělo konzole s křížem a tlačítky A, B, L, R, SELECT, START a režim na celou obrazovku na šířku; monster-taming, creature collector.">
+<meta name="description" content="MILMON: Seasons of Legends, pixelová RPG hra s chytáním Milmonů a čtyřmi sezónami.">
+<meta name="claude:search" content="MILMON: Seasons of Legends (GBA edice) je hratelná pixel art RPG hra ve stylu kapesních konzolí. 94 druhů Milmonů v 18 typech, evoluce do tří až čtyř podob, legendární božstva, tahové souboje s trenéry a arénou, chytání v trávě, dvě městečka a čtyři sezóny. Tělo konzole s křížem a tlačítky A, B, L, R, SELECT, START a režim na celou obrazovku na šířku; monster-taming, creature collector.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0c0b12">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MILMON">
-<link rel="apple-touch-icon" href="assets/icon180.png"><link rel="icon" href="assets/icon180.png"><link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icon180.png"><link rel="icon" href="assets/icon192.png"><link rel="manifest" href="manifest.json">
 <style>
 @font-face{font-family:Jersey;src:url(assets/jersey.ttf);font-display:swap}@font-face{font-family:Jersey;src:url(assets/jersey-ext.ttf);font-display:swap;unicode-range:U+0100-02AF}
 :root{--s1:#6d60bd;--s2:#4d4296;--s3:#352c70;--edge:#241d52;--lip:#8f83dc;--ink:#cfc8f6;--dim:#8d83c8;--key:#26213c;--key2:#3d3658;--keyd:#110e1f;--ab1:#e0587f;--ab2:#b62f5c;--abd:#6d1739}
@@ -71,6 +72,13 @@ button:focus-visible{outline:2px solid #ffe890;outline-offset:2px}
 #gba.full .pl.on::before{background:rgba(225,220,255,.6)}
 #gba.full #be{left:calc(var(--MX)*1px + env(safe-area-inset-left)*var(--sa,1))}#gba.full #bs{right:calc(var(--MX)*1px + env(safe-area-inset-right)*var(--sa,1))}
 #gba.full #fx{display:grid;right:calc(var(--MX)*1px + var(--M)*.5px - 18px + env(safe-area-inset-right)*var(--sa,1));bottom:4px;width:36px;height:32px;color:#6f6a88}
+#inst{position:absolute;left:50%;top:calc(var(--CH)*1px + 88px + env(safe-area-inset-top));transform:translateX(-50%);z-index:6;white-space:nowrap;padding:11px 20px;border-radius:14px;background:#f3cf62;color:#3a2a08;font-size:19px;box-shadow:0 4px 0 #9a7418,0 8px 18px rgba(0,0,0,.4);touch-action:manipulation}
+#gba.full #inst{top:auto;bottom:14px}
+#dlg{position:fixed;inset:0;z-index:9;background:rgba(8,6,20,.78);display:flex;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));touch-action:auto}
+#dlg .box{width:100%;max-width:440px;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:#f8f6ff;color:#2c2a44;border:3px solid #3a4258;box-shadow:inset 0 0 0 3px #e8bc68;border-radius:12px;padding:18px 18px 20px;font-size:18px;line-height:1.3}
+#dlg h2{margin:0 0 6px;font-size:26px;font-weight:400;color:#4d4296}#dlg h3{margin:16px 0 6px;font-size:20px;font-weight:400;color:#a04820}#dlg p{margin:6px 0}#dlg ol{margin:6px 0;padding-left:22px}
+#dlg .row{display:flex;gap:8px;margin:8px 0}#dlg button{flex:1;min-height:46px;padding:9px 12px;border-radius:9px;background:#e4def8;color:#352c70;font-size:18px;touch-action:manipulation;box-shadow:0 2px 0 #b4a8dc}#dlg button:active{transform:translateY(2px);box-shadow:none}#dlg .wide{display:block;width:100%;margin:8px 0;text-align:left}#dlg .main{text-align:center;margin-top:16px;background:#6d60bd;color:#fff;box-shadow:0 2px 0 #352c70}
+#dlg textarea{width:100%;font:15px ui-monospace,monospace;padding:9px;border:2px solid #b4a8dc;border-radius:8px;background:#fff;color:#2c2a44;resize:none;user-select:text;-webkit-user-select:text;touch-action:auto}#dlg .ok{color:#1c7a48}#dlg .bad{color:#b8322c}#dlg .cf{background:#fff3cf;border-radius:9px;padding:0 10px}#dlg .cf:empty{display:none}
 #err{position:fixed;left:0;right:0;top:40%;text-align:center;font-size:20px}
 </style>
 </head>
@@ -78,6 +86,7 @@ button:focus-visible{outline:2px solid #ffe890;outline-offset:2px}
 <div id="gba" data-skin="">
  <div id="bez"><div id="bar"><span id="led"></span><span>POWER</span><button id="logo" aria-label="MILMON Advance, změnit barvu konzole"><b>MILMON</b> ADVANCE</button><button id="fs" aria-label="Celá obrazovka"><svg viewBox="0 0 16 16"><path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5"/></svg></button></div>
  <canvas id="c" width="1440" height="960" aria-label="Herní obrazovka MILMON"></canvas><div id="bot"></div></div>
+ <button id="inst" style="display:none">Nainstalovat jako appku</button>
  <div id="pad">
   <button class="sh" id="bl" aria-label="L, zapnout nebo vypnout běh">L <small>BĚH</small></button><button class="sh" id="br" aria-label="R, tvůj tým"><small>TÝM</small> R</button>
   <div id="dpad" role="group" aria-label="Směrový kříž"><svg viewBox="0 0 132 132"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4366"/><stop offset=".5" stop-color="#2b2542"/><stop offset="1" stop-color="#1c182d"/></linearGradient></defs>
@@ -92,6 +101,6 @@ button:focus-visible{outline:2px solid #ffe890;outline-offset:2px}
  </div>
 </div>
 <div id="err" role="status"></div>
-<script src="meta.js"></script><script src="data.js"></script><script src="audio.js"></script><script src="core.js"></script><script src="battle.js"></script><script src="game.js"></script><script src="story.js"></script><script src="extras.js"></script>
+<script src="meta.js"></script><script src="data.js"></script><script src="audio.js"></script><script src="core.js"></script><script src="battle.js"></script><script src="game.js"></script><script src="story.js"></script><script src="facts.js"></script><script src="plus.js"></script><script src="extras.js"></script>
 </body>
 </html>

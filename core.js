@@ -1,12 +1,12 @@
 'use strict';
 let WORLD=WORLDS.world;const VW=480,VH=320,T=28,Z=3;
 const cv0=document.createElement('canvas');cv0.width=VW;cv0.height=VH;const g=cv0.getContext('2d');
-const IMG={},FILES=['objects','mons','icons','chars','fx','battle','balls','font','fonts','lab','center','gym','gym2','gym3','h1','h2','cave','temple','stones'];
+const IMG={},FILES=['objects','mons','icons','chars','fx','battle','balls','font','fonts','lab','center','gym','gym2','gym3','h1','h2','cave','temple','stones','items'];
 // země regionů se načítají až když jsou potřeba (šetří paměť telefonu)
 const GN={world:'ground',w1:'g1_',w2:'g2_'},GL={};
 function loadImg(f){if(IMG[f])return Promise.resolve();return GL[f]||(GL[f]=new Promise((res,rej)=>{const i=new Image();i.onload=()=>{IMG[f]=i;delete GL[f];res();};i.onerror=()=>{delete GL[f];rej(f);};i.src='assets/'+f+'.png';}));}
 async function needGround(m,s){const n=GN[m]+s;for(let q=0;q<4;q++){try{await loadImg(n);break;}catch(e){await wait(500);}}for(const k in IMG)if(/^(ground|g\d_)\d$/.test(k)&&!k.startsWith(GN[m]))delete IMG[k];}
-const CW=232,CH=136;
+const CW=236,CH=140;
 let tick=0,mode='load',G=null,B=null,SCR=null,fade=0,fadeC='10,12,24',busy=0,mv=null,stepN=0,parts=[],shake=0;
 const R=Math.random,ri=(a,b)=>a+Math.floor(R()*(b-a+1)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pickW=(o)=>{let s=0;for(const k in o)s+=o[k];let r=R()*s;for(const k in o){r-=o[k];if(r<=0)return k;}return Object.keys(o)[0];};
 /* ---------- text ---------- */
@@ -55,7 +55,7 @@ function drawMenu(){const u=ui.menu;if(!u)return;if(u.draw){u.draw(u.i,u);return
 const tc=document.createElement('canvas');tc.width=CW;tc.height=CH;const tg=tc.getContext('2d');
 // dýchání: horní část spritu se posune o 1 px, žádné rozmazání
 function drawMon(id,cx,by,o){o=o||{};const sx=id%MC*CW,sy=(Math.floor(id/MC)+(o.back?MR:0))*CH,h=META.mons[id][o.back?3:1],ph=o.still?0:Math.round((Math.sin(tick*.055+id*1.7)+1)/2*(o.back?2:1)),cut=Math.round(CH-h*.42);
- let src=IMG.mons,X=sx,Y=sy;if(o.w>0||o.dark>0){tg.globalCompositeOperation='source-over';tg.clearRect(0,0,CW,CH);tg.drawImage(IMG.mons,sx,sy,CW,CH,0,0,CW,CH);tg.globalCompositeOperation='source-atop';tg.fillStyle=o.w>0?`rgba(${o.wc||'255,255,255'},${o.w})`:`rgba(16,20,40,${o.dark})`;tg.fillRect(0,0,CW,CH);src=tc;X=0;Y=0;}
+ let src=IMG.mons,X=sx,Y=sy;const shc=o.sh&&shinyCv(id,o.back);if(shc){src=shc;X=0;Y=0;}if(o.w>0||o.dark>0){tg.globalCompositeOperation='source-over';tg.clearRect(0,0,CW,CH);tg.drawImage(src,X,Y,CW,CH,0,0,CW,CH);tg.globalCompositeOperation='source-atop';tg.fillStyle=o.w>0?`rgba(${o.wc||'255,255,255'},${o.w})`:`rgba(16,20,40,${o.dark})`;tg.fillRect(0,0,CW,CH);src=tc;X=0;Y=0;}
  g.save();if(o.a!=null)g.globalAlpha=o.a;const s=o.s==null?1:o.s;const x=Math.round(cx-CW/2*s),y=Math.round(by-CH*s);
  if(o.flip){g.translate(Math.round(cx)*2,0);g.scale(-1,1);}
  if(s!=1)g.drawImage(src,X,Y,CW,CH,x,y,CW*s,CH*s);else{g.drawImage(src,X,Y,CW,cut,x,y+ph,CW,cut);g.drawImage(src,X,Y+cut,CW,CH-cut,x,y+cut,CW,CH-cut);}g.restore();}
@@ -78,8 +78,23 @@ function eff(t,id){let e=1;for(const d of SP[id].t){const v=EFF[t][d];e*=v==null
 const sm=n=>n>=0?(2+n)/2:2/(2-n);
 function newGame(){return{v:1,map:'world',x:10,y:51,dir:0,season:0,steps:0,money:1000,party:[],box:[],bag:{},seen:{},got:{},beat:{},items:{},f:{},q:{},bu:{},vis:{},exp:[],rep:0,badge:0,name:'Milan',mus:true,t:0};}
 const SAVE='milmon_gba_v1';
-const save=()=>{try{localStorage.setItem(SAVE,JSON.stringify(G));return true;}catch(e){return false;}};
-const load=()=>{try{return JSON.parse(localStorage.getItem(SAVE));}catch(e){return null;}};
+/* ---------- ukládání: hlavní uložení, kopie v druhém úložišti a pět starších záloh ---------- */
+let savT=0,savAt=0,savOk=true,idb=null;
+const okG=o=>!!(o&&typeof o=='object'&&Array.isArray(o.party)&&o.bag&&o.got&&typeof o.map=='string');
+const parseG=t=>{try{const o=JSON.parse(t);return okG(o)?o:null;}catch(e){return null;}};
+const save=()=>{let ok=false;try{G.sv=Date.now();const t=JSON.stringify(G);try{localStorage.setItem(SAVE,t);ok=true;}catch(e){}if(idbPut('main',t))ok=true;}catch(e){}savOk=ok;savAt=performance.now();if(ok)savT=50;return ok;};
+const load=()=>{try{return parseG(localStorage.getItem(SAVE));}catch(e){return null;}};
+function idbOpen(){return new Promise(res=>{try{const q=indexedDB.open('milmon',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>{idb=q.result;res(true);};q.onerror=q.onblocked=()=>res(false);setTimeout(()=>res(false),1500);}catch(e){res(false);}});}
+function idbPut(k,v){if(!idb)return false;try{idb.transaction('s','readwrite').objectStore('s').put(v,k);return true;}catch(e){return false;}}
+function idbGet(k){return new Promise(res=>{if(!idb)return res(null);try{const q=idb.transaction('s').objectStore('s').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null);setTimeout(()=>res(null),1500);}catch(e){res(null);}});}
+const backups=()=>{const o=[];for(let i=0;i<5;i++)try{const q=JSON.parse(localStorage.getItem(SAVE+'_b'+i));if(q&&parseG(q.d))o.push(Object.assign(q,{i}));}catch(e){}return o.sort((a,b)=>b.t-a.t);};
+function backup(o,n){if(!okG(o)||!o.party.length)return false;try{const L=backups(),d=JSON.stringify(o),free=[0,1,2,3,4].find(i=>!L.some(q=>q.i==i)),i=free!=null?free:L[L.length-1].i,v=JSON.stringify({t:Date.now(),n,d});localStorage.setItem(SAVE+'_b'+i,v);idbPut('b'+i,v);return true;}catch(e){return false;}}
+async function loadBest(){let a=load();const b=parseG(await idbGet('main'));if(b&&(!a||(b.sv||0)>(a.sv||0)))a=b;if(!a){for(let i=0;i<5;i++){const v=await idbGet('b'+i);try{if(v&&!localStorage.getItem(SAVE+'_b'+i))localStorage.setItem(SAVE+'_b'+i,v);}catch(e){}}const L=backups();if(L.length)a=parseG(L[0].d);}return a;}
+/* ---------- třpytivé zbarvení ---------- */
+const SHC=new Map();
+function shinyCv(id,back){const k=id+(back?'b':'f');if(SHC.has(k))return SHC.get(k);let q=null;try{q=document.createElement('canvas');q.width=CW;q.height=CH;const x=q.getContext('2d',{willReadFrequently:true});x.drawImage(IMG.mons,id%MC*CW,(Math.floor(id/MC)+(back?MR:0))*CH,CW,CH,0,0,CW,CH);const im=x.getImageData(0,0,CW,CH),d=im.data,h0=[.5,.36,.62,.44,.28,.72][id%6];
+  for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const R0=d[i]/255,G0=d[i+1]/255,B0=d[i+2]/255,M=Math.max(R0,G0,B0),m=Math.min(R0,G0,B0),c=M-m;let h=0;if(c>0)h=M==R0?((G0-B0)/c+6)%6:M==G0?(B0-R0)/c+2:(R0-G0)/c+4;h=(h/6+h0)%1*6;const s2=Math.min(c*1.12+(M>.75&&c<.12?.05:0),M),lo=M-s2,X=s2*(1-Math.abs(h%2-1)),t=h<1?[s2,X,0]:h<2?[X,s2,0]:h<3?[0,s2,X]:h<4?[0,X,s2]:h<5?[X,0,s2]:[s2,0,X],y0=.3*R0+.59*G0+.11*B0,y1=.3*(t[0]+lo)+.59*(t[1]+lo)+.11*(t[2]+lo),k2=(y0-y1)*.55;for(let j=0;j<3;j++)d[i+j]=clamp(Math.round((t[j]+lo+k2)*255),0,255);}
+  x.putImageData(im,0,0);}catch(e){q=null;}if(SHC.size>10)SHC.delete(SHC.keys().next().value);SHC.set(k,q);return q;}
 const give=(k,n)=>{G.bag[k]=(G.bag[k]||0)+n;if(G.bag[k]<=0)delete G.bag[k];};
 const healAll=()=>G.party.forEach(m=>{m.hp=stats(m).hp;m.st=null;m.mv.forEach(q=>q.pp=MV[q.id].pp);});
 const seen=id=>{G.seen[id]=1;},got=id=>{G.seen[id]=1;G.got[id]=1;};
