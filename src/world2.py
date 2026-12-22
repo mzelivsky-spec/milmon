@@ -98,7 +98,7 @@ def coast(n):
     put(g,'l',(45,18) if g[18][45]=='.' else (45,19),(48,19),(45,23),(48,23)); put(g,'k',(44,30),(45,30),(49,30),(44,29)); put(g,'b',(39,23),(44,20),(49,22),(54,22),(56,19),(62,19))
     tr(0,0,W,4); tr(0,4,4,12); tr(4,4,14,10); tr(14,4,24,10); tr(24,4,38,8); tr(48,2,W,9); tr(0,12,2,20); tr(0,22,2,34); tr(62,8,W,28); tr(28,12,28,12); tr(24,18,26,24); tr(14,18,24,20); tr(4,28,10,29); tr(38,6,44,10)
     tr(14,28,24,29); tr(29,27,37,29); tr(57,9,62,15)
-    S={'11,22':'CESTA 2\nPobřežní stezka. Na východ: Perlov','44,15':'PERLOV\nMěsto, kde i vítr chutná po moři','53,16':'ARÉNA PERLOV\nVedoucí: Marína, paní přílivu' if False else '','45,28':'PŘÍSTAV PERLOV\nLodě dnes nevyplouvají. Prý kvůli lidem v černém.','45,4':'KŘIŠŤÁLOVÁ JESKYNĚ\nNa druhém konci začínají hory.','59,31':'MAJÁK\nSvítí i ve dne, kdyby se někdo ztratil.'}
+    S={'11,22':'CESTA 2\nPobřežní stezka. Na východ: Perlov','44,15':'PERLOV\nMěsto, kde i vítr chutná po moři. Zmrzlina bohužel taky.','53,16':'ARÉNA PERLOV\nVedoucí: Marína, paní přílivu' if False else '','45,28':'PŘÍSTAV PERLOV\nLodě dnes nevyplouvají. Prý kvůli lidem v černém.','45,4':'KŘIŠŤÁLOVÁ JESKYNĚ\nNa druhém konci začínají hory.','59,31':'MAJÁK\nSvítí i ve dne, kdyby se někdo ztratil. Vypínač se ztratil taky.'}
     S={k:v for k,v in S.items() if v}; S['57,15']='ARÉNA PERLOV\nVedoucí: Marína, paní přílivu' 
     I={'8,31':['ether',1],'30,33':['cball',3],'36,22':['hyper',2],'20,41':['royal',1],'22,16':['xatk',2],'32,11':['revive',1],'5,14':['repel',2],'56,41':['uball',3],'41,38':['zub',1],'15,34':['star',1]}
     X={'0,20':['world',60,18,2],'0,21':['world',60,19,2]}
@@ -123,7 +123,7 @@ def mount(n):
     put(g,'c',(26,42),(39,42),(17,31),(42,36),(29,17),(32,24),(55,33),(29,4),(34,4)); put(g,'o',(25,41),(42,34),(17,26),(32,19),(52,33),(55,37),(26,8)); put(g,'l',(29,12),(32,12),(22,13),(45,13),(29,8),(32,8))
     tr(0,0,W,2); tr(0,2,24,8); tr(33,2,W,8); tr(0,8,8,16); tr(52,8,W,28); tr(0,16,4,34); tr(10,17,10,17); tr(12,18,18,24); tr(0,40,8,44); tr(54,16,56,22); tr(46,16,52,18); tr(8,8,12,12); tr(10,20,12,24)
     for x,y in [(3,35),(8,36),(13,35),(22,35),(28,36),(34,35),(23,28),(33,28),(45,31),(48,33),(36,18),(42,19),(48,18),(36,24),(44,24),(6,24),(12,25),(3,45),(9,47),(15,45),(20,48),(32,46),(37,48),(46,46),(52,48),(57,45),(58,31),(59,37)]: n['trees'].append((x,y))
-    S={'29,46':'CESTA 3\nHorská stezka. Pozor na padající hvězdy!','29,13':'HVĚZDOV\nNejblíž nebi v celém Čtyřdobí','43,13':'ARÉNA HVĚZDOV\nVedoucí: Orion, strážce hvězd','49,13':'HVĚZDÁRNA\nVstup volný, ticho prosím','52,32':'STARÝ CHRÁM\nVstup zakázán!','33,10':'VRCHOL ŠAMPIONŮ\nJen pro držitele tří odznaků'}
+    S={'29,46':'CESTA 3\nHorská stezka. Pozor na padající hvězdy! A na horala Kryštofa.','29,13':'HVĚZDOV\nNejblíž nebi v celém Čtyřdobí. Zábradlí prosíme neolizovat!','43,13':'ARÉNA HVĚZDOV\nVedoucí: Orion, strážce hvězd','49,13':'HVĚZDÁRNA\nVstup volný, ticho prosím. Hvězdy spí ve dne.','52,32':'STARÝ CHRÁM\nVstup zakázán!','33,10':'VRCHOL ŠAMPIONŮ\nJen pro držitele tří odznaků'}
     I={'24,41':['maxp',2],'36,43':['ether',2],'14,31':['uball',3],'22,20':['star',1],'42,17':['revive',2],'52,25':['vejce',1],'4,33':['xdef',2],'29,6':['hyper',3],'46,43':['satek',1],'10,41':['candy',5]}
     X={'27,51':['cave',4,2,0],'28,51':['cave',5,2,0]}
     return S,I,X

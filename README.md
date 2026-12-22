@@ -4,7 +4,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 **Hrát:** https://mzelivsky-spec.github.io/milmon/
 
-## Co ve hře je (verze 3.0)
+## Co ve hře je (verze 3.1)
 
 - 8 měst a vesnic, 4 kraje, jeskyně, chrám, sopečný kráter a **6 arén** s vlastní hádankou i odznakem, 61 trenérů, zlý Tým Zatmění, titul šampiona a po něm velmistryně Zora
 - **Hra s kamarádem:** jeden založí místnost, druhý zadá čtyřpísmenný kód. Uvidíte se na mapě, můžete spolu bojovat a měnit si Milmony. Bez spojení jde vyzvat kamarádův tým přes kód týmu
@@ -15,11 +15,12 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 - Den, noc a počasí podle skutečného času
 - **14 míčků**, každý s vlastním efektem, ukazatel šance a hod na přesnost: zmáčkni A, když se kruhy potkají
 - **Vlohy:** každý typ má vlastní schopnost. V souboji tlačítko TYPY ukáže, co na soupeře platí, celá tabulka je v nabídce
-- 86 předmětů: míčky, léky, toniky, vitamíny, 18 svitků s útoky, dárky, bobule a věci, které Milmon drží
+- 87 předmětů: míčky, léky, toniky, vitamíny, 18 svitků s útoky, dárky, bobule a věci, které Milmon drží
 - **Milmodex se zajímavostmi:** ke každému druhu vloha, slabiny, výška, váha a kde žije
-- **Třpytiví Milmoni** ve vzácném zbarvení, 30 trofejí, denní dárek a každý den nová třpytivá místa
+- **Třpytiví Milmoni** ve vzácném zbarvení, 33 trofejí, denní dárek a každý den nová třpytivá místa
 - **Šiba Shibble** se vyvíjí šutrem, každý sezónní kámen z ní udělá jinou podobu. Štěňata sedávají v Kvítkově u Sezónního kamene
-- **Taya, Kimi a DomiDick:** dvě řady po čtyřech podobách podle skutečných šib. Taya (Tayapup, Tayaluna, Tayastella, Tayanova) je hodná duše z nebe, Kimi (Kimipup, Kimirage, Kimifreak, Kimigeddon) ohnivý raubíř. Vyvíjejí se na levelu 18, 36 a 50 a čtvrtá podoba stojí na zadních. Taya čeká doma v Kvítkově, Kimi patří DomiDickovi a musíš ji nejdřív porazit. Když jsou v týmu obě, dávají větší rány
+- **Taya, Kimi a jejich páníčci:** dvě řady po čtyřech podobách podle skutečných šib. Taya (Taya, Tayaluna, Tayastella, Tayanova) se směje i na kliku, Kimi (Kimi, Kimirage, Kimifreak, Kimigeddon) je zlatá, jen se občas vzteká. Vyvíjejí se na levelu 18, 36 a 50. V úvodu si vybereš, který pes je tvůj, a ten druhý zůstane u bratránka, tvého věčného soupeře. Psi se nevyměňují, rodina se nevyměňuje
+- **Humor na každém kroku:** úkol Pět pantoflí, zprávy od bratránka, psí kousky při chůzi a hlášky trenérů, které nikdo nečekal
 - **Pouto:** parťáka pohladíš, on pak ustojí ránu navíc a hledá pro tebe věci
 - **Výpravy:** Milmoni z boxu sbírají zkušenosti a předměty, i když je hra zavřená
 - **Deník úkolů**, rybaření, bobule a přelety po mapě
@@ -48,7 +49,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 1. START → S kamarádem → Založit místnost. Ukáže se kód, pošli ho kamarádovi.
 2. Kamarád dá START → S kamarádem → Zadat kód.
-3. Až se na mapě potkáte, otoč se k němu a zmáčkni A: Souboj, Výměna nebo Zamávat. Jde to i přes START.
+3. Až se na mapě potkáte, otoč se k němu a zmáčkni A: Souboj, Výměna, Zamávat nebo Psí dýchánek (když má každý jiného psa). Jde to i přes START.
 
 Oba potřebují internet a stejnou verzi hry. Telefony seznámí veřejný server PeerJS, herní data pak jdou přímo mezi nimi. Když se spojení nepovede, zkuste být oba na wi-fi, nebo použijte Můj kód týmu a Souboj přes kód.
 
@@ -63,6 +64,7 @@ Oba potřebují internet a stejnou verzi hry. Telefony seznámí veřejný serve
 - `fx.js` – animace útoků, záře, VS obrazovka, počasí, den a noc
 - `isles.js` – Ohnivé souostroví, odznaky, Koloseum a události
 - `net.js`, `peerjs.min.js` – hra s kamarádem
+- `fun.js` – Taya a Kimi, pantofle, zprávy od bratránka, psí kousky a hlášky na titulce (tady se přidávají vtipy)
 - `facts.js` – zajímavosti do Milmodexu
 - `audio.js` – hudba a zvuky
 - `sw.js`, `manifest.json` – appka a hraní bez internetu (generuje `src/mkpwa.py`, spustit po každé změně)

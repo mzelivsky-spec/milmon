@@ -57,7 +57,7 @@ F(5,50,8); F(14,50,17); F(22,50,25); F(31,50,34); F(17,57,18); F(22,45,34); F(4,
 F(21,21,24); F(33,16,36)
 for x,y in [(13,49),(14,49),(30,49),(8,49),(16,58),(17,58),(24,55),(23,55),(15,15),(16,15),(24,14),(32,14),(7,15),(16,23),(11,23),(37,17),(37,20)]:
     if g[y][x]=='.': g[y][x]='b'
-SIGNS={'21,48':'KVÍTKOV\nMěstečko, kde začínají legendy.','16,59':'LABORATOŘ\nprofesorky Jasany','21,44':'CESTA 1\nNa sever: Hvozdín. V trávě žijí divocí Milmoni!','21,20':'HVOZDÍN\nMěsto pod Hromovou plání','24,16':'ARÉNA HVOZDÍN\nVedoucí: Aurelia','38,20':'HROMOVÁ PLÁŇ\nPozor, silní Milmoni!','56,20':'CESTA 2\nNa východ: pobřeží a město Perlov','22,34':'TIP: Přes srázy se dá skákat dolů. Nahoru musíš oklikou.'}
+SIGNS={'21,48':'KVÍTKOV\nMěstečko, kde začínají legendy. A mizí pantofle.','16,59':'LABORATOŘ\nprofesorky Jasany. Prosíme, neklepejte na Milmony.','21,44':'CESTA 1\nNa sever: Hvozdín. V trávě žijí divocí Milmoni! Tráva za to nemůže.','21,20':'HVOZDÍN\nMěsto pod Hromovou plání. Deštník raději nechte doma.','24,16':'ARÉNA HVOZDÍN\nVedoucí: Aurelia','38,20':'HROMOVÁ PLÁŇ\nPozor, silní Milmoni! Slabé nervy odložte u cedule.','56,20':'CESTA 2\nNa východ: pobřeží a město Perlov','22,34':'TIP: Přes srázy se dá skákat dolů. Nahoru musíš oklikou. Stížnosti posílejte gravitaci.'}
 SIGNS={k:v for k,v in SIGNS.items()}
 for k in list(SIGNS):
     x,y=map(int,k.split(','))

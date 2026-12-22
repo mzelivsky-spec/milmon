@@ -38,22 +38,22 @@ const who=s=>(s=='foe'?(FEMI(B.foe.id)?(B.tr?'Soupeřova ':'Divoká '):B.tr?'Sou
 async function godFx(m,p0,p1,C){const big=m.fx.god>1;AU.sfx('evo');await anim(big?1000:640,t=>{B.tint=.7*Math.min(1,t*2);shake=1+t*(big?5:2);for(let i=0;i<(big?4:2);i++){const a=R()*6.28,q=70+R()*60;part({x:p0[0]+Math.cos(a)*q,y:p0[1]-60+Math.sin(a)*q*.8,vx:-Math.cos(a)*q/18,vy:-Math.sin(a)*q*.8/18,l:18,c:C[ri(0,2)],s:ri(3,6),shr:1});}});
  AU.sfx('see');B.flash=.8;anim(240,t=>{if(B)B.flash=.8*(1-t);});AU.sfx('sup');B.beam={x:p1[0],y:p1[1],w:0,c:[...C,'#ffffff']};await anim(big?1100:640,t=>{B.beam.w=(big?120:70)*Math.min(1,t*6)*(t>.75?(1-t)/.25:1);shake=big?9:5;for(let i=0;i<(big?5:3);i++)part({x:p1[0]+R()*120-60,y:p1[1]-R()*14,vx:R()*8-4,vy:-3-R()*6,g:.22,l:30,c:C[ri(0,2)],s:ri(3,7),shr:1,leaf:0});});B.beam=null;shake=0;}
 async function useMove(side,q){const o=side=='me'?'foe':'me',a=B[side],d=B[o],fa=B.fx[side],fd=B.fx[o];
- if(B.fl[side]){B.fl[side]=0;await say(`${who(side)} se lekl a nestihl nic udělat!`);return;}
+ if(B.fl[side]){B.flw=B.fl[side];B.fl[side]=0;await say(B.flw==2?`${who(side)} se svíjí smíchy z té pantofle a nic nestihne!`:`${who(side)} se lekl a nestihl nic udělat!`);return;}
  if(a.st=='slp'){if(--a.sl<=0){a.st=null;await say(`${who(side)} se probudil!`);}else{await say(`${who(side)} tvrdě spí.`);return;}}
  if(a.st=='par'&&R()<.25){await say(`${who(side)} je paralyzovaný a nemůže se hýbat!`);return;}
  const m=q?MV[q.id]:MV.naraz,ult=!!m.fx.ult,dir=side=='me'?1:-1,p0=pos(side),p1=pos(o),C=PC[m.t];if(ult){B.en[side]=0;if(side=='me')N1('ult');}else if(q&&!(vl(a)=='T'&&R()<.33))q.pp--;
  if(ult){await say(`${who(side)} září silou! ${m.n}!`,{auto:1});await ultFx(side,m);}else await say(`${who(side)} použil ${m.n}!`,{auto:1});
- if(m.a&&vl(a)!='B'&&R()*100>m.a){await wait(200);B.num.push({x:p1[0],y:p1[1]-66,v:'VEDLE',n:50,c:'#d8dce8',k:.9});await say('Útok minul!');return;}
+ if(m.a&&vl(a)!='B'&&R()*100>m.a){await wait(200);B.num.push({x:p1[0],y:p1[1]-66,v:'VEDLE',n:50,c:'#d8dce8',k:.9});await say(VR('Útok minul!','Útok minul!','Útok minul! Ale vzduch to schytal pořádně.','Vedle jak ta jedle!','Útok minul! Komár vedle má otřes.'));return;}
  if(m.p&&!ult&&vl(d)=='A'&&R()<.1){vlBan(o);AU.sfx('jump');await anim(320,t=>{fd.x=Math.sin(t*Math.PI)*46*(side=='me'?1:-1);fd.y=-Math.sin(t*Math.PI)*16;});fd.x=fd.y=0;await say(`${who(o)} se lehce vyhnul!`);return;}
  if(B.pr[o]&&(m.p||m.fx.st||m.fx.foe)&&!ult){await supFx(o,side,MV.stit,p1,p0,PC.N);await say(`${who(o)} se ubránil štítem!`);return;}
  if(m.k=='x'){await supFx(side,o,m,p0,p1,C);
   if(m.fx.prot){if(B.prn[side]&&R()<.6){B.prn[side]=0;await say('Ale štít se rozpadl!');return;}B.pr[side]=1;B.prn[side]=1;await say(`${who(side)} se schoval za štít.`);return;}
-  if(m.fx.st){if(!await setSt(o,m.fx.st))await say('Nic se nestalo.');}
+  if(m.fx.st){if(!await setSt(o,m.fx.st))await say(VR('Nic se nestalo.','Nic se nestalo. Trapné ticho.','Nic se nestalo. Všichni se tváří, že to byl plán.'));}
   else if(m.fx.foe)await chg(o,m.fx.foe,m.fx.by);else if(m.fx.self){for(const k of m.fx.self)await chg(side,k,m.fx.by);}
   else if(m.fx.heal){await tween(a,a.hp+stats(a).hp*m.fx.heal);await say(`${nm(a)} si doplnil síly.`);}enAdd(side,8);
   return;}
  B.prn[side]=0;const n=m.fx.multi?pickW({2:3,3:4,4:2,5:1.4})*1:1;let tot=0,hits=0,h=null,sv=null,crits=0;
- for(let i=0;i<n&&d.hp>0;i++){h=dmg(a,d,m,B.sg[side],B.sg[o]);if(!h.e){if(!i)await moveFx(side,o,m,p0,p1,C);await say(`Na ${nm(d)} to vůbec nepůsobí…`);return;}
+ for(let i=0;i<n&&d.hp>0;i++){h=dmg(a,d,m,B.sg[side],B.sg[o]);if(!h.e){if(!i)await moveFx(side,o,m,p0,p1,C);await say(`Na ${nm(d)} to vůbec nepůsobí…${VR('','',' Ani ze slušnosti.',' Bylo to spíš pohlazení.')}`);return;}
   await moveFx(side,o,m,p0,p1,C,i>0);
   AU.sfx(h.e>1?'sup':h.e<1?'weak':'hit');if(h.e>1||h.cr||m.fx.god||ult)shk(m.fx.god||ult?10:6,ult?500:260);if(h.cr){B.flash=.6;anim(200,t=>{if(B)B.flash=.6*(1-t);});}
   if(vl(d)=='N'&&!B.nf.has(d)){B.nf.add(d);vlBan(o);}else if(vl(d)=='M'&&h.e>1&&!i)vlBan(o);
@@ -61,16 +61,16 @@ async function useMove(side,q){const o=side=='me'?'foe':'me',a=B[side],d=B[o],fa
   const real=Math.min(d.hp,h.d);tot+=real;hits++;if(h.cr)crits++;dNum(o,real,h);
   const jolt=anim(n>1?200:380,t=>{fd.x=Math.sin(t*26)*(h.cr?9:5)*(1-t);fd.w=t<.18?.8:0;fd.a=t>.3&&Math.floor(t*12)%2?.2:1;});await tween(d,d.hp-h.d);await jolt;fd.a=1;fd.x=0;fd.w=0;
   enAdd(side,(9+(h.e>1?8:0)+(h.cr?6:0))/n+2);enAdd(o,(7+48*real/stats(d).hp)/(n>1?1.6:1));}
- if(crits)await say(crits>1?`Kritický zásah, hned ${crits}×!`:'Kritický zásah!');if(n>1)await say(`Zásahů: ${hits}!`);if(h.e>1)await say(h.e>2?'Je to extra účinné!':'Je to super účinné!');else if(h.e<1)await say('Není to moc účinné…');
+ if(crits)await say(crits>1?`Kritický zásah, hned ${crits}×!`:'Kritický zásah!');if(n>1)await say(`Zásahů: ${hits}!`);if(h.e>1)await say(h.e>2?VR('Je to extra účinné!','Je to extra účinné! To bude bolet i zítra.'):VR('Je to super účinné!','Je to super účinné!','Je to super účinné! Au, to bolí i od pohledu.'));else if(h.e<1)await say(VR('Není to moc účinné…','Není to moc účinné…','Není to moc účinné. Ale snaha se cení.','Není to moc účinné. Trochu to šimralo.'));
  if(sv=='g')await say(`${who(o)} stojí pevně jako skála!`);if(sv=='s')await say(`${who(o)} to ustál díky Pevnému šátku!`);if(sv=='b'){for(let i=0;i<8;i++)part({x:MX0[0]-40+R()*80,y:MX0[1]-30-R()*50,vy:-1.2,l:40,c:'#ff7898',star:1,s:6});AU.sfx('heal');await say(`${nm(d)} vydržel, aby tě nezklamal!`);}
  if(m.k=='p'&&tot>0&&a.it!='kridlo')await touchFx(side,o);
  if(m.fx.rec&&tot>0&&a.hp>0){await tween(a,a.hp-Math.max(1,tot*m.fx.rec));await say(`${who(side)} se zranil vlastní silou.`);}
  if(m.fx.drain&&a.hp>0&&a.hp<stats(a).hp){await anim(420,()=>part({x:p1[0]+R()*40-20,y:p1[1]-50+R()*30,vx:(p0[0]-p1[0])/26,vy:(p0[1]-p1[1])/26,l:26,c:'#b8f090',s:3}));await tween(a,a.hp+tot*m.fx.drain);await say(`${nm(a)} vysál energii.`);}
- if(m.fx.fl&&d.hp>0&&R()<m.fx.fl&&B.ord==side)B.fl[o]=1;
+ if(m.fx.fl&&d.hp>0&&R()<m.fx.fl&&B.ord==side)B.fl[o]=1;if(a.it=='pantof'&&d.hp>0&&R()<.14&&B.ord==side)B.fl[o]=2;
  if(d.hp>0&&m.fx.ch&&R()<m.fx.ch){if(m.fx.st)await setSt(o,m.fx.st);else await chg(o,m.fx.foe,m.fx.by);}}
-async function faint(side){const f=B.fx[side];AU.cry(B[side].id,.7);await wait(250);AU.sfx('faint');await anim(420,t=>{f.y=t*70;f.a=1-t;});f.hide=true;f.nohud=true;await say(`${who(side)} omdlel!`);}
+async function faint(side){const f=B.fx[side];AU.cry(B[side].id,.7);await wait(250);AU.sfx('faint');await anim(420,t=>{f.y=t*70;f.a=1-t;});f.hide=true;f.nohud=true;await say(`${who(side)} omdlel${VR('!','!','! Dobrou noc.',' Důstojně. Skoro.','! Klid, jen si dává šlofíka.')}`);}
 async function sendOut(m,first){B.me=m;const f=B.fx.me;Object.assign(f,{x:0,y:0,a:1,s:.05,w:1,hide:true,nohud:true});B.sg.me={atk:0,def:0,mag:0,spd:0};
- const line=say(`Do toho, ${nm(m)}!`,{auto:1});B.ball={k:0,x:80,y:180,r:0};AU.sfx('thr');if(first)anim(420,t=>{B.pl=t*280;});
+ const line=say(KIM(m.id)?`${nm(m)}, do toho! ${VR('A nekousat rozhodčího!','Kousej! Ale jen soupeře!','A vyplivni tu pantofli!')}`:TAY(m.id)?`${nm(m)}, do toho! ${VR('Rozdávej radost!','A nekamarádit se!','Úsměv a na věc!')}`:`Do toho, ${nm(m)}!`,{auto:1});B.ball={k:0,x:80,y:180,r:0};AU.sfx('thr');if(first)anim(420,t=>{B.pl=t*280;});
  await anim(420,t=>{B.ball.x=70+t*46;B.ball.y=170-Math.sin(t*Math.PI)*60+t*36;B.ball.r=t*14;});B.ball=null;AU.sfx('open');for(let i=0;i<24;i++){const a=i/24*6.28;part({x:116,y:190,vx:Math.cos(a)*4,vy:Math.sin(a)*3,l:22,c:i%2?'#fff':'#ffe890',s:4,shr:1});}
  f.hide=false;await anim(300,t=>{f.s=.05+.95*t;f.w=1-t*.3;});await anim(200,t=>{f.w=.7*(1-t);});f.s=1;f.w=0;AU.cry(m.id);f.nohud=false;await line;await wait(120);}
 async function foeOut(m){B.foe=m;const f=B.fx.foe;Object.assign(f,{x:0,y:0,a:1,s:.05,w:1,hide:false,nohud:true});B.sg.foe={atk:0,def:0,mag:0,spd:0};seen(m.id);AU.sfx('open');for(let i=0;i<20;i++){const a=i/20*6.28;part({x:FX0[0],y:FX0[1]-44,vx:Math.cos(a)*4,vy:Math.sin(a)*3,l:20,c:'#fff',s:4,shr:1});}
@@ -81,7 +81,7 @@ async function throwBall(k){const it=ITEMS[k],f=B.foe,s=stats(f),fx=B.fx.foe,q=k
  await anim(420,t=>{B.ball.y=76+(FX0[1]-20-76)*Math.min(1,t*1.4)-(t>.71?Math.abs(Math.sin((t-.71)/.29*Math.PI))*10:0);});B.ball.y=FX0[1]-16;AU.sfx('shake');await wait(350);
  const a=catchA(k,f,[1,1.35,1.8][q]),p=a>=255?1:Math.pow(a/255,.5);let ok=true,n=0;
  for(;n<3;n++){if(R()>Math.pow(p,.62)){ok=false;break;}AU.sfx('shake');await anim(420,t=>{B.ball.x=FX0[0]+Math.sin(t*Math.PI*2)*5;B.ball.r=Math.round(Math.sin(t*Math.PI*2)*1.2);});B.ball.x=FX0[0];B.ball.r=0;await wait(330);}
- if(!ok){AU.sfx('open');B.ball=null;fx.hide=false;await anim(280,t=>{fx.s=.08+.92*t;fx.w=1-t;fx.y=-60*(1-t);});fx.s=1;fx.w=0;fx.y=0;AU.cry(f.id);await say(['Ale ne! Vyskočil ven!','Škoda, už to skoro bylo!','Ach! Zdálo se, že je chycený!'][n]);return false;}
+ if(!ok){AU.sfx('open');B.ball=null;fx.hide=false;await anim(280,t=>{fx.s=.08+.92*t;fx.w=1-t;fx.y=-60*(1-t);});fx.s=1;fx.w=0;fx.y=0;AU.cry(f.id);await say([VR('Ale ne! Vyskočil ven!','Vyskočil ven! Prý tam nebylo okno.'),VR('Škoda, už to skoro bylo!','Škoda! Už si tam i zul boty.'),VR('Ach! Zdálo se, že je chycený!','Ach! Tak blízko! Míček se stydí.')][n]);return false;}
  AU.sfx('click');for(let i=0;i<10;i++)part({x:FX0[0]+R()*50-25,y:FX0[1]-20-R()*30,vy:-.6,l:34,c:'#ffe060',star:1,s:7});await wait(500);AU.stop();AU.sfx('caught');await say(`Skvěle! ${nm(f)} je chycený!`);
  const nw=!G.got[f.id];got(f.id);N1('catch');if(f.sh){G.shi=G.shi||{};G.shi[f.id]=1;N1('shiny');}if(k=='leci'){f.hp=stats(f).hp;f.st=null;f.mv.forEach(q=>q.pp=MV[q.id].pp);await say(`Léčivý ball ho hned celého uzdravil.`);}if(k=='srdce'){f.bo=160;await say(`${nm(f)} se na tebe usmívá. Máte spolu 3 srdíčka!`);}if(nw)await say(`Údaje o ${nm(f)} přibyly do Milmodexu.`);
  if(G.party.length<6)G.party.push(f);else{G.box.push(f);await say(`Tým je plný. ${nm(f)} čeká v boxu v Léčebně.`);}return true;}
@@ -107,10 +107,10 @@ async function battle(foes,o){o=o||{};const pm=mode;AU.play(o.song||(o.boss?'bos
   while(!act){show(`Co má ${nm(m)} udělat?`);const c0=await choose(CMD,{cols:2,rows:3,cancel:false,i:lastC,draw:drawCmd}),c=[0,4,1,2,5,3][c0];lastC=c0>3?0:c0;
    if(c==0){if(!m.mv.some(q=>q.pp>0)){act={k:'mv',q:null};break;}const LM_=m.mv.concat(B.en.me>=100?[{id:ultOf(m),pp:1,ult:1}]:[]);const i=await choose(LM_,{cols:2,rows:3,i:B.en.me>=100&&lastM==4?m.mv.length:Math.min(lastM,m.mv.length-1),draw:drawMoves});if(i<0)continue;if(LM_[i].ult){act={k:'mv',q:LM_[i]};break;}if(m.mv[i].pp<=0){await say('Na tenhle útok už nezbývají síly.');continue;}lastM=i;act={k:'mv',q:m.mv[i]};}
    else if(c==5){await foeInfo();continue;}
-   else if(c==4){if(o.tr){await say('Cizího Milmona přece chytit nemůžeš!');continue;}const k=await ballMenu();if(!k)continue;act={k:'ball',b:k};}
-   else if(c==1){const it=await bagMenu(true);if(!it)continue;if(ITEMS[it.k].bt&&o.tr){await say('To funguje jen na divoké Milmony.');continue;}if(it.k=='jahoda'&&B.bait){await say('Ještě si pochutnává na té předchozí.');continue;}if(ITEMS[it.k].ball){if(o.tr){await say('Cizího Milmona přece chytit nemůžeš!');continue;}act={k:'ball',b:it.k};}else act={k:'item',it};}
+   else if(c==4){if(o.tr){await say('Cizího Milmona přece chytit nemůžeš! Má na sobě visačku.');continue;}const k=await ballMenu();if(!k)continue;act={k:'ball',b:k};}
+   else if(c==1){const it=await bagMenu(true);if(!it)continue;if(ITEMS[it.k].bt&&o.tr){await say('To funguje jen na divoké Milmony.');continue;}if(it.k=='jahoda'&&B.bait){await say('Ještě si pochutnává na té předchozí.');continue;}if(ITEMS[it.k].ball){if(o.tr){await say('Cizího Milmona přece chytit nemůžeš! Má na sobě visačku.');continue;}act={k:'ball',b:it.k};}else act={k:'item',it};}
    else if(c==2){const i=await partyMenu({pick:q=>q.hp>0&&q!==m,title:'Koho pošleš?'});if(i<0)continue;act={k:'sw',i};}
-   else{if(o.tr){await say('Ze souboje s trenérem se neutíká!');continue;}if(stats(m).spd>=stats(B.foe).spd||R()<.62){AU.sfx('door');await say('Uf, podařilo se ti utéct!');res='run';act={k:'run'};}else{await say('Útěk se nepovedl!');act={k:'none'};}}}
+   else{if(o.tr){await say(VR('Ze souboje s trenérem se neutíká!','Ze souboje s trenérem se neutíká! Zamkl za tebou branku.'));continue;}if(stats(m).spd>=stats(B.foe).spd||R()<.62){AU.sfx('door');await say(VR('Uf, podařilo se ti utéct!','Taktický ústup! To zní líp než útěk.','Utíkáš! A ještě u toho vypadáš dobře.'));res='run';act={k:'run'};}else{await say(VR('Útěk se nepovedl!','Útěk se nepovedl! Zakopl jsi o vlastní odvahu.'));act={k:'none'};}}}
   if(res)break;if(act.k=='item'&&act.it.k=='kour'){give('kour',-1);AU.sfx('thr');for(let i=0;i<40;i++)part({x:180+R()*200,y:100+R()*110,vx:R()*2-1,vy:-.6-R(),l:50,c:['#c8ccd8','#9aa0b0','#e8ecf4'][i%3],s:ri(6,14),shr:1});await wait(420);await say('Dým zahalil celé pole. Jsi pryč!');res='run';break;}const fq=ai(B.foe,m);
   B.pr={};B.fl={};
   if(act.k=='mv'){const pa=act.q&&MV[act.q.id].fx.pri||0,pb=fq&&MV[fq.id].fx.pri||0,sa=spdOf(m,'me')*(m.it=='pero'&&R()<.2?99:1),sb=spdOf(B.foe,'foe'),first=pa!=pb?pa>pb:sa==sb?R()<.5:sa>sb;
@@ -129,19 +129,19 @@ async function battle(foes,o){o=o||{};const pm=mode;AU.play(o.song||(o.boss?'bos
   if(B.me.hp<=0){await faint('me');if(G.party.some(q=>q.hp>0)){if(vl(B.foe)=='D'&&B.foe.hp>0){vlBan('foe');await chg('foe','atk',1);await chg('foe','mag',1);}if(res!='win'){const i=await partyMenu({pick:q=>q.hp>0,title:'Koho pošleš?',force:true});await sendOut(G.party[i]);await enterFx('me');}}else res='lose';}}
  if(res=='win'){N1('win');if(!o.tr||!o.safe){const ec=evNow();if(ec&&G.f.rival&&R()<(o.tr?.9:.35)){const n=o.tr?2:1;give(ec.cur,n);B.drop=[ec.cur,n];}else if(dev('meteor')&&R()<.4){give('strip',1);B.drop=['strip',1];}}AU.play('win');if(o.tr){await anim(300,t=>{B.trX=300*(1-t);});await say(`Porazil jsi: ${o.tr.n}!`);if(o.lose)await say(o.lose);const py=Math.round(o.pay*([...B.used].some(q=>q.it=='mince')?2:1)*(dev('mince')?2:1)*((G.badge||0)>=5?1.25:1));G.money+=py;await say(`Získáváš ${py} mincí.${py>o.pay?' Šťastná mince je zdvojnásobila!':''}`);}else await wait(200);if(B.drop)await say(`Po souboji zůstalo na zemi: ${B.drop[1]}× ${ITEMS[B.drop[0]].n}!`);}
  if(res=='lose'&&o.safe){await say(o.win||'To nic, příště to vyjde.');}
- else if(res=='lose'){await say('Nezbývá ti žádný Milmon, který by mohl bojovat…');await say('Všechno se ti zatmělo před očima!');}
+ else if(res=='lose'){await say('Nezbývá ti žádný Milmon, který by mohl bojovat…');await say(VR('Všechno se ti zatmělo před očima!','Všechno se ti zatmělo před očima! Velmi dramaticky, jako v seriálu.'));}
  await fadeTo(1,320);const ev=res=='lose'?[]:[...G.party];B=null;parts=[];mode=pm;ui.msg=null;
  if(res=='lose'&&o.safe)healAll();
  else if(res=='lose'){G.money-=Math.floor(G.money/10);healAll();const c=G.f.center?['center',6,5]:['world',10,51];if(G.f.center)G.f.back=G.f.cback||[9,16,'world'];else await needGround('world',G.season);G.map=c[0];G.x=c[1];G.y=c[2];G.dir=c[0]=='center'?1:0;fol=null;}
  else for(const m of ev)await evoCheck(m);
- AU.stop();mapMusic();await fadeTo(0,320);if(res=='lose'&&!o.safe)await say(G.map=='center'?'Sestra: Tvoji Milmoni už jsou v pořádku. Příště to vyjde!':'Máma: Odpočiň si, zlato. Tvoji Milmoni už jsou zase fit.');save();return res;}
+ AU.stop();mapMusic();await fadeTo(0,320);if(res=='lose'&&!o.safe)await say(G.map=='center'?'Sestra: Tvoji Milmoni už jsou v pořádku. Příště to vyjde!':VR('Máma: Odpočiň si, zlato. Tvoji Milmoni už jsou zase fit.','Máma: Odpočiň si, zlato. Donesli tě domů. Za nohu, ale opatrně.'));save();return res;}
 let WIPE=0;
 const CMD=['BOJ','MÍČKY','BATOH','MILMONI','TYPY','ÚTĚK'];
 function drawCmd(i){navy(0,232,480,88);const m=ui.msg;if(m)m.p[0].forEach((l,k)=>txt(l,22,247+k*21,'#f8f8f8',{sh:'#685870'}));gold(236,232,244,88);CMD.forEach((t,k)=>{const x=266+(k%2)*106,y=241+(k>>1)*24;if(k==i){r(x-20,y-1,98,22,'#fff0c0');arrow(x-16,y+5);}txt(t,x,y,B&&B.tr&&(k==1||k==5)?'#a8a4a8':'#404048',{sh:'#d0d0d8'});});}
 function drawMoves(i,u){const U=u.items.some(q=>q.ult);gold(0,232,330,88);u.items.forEach((q,k)=>{if(q.ult){const p=(tick>>2)&1;rr(14,293,302,20,k==i?'#fff0a0':'#5a4028');rr(16,295,298,16,TYPES[MV[q.id].t].c);r(16,295,298,3,'rgba(255,255,255,.4)');if(k==i)arrow(22,298,'#ffffff');txt('ZÁŘE: '+MV[q.id].n,165,294,p?'#ffffff':'#fff0a0',{al:'center',sh:'#38203c'});return;}const x=34+(k%2)*152,y=U?241+(k>>1)*25:248+(k>>1)*30;if(k==i)arrow(x-16,y+5);txt(MV[q.id].n,x,y,q.pp?'#404048':'#b0a0a0',{sh:'#d0d0d8'});});gold(330,232,150,88);const q=u.items[i],m=MV[q.id];if(q.ult){txt('Jednou za',346,244,'#404048',{sh:'#d0d0d8'});txt('nabití!',346,264,'#404048',{sh:'#d0d0d8'});badge(m.t,346,290,52);small('síla '+m.p,404,290,'#606878');return;}txt('PP',346,246,'#404048',{sh:'#d0d0d8'});txt(q.pp+'/'+m.pp,464,246,'#404048',{al:'right',sh:'#d0d0d8'});badge(m.t,346,270,52);const e=B&&m.p?eff(m.t,B.foe.id):1;small(m.p?'síla '+m.p+(m.fx.multi?'×':''):'podpora',404,270,'#606878');small(G.got[B.foe.id]||G.seen[B.foe.id]?(e>2?'extra účinné':e>1?'super účinné':e==0?'nepůsobí':e<1?'slabé':m.p?'běžné':''):'',346,290,e>1?'#2c9858':e<1?'#c05040':'#808898');}
 /* ---------- evoluce ---------- */
 async function evoCheck(m){const e=SP[m.id].ev;if(e&&m.lv>=e[0]&&m.hp>0)await evolve(m,e[1]);}
-const duo=()=>G.party.some(m=>m.hp>0&&TAY(m.id))&&G.party.some(m=>m.hp>0&&KIM(m.id));
+const duo=()=>!!(NET.on&&NET.fr&&NET.fr.g&&NET.fr.g!=myDog());
 const EPAL={H:['#1c1440','#3c2c78','#7c5cc0','#ffe8a0'],D:['#0c0818','#241440','#58289c','#70ffdc'],K:['#10040c','#3c0814','#a01c28','#ffb060'],F:['#0e2a44','#17505e','#2f8a80','#8cf0dc'],W:['#2a1444','#4c2470','#8448a0','#f0b8ff'],L:['#141c4c','#24387c','#4870b8','#b8d8ff']},GPAL={F:['#0c0414','#2c0c30','#6c1c58','#ffd060'],G:['#04100c','#0c3024','#1c6c48','#a8ffcc'],W:['#040820','#101c54','#2c3c98','#90f0ff'],H:['#140c34','#2c1c68','#6438a8','#ffe0a0']};
 const SPAL=[['#3c1430','#6c2850','#b85888','#ffd8ec'],['#3c0c08','#7c2410','#d0601c','#ffe890'],['#1c1a14','#40382c','#7c6844','#ffcc68'],['#0c1840','#1c3c74','#3c84b8','#d0fff4']];
 async function evolve(m,to,sea){const pm=mode,ps=SCR,from=m.id,on=SP[from].n,nn=SP[to].n,god=SP[to].lg==2,ty=SP[from].t[0],S={a:0,w:0,cur:from,oth:to,k:1,ray:0,fin:0,panel:null,sh:0,dk:0,ttl:0,run:0};mode='show';ui.msg=null;AU.stop();
