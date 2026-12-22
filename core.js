@@ -1,7 +1,7 @@
 'use strict';
 let WORLD=WORLDS.world;const VW=480,VH=320,T=28,Z=3;
 const cv0=document.createElement('canvas');cv0.width=VW;cv0.height=VH;const g=cv0.getContext('2d');
-const IMG={},FILES=['objects','mons','icons','chars','fx','battle','balls','font','fonts','lab','center','gym','gym2','gym3','h1','h2','cave','temple'];
+const IMG={},FILES=['objects','mons','icons','chars','fx','battle','balls','font','fonts','lab','center','gym','gym2','gym3','h1','h2','cave','temple','stones'];
 // země regionů se načítají až když jsou potřeba (šetří paměť telefonu)
 const GN={world:'ground',w1:'g1_',w2:'g2_'},GL={};
 function loadImg(f){if(IMG[f])return Promise.resolve();return GL[f]||(GL[f]=new Promise((res,rej)=>{const i=new Image();i.onload=()=>{IMG[f]=i;delete GL[f];res();};i.onerror=()=>{delete GL[f];rej(f);};i.src='assets/'+f+'.png';}));}

@@ -4,11 +4,12 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 **Hrát:** https://mzelivsky-spec.github.io/milmon/
 
-## Co ve hře je (verze 2.0)
+## Co ve hře je (verze 2.1)
 
-- 4 města a vesnice, 3 kraje, jeskyně, chrám a 3 arény s vlastní hádankou, 37 trenérů, zlý Tým Zatmění a souboj o titul šampiona
-- 81 Milmonů, 18 typů, legendy, které se ukážou jen v jedné sezóně
-- 28 předmětů včetně těch, které Milmon drží v souboji
+- 4 města a vesnice, 3 kraje, jeskyně, chrám a 3 arény s vlastní hádankou, 39 trenérů, zlý Tým Zatmění a souboj o titul šampiona
+- 86 Milmonů, 18 typů, legendy, které se ukážou jen v jedné sezóně
+- 32 předmětů včetně těch, které Milmon drží v souboji
+- **Šiba Shibble** se vyvíjí šutrem, každý sezónní kámen z ní udělá jinou podobu. Štěňata sedávají v Kvítkově u Sezónního kamene
 - **Pouto:** parťáka pohladíš, on pak ustojí ránu navíc a hledá pro tebe věci
 - **Výpravy:** Milmoni z boxu sbírají zkušenosti a předměty, i když je hra zavřená
 - **Deník úkolů**, rybaření, bobule a přelety po mapě

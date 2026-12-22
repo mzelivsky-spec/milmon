@@ -15,10 +15,10 @@ const GATES=[{m:'world',t:(x,y)=>x>=57&&y>=17&&y<=20,ok:()=>G.badge>=1,s:'Strá�
 /* ---------- divocí ---------- */
 const LEGW=v=>({Solkit:v,Runite:v,Tideling:v,Cosmite:v,Chroni:v});
 const WT={plain:[{Voltasp:1.4,Thornbeetle:1.4,Nebulap:1,Milbud:.5,Milscorch:.5,Milfin:.5,Puffolt:1.1,Pebblit:1.1,Lunik:.9,Orbitron:1.1,Ticklet:1.1,Claymite:1,Fumeling:.8,Nimbo:.8,Mantikid:.6,Sporelet:.5,...LEGW(.13)},12,17],
- r1:[{Plumfinch:2.4,Capybo:2.4,Sproutlet:.6,Embit:.6,Finlet:.6,Milbud:.7,Milscorch:.7,Milfin:.7,Sporelet:.8,Sloppy:.9,Mantikid:.8,Claymite:.5},2,4],
+ r1:[{Plumfinch:2.4,Capybo:2.4,Sproutlet:.6,Embit:.6,Finlet:.6,Milbud:.7,Milscorch:.7,Milfin:.7,Sporelet:.8,Sloppy:.9,Mantikid:.8,Claymite:.5,Shibble:.35},2,4],
  r2:[{Plumfinch:1.4,Capybo:1.4,Nebulap:.7,Sproutlet:.4,Embit:.4,Finlet:.4,Milbud:.5,Milscorch:.5,Milfin:.5,Puffolt:.7,Pebblit:.7,Lunik:.7,Polypup:.9,Tentapop:.9,Fumeling:.8,Nimbo:.8,Sloppy:.6,Ticklet:.6,...LEGW(.08)},5,8],
- r3:[{Plumfinch:.8,Thornbeetle:1,Polypup:1.2,Sloppy:1.1,Mantikid:1.2,Sporelet:1.1,Nimbo:1.3,Puffolt:1,Voltasp:.8,Milbud:.6,Milscorch:.6,Milfin:.6,Sproutlet:.4,Embit:.4,Finlet:.4,Fumeling:.5,...LEGW(.08)},17,21],
- r4:[{Lunik:1.3,Nimbo:1.1,Orbitron:1.2,Mantikid:1,Puffolt:.9,Claymite:1,Ticklet:1.3,Nebulap:.8,Voltasp:.7,Pebblit:1,Sporelet:.7,Sproutlet:.4,Embit:.4,Finlet:.4,Cosmite:.3,Chroni:.25,Solkit:.12,Runite:.12,Tideling:.12},27,32],
+ r3:[{Plumfinch:.8,Thornbeetle:1,Polypup:1.2,Sloppy:1.1,Mantikid:1.2,Sporelet:1.1,Nimbo:1.3,Puffolt:1,Voltasp:.8,Milbud:.6,Milscorch:.6,Milfin:.6,Sproutlet:.4,Embit:.4,Finlet:.4,Fumeling:.5,Shibble:.4,...LEGW(.08)},17,21],
+ r4:[{Lunik:1.3,Nimbo:1.1,Orbitron:1.2,Mantikid:1,Puffolt:.9,Claymite:1,Ticklet:1.3,Nebulap:.8,Voltasp:.7,Pebblit:1,Sporelet:.7,Sproutlet:.4,Embit:.4,Finlet:.4,Shibble:.35,Cosmite:.3,Chroni:.25,Solkit:.12,Runite:.12,Tideling:.12},27,32],
  cave:[{Pebblit:1.6,Claymite:1.6,Orbitron:1.1,Lunik:1,Fumeling:1.3,Nebulap:1,Ticklet:1,Runite:.14,Cosmite:.14,Chroni:.1},22,26],
  f0:[{Finlet:1.2,Milfin:1.2,Polypup:1.2,Tentapop:1.2,Tideling:.05},7,13],f1:[{Finlet:.8,Milfin:1,Polypup:1.5,Tentapop:1.7,Tideling:.12},17,24],f2:[{Finlet:.8,Milfin:1.4,Polypup:1,Tentapop:1.4,Tideling:.18},26,32],fc:[{Tentapop:1.4,Polypup:1,Lunik:.8,Sloppy:.8,Tideling:.14},22,27]};
 function wildK(k){const[q,a,b]=WT[k],p={...q};for(const n in p)if(SP[ID[n]].s==G.season)p[n]*=3;let id=ID[pickW(p)];const lv=ri(a,b);while(SP[id].ev&&lv>=SP[id].ev[0]&&R()<.72)id=SP[id].ev[1];return mk(id,lv);}
@@ -41,6 +41,7 @@ const QS={udice:{n:'Dědova udice',w:'Děda, Kvítkov',d:'Natrhej z keřů 3 bob
  cesty:{n:'Cestovatel',w:'Kryšpín, Perlov',d:'Dokonči 3 výpravy.',p:()=>`${Math.min(3,G.f.expN||0)} ze 3 výprav`},
  dex:{n:'Velký Milmodex',w:'Věštkyně Sibyla, Hvězdov',d:'Chyť 30 různých druhů.',p:()=>`${Math.min(30,Object.keys(G.got).length)} z 30 druhů`},
  bobule:{n:'Koláč pro celé město',w:'Pekař Matouš, Hvězdov',d:'Přines 8 bobulí.',p:()=>`${Math.min(8,G.bag.bobule||0)} z 8 bobulí`},
+ stenata:{n:'Čtyři štěňata',w:'Sezónní kámen, Kvítkov',d:'U kamene sedí v každé sezóně jiné štěně šiby. Seznam se se všemi čtyřmi!',p:()=>`${[0,1,2,3].filter(s=>G.f['sh'+s]).length} ze 4 štěňat`},
  legendy:{n:'Legendy čtyř sezón',w:'Hvězdář Kosma, Hvězdov',d:'Každá sezóna skrývá jednu legendu. Najdi všechny čtyři.',p:()=>`${LEG4.filter(q=>G.f['l_'+q[0]]).length} ze 4 legend`}};
 const LHINT=['Na jaře se u jezírka pod Vrcholem šampionů koupe hvězda.','V létě sálá u majáku v Perlově žár, i když je zhasnutý.','Na podzim se v Křišťálové jeskyni probouzí obr z kamene.','V zimě zamrzne moře a na Tajném ostrově čeká vládce hlubin.'];
 function storyHint(){if(!G.party.length)return'Zajdi v Kvítkově do modré laboratoře za profesorkou Jasanou.';if(!G.badge)return'Projdi Cestou 1 na sever do Hvozdína a poraz v aréně Aurelii.';if(!G.f.pier)return G.vis.perlov?'V přístavu Perlov řádí lidé v černém. Najdi tam Marínu!':'Jdi přes Hromovou pláň na východ, k moři do Perlova.';if(G.badge<2)return'Vyzvi Marínu v Aréně přílivu.';if(!G.f.temple)return G.vis.hvezdov?'Zastav Tým Zatmění ve Starém chrámu na jihovýchodě hor.':'Projdi Křišťálovou jeskyní na sever do hor.';if(G.badge<3)return'Vyzvi Oriona v Aréně hvězd.';if(!G.f.champ)return'Vystup nad Hvězdov na Vrchol šampionů.';return'Jsi šampion! Doplň Milmodex, najdi legendy a zkus odvety s vedoucími.';}
@@ -50,8 +51,17 @@ async function afterTalk(n){await say(n.aft);if(!G.f.champ||!(n.boss||n.re)||n.i
 const legend=(k,id,lv,t,map,x,y,o)=>({id:'l_'+k,map,x,y,mon:id,when:()=>G.season==LEG4.findIndex(q=>q[0]==k)&&!G.f['l_'+k],talk:async()=>{AU.cry(id);await say(t);const m=mk(id,lv),res=await battle([m],Object.assign({intro:`Legendární ${nm(m)} tě zkouší!`,boss:1},o||{}));if(res=='win'||res=='caught'){G.f['l_'+k]=res;await say(res=='caught'?'Legenda se rozhodla jít s tebou.':'Legenda uznale kývla a zmizela.');save();}}});
 const noP=()=>!G.f.pier,noT=()=>!G.f.temple;
 async function pierChk(){if(!(G.beat.z1&&G.beat.z2))return;await say('Člen Zatmění: Fajn, fajn! Tu blbou perlovou mušli si nechte. Šéf Umbra stejně chce něco většího… v horách!');await fadeTo(1,400);G.f.pier=1;await fadeTo(0,400);await say('Marína: To bylo skvělé! Bez tebe by nám ukradli Mušli přílivu, která hlídá moře.');give('uball',3);AU.sfx('item');await say('Dostal jsi 3× Ultraball!');await say('Marína: Vracím se do arény. Přijď si pro souboj, zasloužíš si ho!');save();}
+/* ---------- štěňata šiby u Sezónního kamene ---------- */
+const SHT=['Malá šiba sedí pod kamenem a na čumáku jí přistál okvětní lístek.','Malá šiba leží na rozpáleném kameni pupíkem nahoru.','Malá šiba hrabe v listí, až lítá na všechny strany.','Malá šiba má na čumáku sníh a tváří se, že je to v pořádku.'];
+async function puppy(s){AU.cry(81);await say(SHT[s]);if(!await reveal(81,'Vezmeš si ho k sobě?')){await say('Shibble dělá, že je mu to jedno. Ale kouká za tebou.');return;}
+ const m=mk(81,clamp(Math.round(Math.max(...G.party.map(q=>q.lv))*.6),5,25));m.bo=90;got(81);AU.stop();AU.sfx('caught');if(G.party.length<6)G.party.push(m);else G.box.push(m);G.f['sh'+s]=1;await say(`Shibble šel sám od sebe. Protože chtěl. (Lv ${m.lv}${G.party.includes(m)?'':', čeká v boxu'})`);mapMusic();
+ await say('Počkat, něco drží v tlamě…');give(KST[s],1);AU.sfx('item');await say(`Je to šutr! Dostal jsi: ${ITEMS[KST[s]].n}.`);if(!G.q.stenata){G.q.stenata=1;await say('Dej mu ho z Batohu, kapsa Různé, a uvidíš! Každý šutr z něj udělá někoho úplně jiného.');AU.sfx('save');await say('Nový úkol v deníku: Čtyři štěňata.');}
+ if([0,1,2,3].every(q=>G.f['sh'+q])&&G.q.stenata!=2){await say('Všechna štěňata už mají domov. Sezónní kámen spokojeně zahučel.');await qDone('stenata',[['star',1],['candy',20],['royal',1]]);}save();}
 /* ---------- postavy ---------- */
-NPC.push(
+NPC.push(...[0,1,2,3].map(s=>({id:'sh'+s,map:'world',x:24,y:51,mon:81,when:()=>G.party.length>0&&G.season==s&&!G.f['sh'+s],talk:()=>puppy(s)})),
+ {id:'a6',map:'w1',x:28,y:25,ch:8,dir:2,rg:2,n:'Pejskařka Hana',pay:1100,team:()=>[P('Shibloom',20),P('Shiblaze',21)],say:'Ta tvoje… moje šiby tě slyšely už přes kopec! Slyšíš ten řev?',lose:'Hana: Sedni! Lehni! …no jo, šiba.',aft:'Hana: Štěňata šiby sedávají v Kvítkově u Sezónního kamene. V každé sezóně jedno!'},
+ {id:'b6',map:'w2',x:39,y:35,ch:9,dir:3,rg:2,n:'Kynolog Bořek',pay:2000,team:()=>[P('Shiboulder',30),P('Shiblizzard',31)],say:'Psi se mají poslouchat na slovo. Až na tyhle dva.',lose:'Bořek: Ani teď mě neposlechli. Klasika.',aft:'Bořek: Šutry, které mění šiby, prodávají v obchodech, až máš první odznak.'},
+
  {id:'east1',map:'world',x:57,y:18,ch:3,dir:2,when:()=>!G.badge,talk:async()=>{await say(GATES[0].s);}},
  {id:'east2',map:'world',x:57,y:17,ch:3,dir:0,when:()=>!!G.badge,talk:async()=>{await say('Strážce: Odznak sezón! Cesta k moři je volná. Dávej si pozor na lidi v černém.');}},
  {id:'hmom',map:'home',x:6,y:5,ch:1,dir:2,when:()=>false,talk:async()=>{}},
