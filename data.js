@@ -132,7 +132,7 @@ const SPD=[
  ['Kimirage','F','S',[70,98,56,62,76],[36,91],155,45,1,LS.kimi,'Když se naštve, chytne jí ocas. Směje se u toho od ucha k uchu a hledá, co by kousla.','Zuřivý'],
  ['Kimifreak','F','S',[90,134,70,84,88],[50,93],235,30,1,LS.kimi,'V žilách jí teče láva. Korály má z vyhaslých sopek a každá její stopa ještě hodinu doutná.','Pekelný'],
  ['Tayanova','H','O',[118,84,108,158,126],0,320,3,0,LS.taya,'Postavila se na zadní a otevřela bránu ke hvězdám. Každý její ocas hlídá jednu sezónu.','Hvězdný',2],
- ['Kimigeddon','F','S',[116,162,98,118,108],0,320,3,1,LS.kimi,'Postavila se na zadní a nebe zčernalo. Kolem ní krouží hořící koule. A pořád chce podrbat.','Zkázonosný',2]];
+ ['Kimigeddon','F','S',[116,162,98,118,108],0,320,3,1,LS.kimi,'Postavila se na zadní a nebe zčernalo. Kolem ní krouží žhavé balvany. A pořád chce podrbat.','Zkázonosný',2]];
 const SP=SPD.map((d,i)=>({id:i,n:d[0],t:d[2]?[d[1],d[2]]:[d[1]],b:{hp:d[3][0],atk:d[3][1],def:d[3][2],mag:d[3][3],spd:d[3][4]},ev:d[4]||null,xp:d[5],cr:d[6],s:d[7],ls:d[8],d:d[9],k:d[10],lg:d[11]||0}));
 const ID={};SP.forEach(s=>ID[s.n]=s.id);
 // evoluce kamenem (větvená jako u Eevee): předmět -> podoba

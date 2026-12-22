@@ -4,7 +4,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 **Hrát:** https://mzelivsky-spec.github.io/milmon/
 
-## Co ve hře je (verze 2.5)
+## Co ve hře je (verze 2.6)
 
 - 4 města a vesnice, 3 kraje, jeskyně, chrám a 3 arény s vlastní hádankou, 39 trenérů, zlý Tým Zatmění a souboj o titul šampiona
 - 94 Milmonů, 18 typů, legendy, které se ukážou jen v jedné sezóně

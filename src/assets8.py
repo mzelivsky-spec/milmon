@@ -3,7 +3,7 @@ import sys,json,numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 sys.path.insert(0,'sculpt')
-import mons5,mons3,backs,shiba4
+import mons5,mons6,mons3,backs,shiba5
 CW,CH,NC,NR,N0=232,136,10,10,86
 A=np.array(Image.open('game/assets/mons.png').convert('RGBA')); I=np.array(Image.open('game/assets/icons.png').convert('RGBA')); assert A.shape[0]==CH*NR*2,A.shape; out=[]
 def put(o,w,h,top=False):
@@ -15,11 +15,14 @@ def icon(o,k):
     for i,s in enumerate(sz,1):
         if s<4: m[lb==i]=False
     g=rgb.mean(2,keepdims=True); rgb=np.clip(g+(rgb-g)*1.25,0,255); rgb=np.clip((rgb-128)*1.14+130,0,255); r=np.zeros((H,W,4),np.uint8); r[m,:3]=rgb[m]; r[m,3]=255; b=mons3.border(m); r[b,:3]=(r[b,:3]*.52).astype(np.uint8); ys,xs=np.where(m); return r[ys.min():ys.max()+1,xs.min():xs.max()+1]
-L=[('ta1','tp1',.62),('ta2','tp2',.45),('ta3','tp3',.345),('ki1','kp1',.60),('ki2','kp2',.45),('ki3','kp3',.325),('tay4',None,.355),('kim4',None,.355)]
+L=[('ta1','tp1',.62),('ta2','tp2',.45),('ta3','tp3',.345),('ki1','kp1',.60),('ki2','kp2',.45),('ki3','kp3',.325),('tay4',None,.352),('kim4',None,.352)]
 for j,(k,b,isc) in enumerate(L):
     if b: f,bk=mons5.go(k),backs.back(b)
-    else: q=shiba4.tayan if k=='tay4' else shiba4.kimig; f,bk=q('f'),q('b')
-    i=N0+j; x,y=i%NC,i//NC; Image.fromarray(f).save(f'out/{k}.png'); a,w,h=put(f,CW,CH); bb,bw,bh=put(bk,CW,CH,True); c,sw,sh=put(icon(f,isc),56,48)
+    else: f,bk=(mons6.tayanova(),shiba5.tay_back()) if k=='tay4' else (mons6.kimigeddon(),shiba5.kimi_back())
+    i=N0+j; x,y=i%NC,i//NC; Image.fromarray(f).save(f'out/{k}.png'); a,w,h=put(f,CW,CH); bb,bw,bh=put(bk,CW,CH,True); ic=icon(f,isc)
+    if k=='tay4': ic[14,[21,24]]=(58,26,16,255); ic[16,21]=(58,26,16,255)
+    if k=='kim4': ic[15,[21,24]]=(255,96,24,255); ic[15,25]=(255,208,64,255); ic[17,22:25]=(255,246,224,255); ic[18,22:24]=(168,32,20,255)
+    c,sw,sh=put(ic,56,48)
     A[y*CH:y*CH+CH,x*CW:x*CW+CW]=a; A[(y+NR)*CH:(y+NR)*CH+CH,x*CW:x*CW+CW]=bb; I[y*48:y*48+48,x*56:x*56+56]=c; out.append([w,h,bw,bh,sw,sh]); print(i,k,out[-1],flush=True)
 Image.fromarray(A).save('game/assets/mons.png'); Image.fromarray(I).save('game/assets/icons.png'); json.dump(out,open('game/tayakimi.json','w'))
 P=Image.new('RGB',(1880,560),(168,208,140)); im=Image.fromarray(A)
