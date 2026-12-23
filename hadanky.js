@@ -25,7 +25,7 @@ function haReset(){const h=haS();h.k=h.k.map((k,i)=>k&&HA.gym5.bl[i].slice());}
 let HAN={},HAP=null,KAMO=null;
 const haPuff=(x,y,c,n)=>{const q=cam();for(let i=0;i<(n||14);i++)part({x:x*T-q.cx+4+R()*20,y:y*T-q.cy+6+R()*18,vx:R()*3-1.5,vy:-R()*2.4-.4,g:.05,l:26+R()*16,c:Array.isArray(c)?c[i%c.length]:c,star:i%3==0,s:i%3==0?5:3});};
 /* kamera se podívá, co se kde pohnulo */
-async function haLook(x,y,f){const q=cam(),dx=(x-G.x)*T,dy=(y-G.y)*T,sx=x*T-q.cx,sy=y*T-q.cy,vis=sx>20&&sy>34&&sx<VW-48&&sy<VH-60;if(!vis){await anim(520,t=>{const e=t*t*(3-2*t);KAMO=[dx*e,dy*e];});KAMO=[dx,dy];await wait(120);}await f();await wait(vis?150:420);if(!vis){await anim(420,t=>{const e=1-t*t*(3-2*t);KAMO=[dx*e,dy*e];});}KAMO=null;}
+async function haLook(x,y,f){const q=cam(),dx=(x-G.x)*T,dy=(y-G.y)*T,sx=x*T-q.cx,sy=y*T-q.cy,vis=sx>20&&sy>34&&sx<VW-48&&sy<VE-60;if(!vis){await anim(520,t=>{const e=t*t*(3-2*t);KAMO=[dx*e,dy*e];});KAMO=[dx,dy];await wait(120);}await f();await wait(vis?150:420);if(!vis){await anim(420,t=>{const e=1-t*t*(3-2*t);KAMO=[dx*e,dy*e];});}KAMO=null;}
 /* došlap na políčko; vrací true, když něco spustí */
 function haStep(){const m=G.map,q=HA[m];if(HAP)return haRoll();if(!q||haDone(m))return false;const h=haS();
  if(m=='gym'&&h.p<4){const p=q.pl.find(p=>haIs(p,G.x,G.y));if(!p||p[2]<h.p)return false;run(async()=>{

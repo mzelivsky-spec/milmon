@@ -121,6 +121,8 @@ def detail(m,mat,dep,sh,nr,R,U,F,ox,oy,k,Lw):
                 d1,d2,c=vor(P/f,5); d+=(c-.5)*a; cr=(d2-d1)<(w or .10); 
                 if tgt: sw=(cr,tgt) if sw is None else sw
                 else: d[cr]-=a*1.1
+            elif kd=='crack':
+                W=P+np.stack([noise3(P/8.+q*13.7,20+q)-.5 for q in range(3)],1)*9.; d1,d2,c=vor(W/f,5); d+=(c-.5)*a; k2=np.clip(noise3(P/17.+3.3,31)*2.6-.75,0,1.25)*(w or .10); cr=(d2-d1)<k2; sw=(cr,tgt); d[(d2-d1)<k2+.07]-=.05
             elif kd=='wood':
                 v=P[:,0]*.35+P[:,2]*.35+noise3(P/(f*4),3)*f*3.4; d+=np.where((v/f-np.floor(v/f))<.30,-a,a*.2)
             elif kd=='wood2':

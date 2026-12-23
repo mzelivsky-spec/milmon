@@ -6,6 +6,8 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
+- **Větší obraz a menší ovladač (4.9):** na mobilu drženém na výšku je obraz o čtvrtinu vyšší. V krajině je vidět dál, v souboji celé bojiště a malé pokoje jsou zvětšené. Křížek a tlačítka jsou o něco menší
+- **Foldle, Originor a Terrorix (4.9):** papíroví ptáci mají novou podobu a Errorix se na levelu 50 vyvine v čtyřrukého Terrorixe, jubilejní 170. druh
 - **Nová podoba 94 Milmonů (4.8):** osmdesát z nich je překreslených úplně, zepředu i zezadu, pejsci a startéři mají nová záda. Předlohy vznikly v generátoru obrázků, do pixelů a barev hry jsou převedené ručně laděnými skripty
 - **Živé efekty (4.8):** poslední podoby, legendy a ti, kdo se nevyvíjejí, mají kolem sebe blesky, jiskry, bubliny, planety, karty, mince nebo polární záři. V Nastavení se dají ubrat i vypnout
 - **Symphoniel (4.8):** nový, 169. Milmon a třetí podoba operní pěvkyně Operaphon, s vlastním filmem Symfonie nebes
@@ -41,7 +43,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 - 8 měst a vesnic, 5 krajů, jeskyně, chrám, sopečný kráter a **6 arén** s vlastní hádankou i odznakem, 65 trenérů, zlý Tým Zatmění, titul šampiona a po něm velmistryně Zora
 - **Hra s kamarádem:** jeden založí místnost, druhý zadá čtyřpísmenný kód. Uvidíte se na mapě, můžete spolu bojovat a měnit si Milmony. Bez spojení jde vyzvat kamarádův tým přes kód týmu
-- **169 Milmonů**, 18 typů, legendy, které se ukážou jen v jedné sezóně
+- **170 Milmonů**, 18 typů, legendy, které se ukážou jen v jedné sezóně
 - **Animace útoků** pro všech 18 typů, 231 útoků a **Záře**: nabije se během souboje a pustí jeden obrovský úder
 - **Události:** každý den něco jiného (hejna, zlatý den, padající hvězdy…) a svátky podle kalendáře. O Vánocích svítí v Kvítkově stromeček a v trávě běhá Snowmil
 - **Koloseum:** série soubojů za žetony a odměny

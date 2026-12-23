@@ -96,4 +96,5 @@ const FACT=[
 'Přilbu si zdobí plátkem citronu. Prý je to proti upírům. A rýmě.',
 'Prkénko pod nohama je z jeho první vyhrané bitvy. Taky byla s večeří.',
 'Neposlouchá trenéra. Poslouchá dva. Nejradši ty, co se u toho hádají.',
-'Taktovku má z paprsku ranního slunce. Když ji odloží, je chvíli zataženo.'];
+'Taktovku má z paprsku ranního slunce. Když ji odloží, je chvíli zataženo.',
+'Každé úterý se sám restartuje. Nikdo neví proč, ale vždycky to pomůže.'];

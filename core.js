@@ -1,8 +1,10 @@
 'use strict';
-let WORLD=WORLDS.world;const VW=480,VH=320,T=28,Z=3;
+let WORLD=WORLDS.world;const VW=480,T=28,Z=3;/* EX = výška navíc na mobilu drženém na výšku, VE = výška celého obrazu, OY = jeho vršek, když se kreslí nabídky */let EX=0,VE=320,OY=0,BZ=1,FSC=0,LBX=0;
 const cv0=document.getElementById('c');let g=cv0.getContext('2d',{alpha:false});
 /* kreslí se rovnou ve vyšším rozlišení (KS bodů na jeden herní bod), aby bylo písmo i figurky ostré */
-let KS=3;function setRes(k){KS=k;cv0.width=VW*k;cv0.height=VH*k;g.setTransform(k,0,0,k,0,0);g.imageSmoothingEnabled=false;if(typeof WKC!='undefined')WKC.clear();}
+let KS=3;function setRes(k){KS=k;cv0.width=VW*k;cv0.height=VE*k;g.setTransform(k,0,0,k,0,0);g.imageSmoothingEnabled=false;if(typeof WKC!='undefined')WKC.clear();}
+function setEx(e){if(e==EX)return;EX=e;VE=320+e;BZ=1+.08*e/88;if(typeof WRP!='undefined')WRP=null;setRes(KS);}
+const plno=()=>g.fillRect(0,OY,480,VE);
 const RP=v=>Math.round(v*KS)/KS;
 const IMG={},FILES=['objects','mons','monsb','chars','fx','battle','balls','lab','center','home','h3','h4','obs','gym','gym2','gym3','h1','h2','cave','temple','stones','items','deco','gym4','gym5','gym6','krater','kolo','sen','tron','lost','logo','studna'];
 // země regionů se načítají až když jsou potřeba (šetří paměť telefonu)
@@ -24,7 +26,7 @@ const bigW=(s,k)=>{mcx.font='20px Jersey';return mcx.measureText(s).width*k;};
 function big(s,x,y,k,c){g.save();g.font=20*k+'px Jersey';g.textAlign='center';g.fillStyle=c;g.fillText(s,x,y+20*k);g.restore();}
 function wrap(t,w,f){const out=[];for(const p of String(t).split('\n')){let l='';for(const a of p.split(' ')){const n=l?l+' '+a:a;if(tw(n,f)>w&&l){out.push(l);l=a;}else l=n;}out.push(l);}return out;}
 /* ---------- okna ---------- */
-const r=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(RP(x),RP(y),RP(w),RP(h));};
+const r=(x,y,w,h,c)=>{if(EX&&y<=0&&y+h>=320){if(OY<0&&w>=480&&c&&c[0]=='#')FSC=1;y+=OY;h+=EX;}g.fillStyle=c;g.fillRect(RP(x),RP(y),RP(w),RP(h));};
 function rr(x,y,w,h,c){r(x+2,y,w-4,h,c);r(x,y+2,w,h-4,c);}
 function win(x,y,w,h){rr(x,y,w,h,'#3a4258');rr(x+2,y+2,w-4,h-4,'#e8bc68');rr(x+4,y+4,w-8,h-8,'#6a7088');rr(x+8,y+6,w-16,h-12,'#ffffff');r(x+8,y+6,w-16,2,'#dfe4ee');}
 function navy(x,y,w,h){r(x,y,w,h,'#30343c');rr(x+4,y+4,w-8,h-8,'#c8a048');rr(x+8,y+8,w-16,h-16,'#e4e0ec');r(x+12,y+12,w-24,h-24,'#2c5068');r(x+12,y+12,w-24,2,'#24425a');}

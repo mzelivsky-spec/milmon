@@ -2,7 +2,7 @@
 import numpy as np, json, sys
 from PIL import Image
 from gemsheet import hra
-D=sys.argv[1]; At=[np.array(Image.open(f'game_v471/assets/mons{b}.png').convert('RGBA')) for b in('','b')]; T=open('game_v471/meta.js').read(); M=json.load(open('src/mons_meta.json')); M0=json.dumps(M,separators=(',',':')); M.append([1,1,1,1]);   # 168 = Symphoniel, jen z Gemini
+D=sys.argv[1]; At=[np.array(Image.open(f'game_v471/assets/mons{b}.png').convert('RGBA')) for b in('','b')]; T=open('game_v471/meta.js').read(); M=json.load(open('src/mons_meta.json')); M0=json.dumps(M,separators=(',',':')); M+=[[1,1,1,1],[1,1,1,1]];   # 168 = Symphoniel, 169 = Terrorix, jen z Gemini
 n=0
 for f in('src/gem.npz','src/gem2.npz','src/gem3.npz'):
     g=np.load(f)
