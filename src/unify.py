@@ -91,7 +91,7 @@ if __name__=='__main__':
     try: over=dict(np.load('src/over.npz'))
     except FileNotFoundError: over={}
     DET=lambda k:f'{k}_0' in over
-    Z3={0,3,6,15,16,18,19,21,87,88,90,91}; DEB=lambda k,b:2 if b and k in Z3 else int(DET(k))   # vymodelovaná záda mají bohatší paletu
+    Z3={0,3,6,15,16,18,19,21,32,33,34,35,36,38,39,46,57,58,59,61,62,64,65,72,74,76,79,87,88,90,91}; DEB=lambda k,b:2 if b and k in Z3 else int(DET(k))   # vymodelovaná záda mají bohatší paletu
     cs={(k,b):work(over[f'{k}_{b}'] if f'{k}_{b}' in over else cell(k,b),b,DEB(k,b)) for k in range(N) for b in(0,1)}
     import os
     if os.path.exists('src/pal3.npz'): PA,PO=(np.load('src/pal3.npz')[q] for q in('PA','PO'))

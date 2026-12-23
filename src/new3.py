@@ -96,8 +96,9 @@ def mothessa(back=False):
     m.ell('bd','body',(1,42,0),(8.4,15,8)); m.ell('bd','body',(-2,26,0),(7,13,6.6),None,3)
     for i in range(4): ring(m,'fl','body',(-1-i*.5,38-i*6,0),8.2-i*.9,8-i*.9,1.5,12)
     m.cap('bd','body',(-3,17,0),(0,8,0),4.6,1.6); star(m,'ye','ts',(1,4.4,2),4.6,u=tuple(U),t=1.4)
-    for i in range(15): a=i*math.tau/15; m.blade('fl',f'co{i%3}',(4+5*math.cos(a),57+(i%3)*1.6,6*math.sin(a)),(5+14*math.cos(a),50+(i%3)*4,15*math.sin(a)),4.6,2.4,side=(-math.sin(a),0,math.cos(a)),k=.6)
-    for z in(1,-1):
+    if back: m.ell('fl','co0',(3,54,0),(11,6.4,12.4)); [m.blade('fl','co0',(3+8*math.cos(a),55,9*math.sin(a)),(3+13*math.cos(a),46,14.4*math.sin(a)),4.4,2.2,side=(-math.sin(a),0,math.cos(a)),k=1.6) for a in np.arange(12)*math.tau/12]
+    for i in range(0 if back else 15): a=i*math.tau/15; m.blade('fl',f'co{i%3}',(4+5*math.cos(a),57+(i%3)*1.6,6*math.sin(a)),(5+14*math.cos(a),50+(i%3)*4,15*math.sin(a)),4.6,2.4,side=(-math.sin(a),0,math.cos(a)),k=.6)
+    for z in(() if back else (1,-1)):
         m.chain('fl',f'ar{z}',[(7,46,z*7),(14,40,z*11),(18,47,z*7)],[2.6,2.2,1.8],1); m.chain('fl',f'lg{z}',[(4,34,z*6),(9,26,z*9),(7,18,z*7)],[2.4,1.9,1.4],1)
     m.at((8,64,0),(0,-20,0)); m.ell('bd','head',(8,72,0),(11.6,11,11.6)); m.ell('fl','head',(6,80,0),(9,5,9),None,2)
     for z in(1,-1):

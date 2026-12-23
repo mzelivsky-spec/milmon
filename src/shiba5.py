@@ -91,11 +91,11 @@ def kimi_body(hand_px=None):
     # ohnivá hříva
     for i,(x,y) in enumerate(((-20,8),(-13,15),(-5,19),(4,21),(13,18),(21,11),(27,3))): p=A(4,104,0)+R*x*.62+U*y*.35-F*9; m.blade(('fo','fi')[i%2],f'mf{i%2}',tuple(p),tuple(p+R*(x*.55+(-1)**i*3)+U*(27-abs(x-3)*.5-(i%2)*7)-F*(i%2)),6,2,side=tuple(R),sharp=1.2)
     # hlava s beraními rohy
-    m.at((8,92,0),(0,14,3)); s=1.14; P,J=khead(m,(15,101,0),s,2,.72,ear=.9,flare=.5,v='b')
+    m.at((8,92,0),(0,-6,3)); s=1.14; P,J=khead(m,(15,101,0),s,0,.72,ear=.9,flare=.5,v='b')
     for z in(1,-1):
         Q=bez([P(-2,7,z*9),P(-7,21,z*15),P(-20,20,z*24),P(-16,-3,z*27),P(-3,-9,z*25),P(5,0,z*21)],15); n=len(Q)
         for i in range(n-1): t=i/(n-1); rr=5.4*(1-t*.74); m.cap('hh' if t>.84 else ('ho' if i%2 else 'hd'),f'hn{z}{i}',tuple(Q[i]),tuple(Q[i+1]),rr+(.5 if i%2 else 0),rr*.95,0)
-    m.stamp(P(9.2,1.8,9),["..KRr","KKoyR",".KRRK"],dict(K='#0a060a',R='#d01c14',o='#ff6a20',y='#ffd850',r='#7a0c14'),view='b'); m.stamp(P(12.4,-13.4,4.6),["KKKKKKKKK.","KWKWKWWKWK",".KMMMWWMWK",".KRRMMWMMK","..KRoRMMWK","..KKWRWMWK"],dict(K='#0e060a',W='#fff6e0',M='#2a060c',R='#8a1c14',o='#e85030'),view='b')
+    # zezadu není vidět ani oko, ani tlama
     m.home()
     # dva hořící ocasy
     B0=A(-13,45,0)

@@ -9,7 +9,9 @@ def mt(m,**k):
         if n=='be' and 'cr' not in m.mats: m.mat('cr',c,**o)
 def P3(o,a,b,d=0): return tuple(A(*o)+R_*a+U_v*b+F_v*d)
 def krk(m,fur,c,r,n=16,L=8,w=4,mats=None,tilt=(.35,.94,0),drop=-.55,g='rf',out=.8):
-    for i,(p,k) in enumerate(ringpts(n,c,tilt,r,r)): m.blade((mats or (fur,))[i%len(mats or (1,))],f'{g}{i%3}',tuple(p-k*1.5),tuple(p+N(k*out+A(0,drop,0))*L),w,1.8,side=tuple(np.cross(k,(0,1,0))),k=1,sharp=1.2)
+    for i,(p,k) in enumerate(ringpts(n,c,tilt,r,r)):
+        if k[0]>.42: continue   # vpředu pod bradou by trčely jako fousy
+        m.blade((mats or (fur,))[i%len(mats or (1,))],f'{g}{i%3}',tuple(p-k*1.5),tuple(p+N(k*out+A(0,drop,0))*L),w,1.8,side=tuple(np.cross(k,(0,1,0))),k=1,sharp=1.2)
 def telo(m,fur='fu',sock='so',belly='be',r=1.,leg=1.,toes='so',foot=1.):
     """baculaté čtyřnohé tělíčko; hlava patří na (14,43,0)"""
     m.ell(fur,'body',(-9,17*leg,0),(14.4*r,12.4*r,12.6*r)); m.ell(fur,'body',(4,19.4*leg,0),(11*r,11.4*r,11*r)); m.cap(fur,'body',(4,22*leg,0),(11,32*leg,0),9.6*r,8.6*r,5); m.ell(belly,'body',(-2,5*leg,0),(18,5,9),None,0,mode=1)
@@ -36,6 +38,19 @@ def plamen(m,g,p,d,L,w,F=None,mats=('f1','f2','f3'),n=5,sp=.5,sd=1):
     for ly,(mat,q) in enumerate(zip(mats,(1,.76,.46))):
         for i in range(n-ly): k=(i-(n-ly-1)/2)/max(1,(n-ly-1)/2); e=N(d+s*k*sp*(1-.2*ly)); l=L*q*(1-.34*abs(k))*rn.uniform(.86,1.08); a=A(*p)+s*k*w*.7*q+F*(ly*1.8); m.blade(mat,f'{g}{ly}{i%2}',tuple(a-d*1.5),tuple(a+e*l+d*0),w*q*.8,1.7,side=tuple(s),sharp=1.15,curve=(-1 if (i+ly)%2 else 1)*w*.22)
 FL=dict(f1=(['#9c2408','#d8481c','#f06c20','#fc8c2c','#ffa844','#ffc868'],dict(t=(.02,.1,.3,.55,.8),glow=1)),f2=(['#e86c14','#f89424','#fcb434','#ffcc48','#ffe070','#fff0a0'],dict(t=(.02,.1,.3,.55,.8),glow=2,w=1.2)),f3=(['#fcc030','#ffd84c','#ffe870','#fff4a0','#fffcd0','#ffffff'],dict(t=(.02,.1,.3,.5,.8),glow=2,w=1.3)))
+def liska(m,c,s,ear,tip,mz=.55,**k):
+    """hlava se stejnou stavbou jako u šib: kulatý týl, dvě stejné uši, krátký čenich odvrácený od nás"""
+    for n in('ea','no','to'): n in m.mats or m.mat(n,dict(ea=['#5a2c28','#8a4a40','#b87460','#dca084','#f0c4a4','#fae0c8'],no=['#0e0a10','#1a141c','#2c2430','#443a48','#7c7080','#c8c0cc'],to=['#7a2434','#b84458','#e8707e','#f8949c','#ffb8b8','#ffd8d4'])[n])
+    k.pop('cr',0); m.at(c,(0,-6,0)); P=lambda x,y,q:(c[0]+x*s,c[1]+y*s,c[2]+q*s); r=lambda *a:tuple(q*s for q in a)
+    m.ell('fu','head',P(0,0,0),r(14.6,13.4,15.2)); m.ell('fu','head',P(3,4,0),r(12,9.4,13),None,4*s)
+    for q in(1,-1): m.ell('fu','head',P(1.5,-5.2,q*8.4),r(10.6,8.6,8.4),None,5*s)
+    m.cap('fu','head',P(8,-5.6,0),P(8+10*mz,-6.6,0),7.4*s,4.9*s,5*s); m.ell('no','nose',P(12+10*mz,-4,0),r(2.6,2.1,3.1))
+    for q in(1,-1):
+        g=f'er{q}'; e=ear
+        for dz,w in((3.0,3.5),(12.6,3.5),(7.8,4.1)): m.cap('fu',g,P(-1.5,6.6,q*dz),P(2.6,8+13*e,q*(9.8+1.4*e)),w*s,.9*s,1.5*s)
+        m.ell(tip,g,P(1.2,8+14.4*e,q*(10.4+.6*e)),r(4,3.4*e,3.4),None,0,mode=1)
+        for dy,l in((-3,3.4),(-8,4.4)): m.blade('fu','head',P(-1,dy+1,q*13.6),P(-4,dy-2.6,q*(15+l*.6)),3.8*s,2.4*s,side=(0,1,0),k=2*s)
+    m.home(); return P
 # ---------------------------------------------------------------- startéři
 def sproutlet():
     m=Mon(); mt(m,fu=(['#203c10','#487428','#78a044','#a0c85c','#b8dc70','#dcf4a0'],dict(pat=('mot',9,.06),t=(.20,.34,.48,.64,.84))),so=['#244814','#507c34','#74a048','#8cb854','#a8cc68','#c8e48c'],be=['#345c20','#6c9840','#94c058','#b4d878','#d0ec9c','#ecfcc8'],sp=['#1c4418','#2c6c28','#489438','#64b048','#84c860','#b0e488'],lf=['#1c4814','#347c20','#58a82c','#80cc40','#a8e064','#d8f8a0'],ve=['#c8f088','#d8f8a0','#e4fcb8','#f0ffcc','#ffffff','#ffffff'],ac=(['#2c1408','#4c2818','#6c3c22','#87552f','#a5723f','#c4945c'],dict(pat=('plate',5.4,.24))),ri=['#2c1408','#54301a','#7c4c28','#a06c3c','#bc8c54','#dcb480'],st=['#1c4814','#30701c','#4c9428','#6cb43c','#94d05c','#c0ec8c'])
@@ -52,10 +67,7 @@ def sproutlet():
     list_(m,'lf','l3',tuple(T[9]),P3(T[9],-11,15,1),5.6,'ve',side=tuple(N(U_v+R_*.8))); list_(m,'lf','l4',tuple(T[9]),P3(T[9],11,9,0),4.4,'ve',side=tuple(N(U_v-R_*.8))); return m
 def embit():
     m=Mon(); mt(m,**FL,fu=(['#540c00','#943410','#c85018','#e87420','#f49038','#fcbc70'],dict(pat=('fur',2.6,.15),t=(.20,.35,.50,.68,.88))),so=['#2c0c08','#541c10','#843018','#a84424','#c86034','#e48c58'],be=['#a86c3c','#d8a468','#f0cc88','#f8e0a4','#fff0c4','#ffffff'],dk=['#2c0c0c','#501814','#7c2818','#a03c20','#c45830','#e48450'],ti=['#5c1410','#8c2414','#b83c1c','#d85824','#ec7834','#f8a058'])
-    telo(m,leg=1.05); c=(13,43,0); hlava(m,c,16.4,ch='fu',muz='be'); 
-    for z in(1,-1):
-        ucho(m,f'er{z}',c,16.4,z,27,14,'fu','dk',back=.10,out=.50)
-        for i,(dy,l) in enumerate(((-3,9),(-8,10),(-12.6,8))): m.blade('fu','head',(c[0]+1,c[1]+dy+2,z*14),(c[0]-1,c[1]+dy-3.4,z*(15+l*.8)),4.4,2.6,side=(0,1,0),k=2,sharp=1.2)
+    telo(m,leg=1.05); c=(13,43,0); liska(m,c,1.24,1.42,'dk',cr='fu')
     for i in range(3): m.blade('fu',f'tu{i}',(c[0]-3,c[1]+12,(i-1)*3),(c[0]-7-i,c[1]+22-abs(i-1)*3,(i-1)*7),3.6,1.8,side=(0,0,1),k=1,sharp=1.2)
     # ohnivý ocas
     T=bez([(-20,20,1),(-33,16,4),(-42,28,8),(-38,44,8)],8); m.chain('ti','tl',[tuple(q) for q in T],[4.6,7,10,12.6,14,14,12.6,9.6,6],3)
@@ -68,13 +80,13 @@ def axo(dark=0):
     mt(m,**D); q=1.08 if dark else 1; telo(m,r=q,toes='so'); c=(14,43,0); hlava(m,c,18*q,sq=.96); skvrny(m,'be',(-9,17,0),(15,12.8,13),((60,34,1.2),(30,14,1),(85,12,.9),(10,40,1.1),(-24,30,1)),2.2)
     for x,y,z in((-3.6,52,5),(-2.6,47,10),(-3.8,44,1),(-1,38,9),(0,54,-7)): m.ell('be','head',(x,y,z),(3,1.7,1.9),None,0,mode=1)
     # hřbetní ploutev na hlavě: tři paprsky a blána
-    b=A(8,57,0); T=[A(-13,84,0),A(-2,84,0),A(10,76,0)] if dark else [A(-9,83,0),A(1,82,0),A(12,74,0)]; pr=lambda p:((A(*p)-b)[0],(A(*p)-b)[1]); m.poly('fi','fin',tuple(b),(1,0,0),(0,1,0),[(-9,-2),pr(T[0]*.6+b*.4+A(-4,0,0)),pr(T[0]),pr(T[0]*.5+T[1]*.5-A(0,2.5,0)),pr(T[1]),pr(T[1]*.5+T[2]*.5-A(0,1.6,0)),pr(T[2]),(10,-1)],2.2,1.6)
-    for i,t in enumerate(T): m.cap('gi',f'fr{i}',tuple(b+A((i-1)*5,-1,.6)),tuple(t*.92+b*.08+A(0,0,.6)),1.8,.8,1)
+    h=30 if dark else 27; b=A(6,56,0); m.poly('fi','fin',tuple(b),tuple(N(R_*.8-F_v*.0)),(0,1,0),[(-10,-3),(-9.4,6),(-7.6,15),(-4,h),(0,h-9),(1.4,h-10),(5.4,h-15),(6.4,h-17),(10.4,2),(10.4,-3)],2.2,1.8)
+    for i,(x0,x1,y1) in enumerate(((-6,-4.6,h-3),(0,.6,h-12),(6,5.6,h-18))): m.cap('gi','fin',tuple(b+R_*x0*.8-F_v*1.6),tuple(b+R_*x1*.8+A(0,y1,0)-F_v*1.6),1.5,.6,0)
     # žábry po stranách
     for z in(1,-1):
         for i,(dy,l,up) in enumerate(((5,17,.75),(-1,19,.18),(-8,16,-.42))):
-            a=A(c[0]-2,c[1]+dy-1,z*15*q); d=N(A(-.30,up,z*1.0)); e=a+d*l*q; m.chain('gi',f'gl{z}{i}',[tuple(a),tuple((a+e)/2+A(0,1.4,0)),tuple(e)],[4.2,3.8,2.4],2)
-            for k in range(3): s=a+d*l*(.42+k*.24); m.cap('fi',f'gl{z}{i}',tuple(s),tuple(s+N(A(0,-1,z*.5))*4.6),1.7,.9,1)
+            l*=.80; a=A(c[0]-5,c[1]+dy-1,z*14.6*q); d=N(A(-.62,up,z*1.0)); e=a+d*l*q; m.chain('gi',f'gl{z}{i}',[tuple(a),tuple((a+e)/2+A(0,1.6,0)),tuple(e+A(0,1.4,0))],[4,3.4,1],2)
+            for k in range(4): s=a+d*l*(.34+k*.19); [m.cap('fi',f'gl{z}{i}',tuple(s),tuple(s+N(A(0,w_,z*.6))*(5-k*.7)),1.5,.6,1) for w_ in(-1,1)]
     # ocas s průsvitnou ploutví
     T=bez([(-21,17,1),(-34,12,4),(-42,24,7),(-40,42,7)],9); m.chain('fu','tl',[tuple(p) for p in T],[7,6.6,6,5.4,4.8,4.2,3.6,3,2.4,1.6],3)
     for i in range(3,9): t=N(T[i+1]-T[i-1]); s=N(np.cross(t,F_v)); [m.poly('tr' if (i+(k>0))%2 else 'fi',f'tf{k}',tuple(T[i]-F_v*.8),tuple(s*k),tuple(t),[(0,-3.4),(8.6-abs(i-6)*.8,-1.2+i*.4),(9-abs(i-6)*.8,4.6),(0,4)],1.2,1) for k in(1,-1)]
@@ -88,9 +100,9 @@ def milbud():
     m=Mon(); mt(m,**LV); telo(m); m.ell('dg','body',(-8,29,0),(17,6.4,12),None,0,mode=1); c=(13,45,0); hlava(m,c,17)
     for y,n,r,L,mm in((35,18,12.6,9,('dg',)),(31,20,12.4,10.6,('dg','fu'))): krk(m,'dg',(8,y,0),r,n,L,4.6,mm,g=f'k{y}')
     for z in(1,-1):
-        for i,(dy,l) in enumerate(((2,7),(-3,9),(-8,9),(-12,8))): m.blade('fu','head',(c[0]-1,c[1]+dy+2,z*14.6),(c[0]-4,c[1]+dy-3.4,z*(15.4+l*.8)),4.4,2.6,side=(0,1,0),k=2,sharp=1.2)
+        for i,(dy,l) in enumerate(((-3,6),(-9,6))): m.blade('fu','head',(c[0]-1,c[1]+dy+2,z*15),(c[0]-3,c[1]+dy-2.6,z*(15.8+l*.6)),4.4,2.6,side=(0,1,0),k=2.4,sharp=1.2)
     for i,(z,h) in enumerate(((0,9),(5,7),(-5,7),(10,5),(-10,5))): m.blade('fu',f'tu{i%2}',(c[0]-2,c[1]+13-abs(z)*.3,z),(c[0]-7,c[1]+14+h-abs(z)*.2,z*1.4),4.4,2.2,side=(0,0,1),k=1.4,sharp=1.3)
-    a=(c[0]-3,c[1]+12,8); list_(m,'lf','l1',a,P3(a,-27,17,3),8,'ve',side=tuple(N(U_v+R_*.6))); a=(c[0]-1,c[1]+13,-6); list_(m,'lf','l2',a,P3(a,9,30,-1),7.4,'ve',side=tuple(N(R_-U_v*.2)))
+    for z_,sg in((1,1),(-1,-1)): a=(c[0]-2,c[1]+13,z_*9.4); m.cap('st',f'st{z_}',tuple(A(*a)-A(0,3,0)),P3(a,sg*2,3,1),2.2,1.8,1); list_(m,'lf',f'l{z_}',P3(a,sg*1.4,1,1),P3(a,sg*17,28,1),8.6,'ve',side=tuple(N(R_-U_v*sg*.6)))
     T=bez([(-21,22,2),(-30,24,4),(-31,34,5)],5); m.chain('st','tl',[tuple(q) for q in T],[2.4,2.2,2,1.8,1.6,1.4],1); list_(m,'lf','l3',tuple(T[5]),P3(T[5],-14,7,1),4.8,'ve',side=tuple(U_v)); list_(m,'lf','l4',tuple(T[5]),P3(T[5],12,9,0),4.4,'ve',side=tuple(N(U_v-R_*.8)))
     skvrny(m,'be',(-9,17,0),(15,12.8,13),((66,22,1.3),(36,8,1.1),(96,16,1),(12,26,1)),2.2); return m
 def vir(c,r,n=1.5,ph=0,sq=1): return [(r*t*math.cos(ph+t*n*6.283),r*t*math.sin(ph+t*n*6.283)*sq) for t in np.linspace(.1,1,16)]
@@ -102,11 +114,7 @@ def floramil():
     m.at(move=(4,0,0)); telo(m,sock='fu',toes='be',leg=1.34,r=.98); m.home()
     for y,n,r,L in((44,12,12.4,14),):
         for i,(p,k) in enumerate(ringpts(n,(15,y-6,0),(.45,.89,0),r-.6,r-.6)): m.blade('pe' if i%2 else 'lf',f'co{i%2}',tuple(p-k*2),tuple(p+N(k+A(-.5,-.65,0))*L),5,1.6,side=tuple(np.cross(k,(.55,.83,0))),k=0,sharp=1.4)
-    c=(20,57,0); hlava(m,c,17); 
-    for z in(1,-1):
-        ucho(m,f'er{z}',c,16,z,33,14,'fu','dg',back=.14,out=.55)
-        for i,(dy,l) in enumerate(((-2,8),(-7,10),(-12,8))): m.blade('fu' if i<2 else 'lf','head' if i<2 else f'ck{z}',(c[0]-1,c[1]+dy+2,z*13.6),(c[0]-5,c[1]+dy-2.4,z*(14.4+l*.9)),4.2,2.4,side=(0,1,0),k=2 if i<2 else 0,sharp=1.2)
-    flower2(m,'fw',P3(c,1,14,11),N(F_v+U_v*.7),6.4) if 0 else None
+    c=(20,56,0); liska(m,c,1.22,1.5,'dg',cr='fu'); m.ell('dg','head',(c[0]-15,c[1]-2,0),(5,9,2.4),None,0,mode=1)
     o=A(*P3((c[0]-4,c[1]+15,-1),0,0,2)); n_=N(F_v*.7+U_v*.7); flower(m,'fw',tuple(o),n_,10,'pe','ye',.3)
     list_(m,'lf','l1',(c[0]-6,c[1]+13,5),P3((c[0]-6,c[1]+13,5),-9,17,2),4.6,'ve',side=tuple(N(R_+U_v*.3)))
     T=[A(-18,26,2)+R_*a+U_v*b+F_v*3 for a,b in [(q[0],q[1]) for q in bez([(0,0,0),(-26,2,0),(-34,40,0),(-6,44,0),(-10,24,0)],14)]]; m.chain('st','tl',[tuple(q) for q in T],[3.6]+[2.8-.09*i for i in range(14)],1)
@@ -125,10 +133,7 @@ def milscorch():
 def pyromil():
     m=Mon(); lev(m); mt(m,dk=['#200a0c','#3c1414','#5c201c','#7c2c24','#a04434','#c46c54']); m.at(move=(4,0,0)); telo(m,sock='so',toes='so',leg=1.34,r=.98); m.home()
     for x,z in((13,7),(16,-7),(-11,8),(-8,-8)): plamen(m,f'ff{x}',(x-3,5,z+(2 if z>0 else -2)),(-.7,1,.25*(1 if z>0 else -1)),15,5,n=3,sp=.7,sd=x+30)
-    c=(20,57,0); hlava(m,c,16.4,muz='be')
-    for z in(1,-1):
-        ucho(m,f'er{z}',c,15.4,z,28,13,'fu','dk',back=.14,out=.55)
-        for i,(dy,l) in enumerate(((-2,9),(-7,11),(-12,9))): m.blade('fu','head',(c[0],c[1]+dy+2,z*13),(c[0]-5,c[1]+dy-3,z*(14+l*.8)),4.2,2.4,side=(0,1,0),k=2,sharp=1.2)
+    c=(20,56,0); liska(m,c,1.2,1.42,'dk',cr='fu')
     plamen(m,'h0',(c[0]-3,c[1]+11,0),(-.55,1,0),26,9,n=6,sp=.6,sd=2); plamen(m,'h1',(c[0]-10,c[1]+4,0),(-.9,.8,0),19,8,n=5,sp=.6,sd=4)
     for i in range(4): plamen(m,f'hz{i}',(8-i*6.4,40-i*3.6,0),(-.75,1,.15),17-i*1.6,6.6,n=4,sp=.6,sd=6+i)
     T=[A(-18,24,2)+R_*q[0]+U_v*q[1]+F_v*3 for q in bez([(0,0,0),(-20,-6,0),(-26,14,0)],6)]; m.chain('fu','tl',[tuple(q) for q in T],[5,6,7,7.4,7.4,6.6,5],3); m.ell('f1','tl',tuple(T[6]),(13,10,13),None,0,mode=1); plamen(m,'ft',tuple(T[5]),tuple(U_v-R_*.10),36,12,n=6,sp=.62,sd=3)
@@ -192,8 +197,7 @@ def kimirage():
     for i in range(6,14): q=N(A(*pts[i])-A(*c)-A(0,0,2)); m.ell('f2','tail',tuple(A(*pts[i])+q*3.2+F*3),(r[i]*.5,)*3,None,0,mode=1)
     for i in range(3,15): q=N(A(*pts[i])-A(*c)-A(0,0,2)); t=N(A(*pts[i])-A(*pts[i-1])); m.blade(('f1','f2')[i%2],f'tt{i%3}',tuple(A(*pts[i])+q*r[i]*.4),tuple(A(*pts[i])+q*(r[i]+6)+t*9+U_v*2),4.4,2,side=tuple(q),sharp=1.2)
     for i in range(8): p=A(17-i*5.6,56-i*1.4-(4 if i>1 else 0),1.6 if i%2 else -1.6); m.blade('sk',f'hk{i%2}',tuple(p),tuple(p+N(A(-.9,.7,0))*10),3.8,1.9,side=(1,0,0),sharp=1.2)
-    plamen(m,'bk',(4,47,12),(-.35,1,.2),23,6,n=4,sp=.5,sd=9)
-    collar(m,(20.6,52,0),(.62,.78,0),15.4,n=30); m.at(HP,(0,-4,0)); P,L=head(m,HP,1.12,.7,ear=1.05)
+    collar(m,(19.4,51,0),(.62,.78,0),15.6,spikes=False,n=30); [m.crystal('ir',f'cs{i}',tuple(p),tuple(p+k*7),2.6,5,.85,.3,1) for i,(p,k) in enumerate(ringpts(11,(19.4,51,0),(.62,.78,0),16.4,17,.3)) if k[0]<.1]; m.at(HP,(0,-4,0)); P,L=head(m,HP,1.12,.7,ear=1.05)
     for z in(1,-1):
         m.crystal('ho',f'hn{z}',P(1,11,z*4.4),P(-2,25,z*6),3.4,7,.75,.3,1)
         for i,(dy,l) in enumerate(((-1,8),(-6,11),(-11,10))): m.blade('fd' if i%2 else 'fu','head',P(0,dy+2,z*13),P(-6,dy-3,z*(14+l*.8)),4.4,2.4,side=(0,1,0),k=1.6,sharp=1.2)

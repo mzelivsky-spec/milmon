@@ -208,6 +208,7 @@ if __name__=='__main__' and sys.argv[1]=='v':
         a=raw(k) if k not in FLIP else raw(k,0)[:,::-1]; b=make(k) if k in Q else a
         for c in(a,b): ys,xs=np.where(c[...,3]>0); I=Image.fromarray(c[ys.min():ys.max()+1,xs.min():xs.max()+1]); I=I.resize((I.width*z,I.height*z),0); G=Image.new('RGB',(I.width+8,I.height+8),(150,170,150)); G.paste(I,(4,4),I); L.append(G)
     pack(L,sys.argv[2])
+for _k in(33,38,39,46,57,58,59,61,62,64,65,72,76,77,79) if sys.argv[1]=='save' else(33,38,39,46,57,58,59,61,62,64,65,72,76,79): Q.pop(_k,None)   # mají skutečný 3D model v sculpt/zada4.py
 if __name__=='__main__' and sys.argv[1]=='save':
     o=dict(np.load('src/over.npz'))
     for k in Q: o[f'{k}_1']=make(k)

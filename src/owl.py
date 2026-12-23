@@ -26,6 +26,8 @@ def eye(m,p,far=False,sc=0):
 def lunik():
     m=Mon(); base(m)
     m.ell('wh','body',(0,21,0),(16.5,19,17)); 
+    import storm
+    if storm.BACK[0]: m.ell('in','body',(-4,23,0),(14.6,18.6,17.4),None,1.4)
     for z in(1,-1):
         for i in range(5): m.blade('in',f'w{z}{i}',(3-i*3.4,29-i*.8,z*(15.4-i*.35)),(-3-i*5,12+i*1.6,z*(20.5-i*1.3)),4.4,2,side=(1,.2,0))
         for i in range(4): m.blade('te',f'wc{z}{i}',(4-i*3.6,31,z*(15.2-i*.2)),(1-i*4.6,22+i*.6,z*(19.4-i*.8)),3.6,2,side=(1,.2,0))

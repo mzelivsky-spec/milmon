@@ -35,6 +35,19 @@ def maskling():
     for z,q in((1,(13,24,17)),(-1,(16,26,-13))): m.chain('sh',f'a{z}',[(2,29,z*12),(8,23,z*19),q],[4,3,2.6],2); ghand(m,'sh',f'a{z}',q,(.5,.8,-z*.2),.86,side=(0,0,1))
     mask(m,'m3',(21,14,22),(0,-34,-12),.78,'gr','cry','ye'); m.ell('go','bl',(4,28,15),(2.6,2.6,2.6),None,0); m.ell('go','bl2',(-1,28,-17),(2.6,2.6,2.6),None,0); ribb(m,'cu','rb',[(-8,52,-5),(-26,52,-8),(-28,34,-6),(-40,30,-8)],2.2); ribb(m,'ye','rb2',[(-8,51,-3),(-22,60,-4),(-34,48,-4),(-42,50,-6)],1.7)
     c=(0,30,0); [spark(m,'vg',f's{i}',scr(c,*p,2),3.6) for i,p in enumerate(((27,24),(-26,-10),(24,-14)))]; m.ell('go','tb',(-6.4,60,2),(2.6,2.6,2.6),None,0); return m
+def storm_back():
+    import storm; return storm.BACK[0]
+def plast(m,p,r,q,R,mat,mb,trim,n=9):
+    """zavřený plášť přes celá záda (jen pohled zezadu): řasy od ramen k zemi a zlatý lem"""
+    import storm
+    if not storm.BACK[0]: return
+    m.mat('plm',['#4c0c1c','#741828','#9c2434','#bc3440','#d44c50','#ec8074'],pat=('cloth',8,.14),t=(.24,.42,.60,.78,.94)); mat='plm'
+    T=np.linspace(math.pi*.5,math.pi*1.5,n); P=[]
+    for i,t in enumerate(T):
+        c,s=math.cos(t),math.sin(t); k=1 if i%2 else .93; a=(p[0]+r*.8*c,p[1],p[2]+r*1.05*s); mid=(p[0]*.6+q[0]*.4+(r*.55+R*.30)*c*k,p[1]*.52+q[1]*.48,(r*.6+R*.40)*s*k); b=(q[0]+R*.72*c*k,q[1]+(3 if i%2 else 0),R*.98*s*k)
+        m.chain(mat,'plst',[a,mid,b],[6.4,8.2*R/36,9.6*R/36],4); P.append(b)
+    m.ell(mat,'plst',(p[0]-1,p[1]-1,0),(r*.86,7,r*1.16),None,4); Q=[(b[0]*1.0-1.5,b[1]+2.4,b[2]*1.04) for b in P]
+    m.ell(trim,'plst',(q[0],q[1]-3.4,0),(R*2,5.6,R*2),None,0,mode=1); m.ell(trim,'plst',(p[0],p[1]+5.6,0),(r*2,3.4,r*2),None,0,mode=1)
 # ---------------------------------------------------------------- 2
 def masquerath():
     m=pmat(Mon()); m.chain('sh','b',[(-2,12,0),(-4,34,0),(-4,56,0),(0,74,0)],[25,19,14,12],5)
@@ -47,11 +60,11 @@ def masquerath():
     for i,(a,b) in enumerate(((0,2.1),(2.1,4.2),(4.2,6.28))): p,q=A(24*math.cos(a+.55),112,21*math.sin(a+.55)),A(24*math.cos(b+.55),112,21*math.sin(b+.55)); m.chain('no','ht',[tuple(p),tuple((p+q)/2*A(.62,1,.62)+A(0,2.4,0)),tuple(q)],[1.6,5,1.6],2); m.chain('go','htg',[tuple(p+A(0,1.6,0)),tuple((p+q)/2*A(.66,1,.66)+A(0,7,0)),tuple(q+A(0,1.6,0))],[1,1.3,1],0)
     m.ell('no','ht',(0,112,0),(15,7,14),None,3); m.ell('no','ht',(-1,117,0),(10,6,10),None,3); ribb(m,'fe','pl',[(-4,116,11),(-16,136,14),(-36,132,16),(-46,112,18)],5.4); ribb(m,'pk','pl2',[(-4,116,12),(-14,128,16),(-30,124,20),(-36,108,22)],3.2); gem(m,'vg','hg',(12,113,9),2.6,n=(.7,.2,.7))
     # ruce s maskami na hůlkách
-    for z,p,mt,f,ac,rt in((1,(31,58,29),'ye','joy','re',(0,-26,-8)),(-1,(35,68,-26),'bl','cry','po',(0,6,8))):
+    for z,p,mt,f,ac,rt in((1,(31,58,29),'ye','joy','re',(0,-26,-8)),(-1,(35,68,-26) if not storm_back() else (26,58,-42),'bl','cry','po',(0,6,8))):
         m.chain('sh',f'a{z}',[(0,70,z*16),(12,56,z*27),(p[0]-3,p[1]-9,p[2])],[6,5,3.8],3); m.ell('go',f'cf{z}',(p[0]-6,p[1]-10,p[2]),(4.6,4.6,4.6),None,1); m.cap('go',f'st{z}',(p[0]+1,p[1]-20,p[2]),(p[0]+4,p[1]+4,p[2]),1.3,1.3,0); ghand(m,'sh',f'a{z}',(p[0],p[1]-9,p[2]),(.7,.7,0),1.0,op=.2); mask(m,f'mm{z}',(p[0]+5,p[1]+15,p[2]),rt,1.2,mt,f,ac)
         [ribb(m,'cu' if i else 'ye',f'rb{z}{i}',[(p[0]+3,p[1]+2,p[2]+z*3),(p[0]+9+i*4,p[1]-8,p[2]+z*7),(p[0]+1+i*3,p[1]-20,p[2]+z*6),(p[0]+9+i*2,p[1]-30-i*4,p[2]+z*8)],1.5) for i in range(2)]
     c=(0,60,0); mask(m,'fl',scr(c,-52,36,-10),(0,150,-16),1.05,'gr','smile','ye'); mask(m,'fl2',scr(c,-54,-6,-8),(0,-20,20),.9,'pk','blank','cu'); [spark(m,'vg' if i%2 else 'ye',f's{i}',scr(c,*p,4),4.6) for i,p in enumerate(((50,44),(-38,58),(-60,16),(52,-46)))]
-    m.chain('go','cha',bez([(10,72,-10),(16,60,0),(10,72,11)],8),[1.2]*9,0); gem(m,'vg','cg',(14,64,1),3.2,n=(1,0,.2)); return m
+    m.chain('go','cha',bez([(10,72,-10),(16,60,0),(10,72,11)],8),[1.2]*9,0); gem(m,'vg','cg',(14,64,1),3.2,n=(1,0,.2)); plast(m,(-6,74,0),13,(-10,4,0),33,'cu','re','go'); return m
 # ---------------------------------------------------------------- 3
 def personarch():
     m=pmat(Mon()); c=(-2,64,0)
@@ -74,7 +87,7 @@ def personarch():
     m.ell('sh','hd',(2,105,0),(13,15,13)); mask(m,'mk',(14.4,102,0),(0,-12,0),1.62,'po','blank','cu','go','gh'); m.poly('go','hf',(17.5,107,3),(0,0,1),(0,1,0),[(-14,-3),(14,-3),(14,1),(-14,1)],.6,.3) if 0 else None
     for i,t in enumerate(np.linspace(-1.35,1.35,7)): h=24-abs(i-3)*3.6; m.crystal('go',f'cr{i}',(5+8*math.cos(t),116,14*math.sin(t)),(3+13*math.cos(t),116+h,21*math.sin(t)),3.4,6,.6); m.ell('vg' if i%2 else 'cu',f'cj{i}',(3.4+13*math.cos(t),117+h,21*math.sin(t)),(2.5,2.5,2.5),None,0)
     m.chain('go','crb',[(5+9*math.cos(t),116,15*math.sin(t)) for t in np.linspace(-2.2,2.2,13)],[2.8]*13,0); gem(m,'gh','crg',(15.6,117,0),3.4,n=(1,0,0)); gem(m,'vg','bg',(16,80,0),4,n=(1,0,0))
-    [m.ell('ye',f'fl{i}',(34*math.cos(a),2.6,34*math.sin(a)),(3.4,2.6,3.4),None,0) for i,a in enumerate(np.linspace(-1.1,1.6,8))]; return m
+    [m.ell('ye',f'fl{i}',(34*math.cos(a),2.6,34*math.sin(a)),(3.4,2.6,3.4),None,0) for i,a in enumerate(np.linspace(-1.1,1.6,8))]; plast(m,(-4,84,0),15,(-8,4,0),42,'cu','re','go'); return m
 # ================================================================ severní drak
 NI=['#4a628c','#7f9cc4','#b4cfe8','#dcecf8','#f6fbff','#ffffff']; NB=['#141c4c','#24387c','#3c60b0','#6494d8','#a0c8f4','#dcf0ff']; NC_=['#7c90b8','#b4c8e0','#dce8f4','#f4faff','#ffffff','#ffffff']
 AU1=(['#06483c','#0a7c5c','#18b880','#4cecac','#a4ffd8','#f0fff8'],dict(b=-.16,glow=1)); AU2=(['#0a3c70','#1470ac','#20acd8','#5ce4f8','#b4f8ff','#f4ffff'],dict(b=-.16,glow=1)); AU3=(['#34187c','#6030c4','#9058f0','#bc90ff','#dcc8ff','#f8f0ff'],dict(b=-.16,glow=1)); AU4=(['#781468','#bc3498','#f060c4','#ff9ce0','#ffd0f0','#fff4fc'],dict(b=-.16,glow=1))
