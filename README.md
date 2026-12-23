@@ -6,9 +6,14 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
+- **Stínová a hvězdná podoba (4.3):** každý ze 155 Milmonů ji může mít, s živou aurou na mapě i v souboji a s vlastním nástupem. Nedají se koupit ani vylosovat, musí se vybojovat
+- **Úplněk podle skutečného měsíce (4.3):** po setmění ožije v Kvítkově měsíční studánka a tvůj Milmon v ní může vyzvat vlastní stín
+- **Padající hvězdy (4.3):** v noci padají na mapu úlomky hvězd. Se sedmi pustí hvězdář Kosma tvého Milmona ke zkoušce: souhvězdí a Strážce hvězd. Víc jich padá při skutečných meteorických rojích a na Silvestra
+- **Šatník v Milmodexu, mlžná vlčí řada Fogling, Howlmist, Cerbermist a mýtická Eluni**, po které zatím vedou jen stopy ve tmě (4.3)
+- **Krásnější noc:** modré světlo, teplá okna, mlha za úplňku a silvestrovský ohňostroj (4.3)
 - **Propracovaní Milmoni (4.2):** 78 druhů dostalo srst, šupiny, dřevo, praskliny s lávou, ozdoby a záře, zepředu i zezadu. Volcadrake a Magmatitan jsou úplně nově
 - **Doktor Lepič a jeho Přenosomat:** přenese typ, vlohu nebo útok z jednoho Milmona na druhého. Oba zůstanou a vypadají pořád stejně
-- **151 Milmonů:** 43 nových, hlavně věci a divnosti (hrnek, toustovač, kostka, pantofle, zeměkoule se sněhem, truhla) a šest nových legend včetně úplně prvního Milmona
+- **Verze 4.0 přidala 43 Milmonů**, hlavně věci a divnosti (hrnek, toustovač, kostka, pantofle, zeměkoule se sněhem, truhla) a šest nových legend včetně úplně prvního Milmona
 - **Říše ztracených věcí:** nový kraj za skříní. Deka z ponožek, kuchyně, knihovna, herna, čtyři strážci a král Šuplík
 - **Polštář snů:** Titán dne (každý den jiný obr, pro všechny hráče stejný), nekonečná Věž snů s výběrem odměn a výměna naslepo přes zrcadlo
 - **Tři herní režimy:** Klasika, Randomizer a Tvrďák. **Tři pozice** pro tři hráče na jednom telefonu
@@ -21,16 +26,16 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 - 8 měst a vesnic, 5 krajů, jeskyně, chrám, sopečný kráter a **6 arén** s vlastní hádankou i odznakem, 65 trenérů, zlý Tým Zatmění, titul šampiona a po něm velmistryně Zora
 - **Hra s kamarádem:** jeden založí místnost, druhý zadá čtyřpísmenný kód. Uvidíte se na mapě, můžete spolu bojovat a měnit si Milmony. Bez spojení jde vyzvat kamarádův tým přes kód týmu
-- **151 Milmonů**, 18 typů, legendy, které se ukážou jen v jedné sezóně
-- **Animace útoků** pro všech 18 typů, 168 útoků a **Záře**: nabije se během souboje a pustí jeden obrovský úder
+- **155 Milmonů**, 18 typů, legendy, které se ukážou jen v jedné sezóně
+- **Animace útoků** pro všech 18 typů, 176 útoků a **Záře**: nabije se během souboje a pustí jeden obrovský úder
 - **Události:** každý den něco jiného (hejna, zlatý den, padající hvězdy…) a svátky podle kalendáře. O Vánocích svítí v Kvítkově stromeček a v trávě běhá Snowmil
 - **Koloseum:** série soubojů za žetony a odměny
 - Den, noc a počasí podle skutečného času
 - **14 míčků**, každý s vlastním efektem, ukazatel šance a hod na přesnost: zmáčkni A, když se kruhy potkají
 - **Vlohy:** každý typ má vlastní schopnost. V souboji tlačítko TYPY ukáže, co na soupeře platí, celá tabulka je v nabídce
-- 91 předmětů: míčky, léky, toniky, vitamíny, 18 svitků s útoky, dárky, bobule a věci, které Milmon drží
+- 94 předmětů: míčky, léky, toniky, vitamíny, 18 svitků s útoky, dárky, bobule a věci, které Milmon drží
 - **Milmodex se zajímavostmi:** ke každému druhu vloha, slabiny, výška, váha a kde žije
-- **Třpytiví Milmoni** ve vzácném zbarvení, 42 trofejí, denní dárek a každý den nová třpytivá místa
+- **Třpytiví Milmoni** ve vzácném zbarvení, 49 trofejí, denní dárek a každý den nová třpytivá místa
 - **Šiba Shibble** se vyvíjí šutrem, každý sezónní kámen z ní udělá jinou podobu. Štěňata sedávají v Kvítkově u Sezónního kamene
 - **Taya, Kimi a jejich páníčci:** dvě řady po čtyřech podobách podle skutečných šib. Taya (Taya, Tayaluna, Tayastella, Tayanova) se směje i na kliku, Kimi (Kimi, Kimirage, Kimifreak, Kimigeddon) je zlatá, jen se občas vzteká. Vyvíjejí se na levelu 18, 36 a 50. V úvodu si vybereš, který pes je tvůj, a ten druhý zůstane u bratránka, tvého věčného soupeře. Psi se nevyměňují, rodina se nevyměňuje
 - **Humor na každém kroku:** úkol Pět pantoflí, zprávy od bratránka, psí kousky při chůzi a hlášky trenérů, které nikdo nečekal

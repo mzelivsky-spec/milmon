@@ -78,4 +78,8 @@ const FACT=[
 'Ví přesně, kde máš klíče. Ale neřekne to.',
 'Mezi žebry mu obíhá malá planeta. Říká jí Kulička.',
 'Přídavky hraje zásadně dva. Ten druhý je hlasitější.',
-'Kdo ho potká, ten si najednou vzpomene na svého úplně prvního parťáka.'];
+'Kdo ho potká, ten si najednou vzpomene na svého úplně prvního parťáka.',
+'Když se lekne, rozplyne se. Čumáček mu zůstane viset ve vzduchu ještě pár vteřin.',
+'Měsíc na zádech si nepřinesl. Ten na něj čeká.',
+'Každá hlava má vlastní jméno. Prozradí je jen tomu, koho pustí za bránu.',
+'Kdo o ní jednou snil, ten se směje ze spaní. A nikdy neví čemu.'];

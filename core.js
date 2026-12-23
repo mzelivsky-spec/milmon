@@ -4,7 +4,7 @@ const cv0=document.getElementById('c'),g=cv0.getContext('2d',{alpha:false});
 /* kreslí se rovnou ve vyšším rozlišení (KS bodů na jeden herní bod), aby bylo písmo i figurky ostré */
 let KS=3;function setRes(k){KS=k;cv0.width=VW*k;cv0.height=VH*k;g.setTransform(k,0,0,k,0,0);g.imageSmoothingEnabled=false;if(typeof WKC!='undefined')WKC.clear();}
 const RP=v=>Math.round(v*KS)/KS;
-const IMG={},FILES=['objects','mons','monsb','chars','fx','battle','balls','lab','center','gym','gym2','gym3','h1','h2','cave','temple','stones','items','deco','gym4','gym5','gym6','krater','kolo','sen','tron','lost','logo'];
+const IMG={},FILES=['objects','mons','monsb','chars','fx','battle','balls','lab','center','gym','gym2','gym3','h1','h2','cave','temple','stones','items','deco','gym4','gym5','gym6','krater','kolo','sen','tron','lost','logo','studna'];
 // země regionů se načítají až když jsou potřeba (šetří paměť telefonu)
 const GN={world:'ground',w1:'g1_',w2:'g2_'},GL={};
 function loadImg(f){if(IMG[f])return Promise.resolve();return GL[f]||(GL[f]=new Promise((res,rej)=>{const i=new Image();i.onload=()=>{IMG[f]=i;delete GL[f];res();};i.onerror=()=>{delete GL[f];rej(f);};i.src='assets/'+f+'.png';}));}
@@ -59,37 +59,38 @@ function drawMenu(){const u=ui.menu;if(!u)return;if(u.draw){u.draw(u.i,u);return
 /* ---------- kreslení tvorů ---------- */
 const tc=document.createElement('canvas');tc.width=CW;tc.height=CH;const tg=tc.getContext('2d');
 // dýchání: horní část spritu se posune o 1 px, žádné rozmazání
-function monSrc(id,back,sh){const c=sh&&shinyCv(id,back);return c?[c,0,0]:[back?IMG.monsb:IMG.mons,id%MC*CW,Math.floor(id/MC)*CH];}
-function drawMon(id,cx,by,o){o=o||{};let[src,X,Y]=monSrc(id,o.back,o.sh);const h=META.mons[id][o.back?3:1],ph=o.still?0:(Math.sin(tick*.055+id*1.7)+1)/2*(o.back?2:1.6),cut=Math.round(CH-h*.42);
+function monSrc(id,back,sh){if(sh>1)return[skinUp(skinS(id,back,sh)).bc,0,0];const c=sh&&shinyCv(id,back);return c?[c,0,0]:[back?IMG.monsb:IMG.mons,id%MC*CW,Math.floor(id/MC)*CH];}
+function drawMon(id,cx,by,o){o=o||{};let[src,X,Y]=monSrc(id,o.back,o.sh);const sk=o.sh>1&&!(o.a<.5)&&!o.plain?skinS(id,o.back,o.sh):null,ka=sk?(1-(o.w||0)*.85)*(1-(o.dark||0)):0;const h=META.mons[id][o.back?3:1],ph=o.still?0:(Math.sin(tick*.055+id*1.7)+1)/2*(o.back?2:1.6),cut=Math.round(CH-h*.42);
  if(o.w>0||o.dark>0){tg.globalCompositeOperation='source-over';tg.clearRect(0,0,CW,CH);tg.drawImage(src,X,Y,CW,CH,0,0,CW,CH);tg.globalCompositeOperation='source-atop';tg.fillStyle=o.w>0?`rgba(${o.wc||'255,255,255'},${o.w})`:`rgba(16,20,40,${o.dark})`;tg.fillRect(0,0,CW,CH);src=tc;X=0;Y=0;}
  g.save();if(o.a!=null)g.globalAlpha=o.a;const s=o.s==null?1:o.s,x=RP(cx-CW/2*s),y=RP(by-CH*s);
  if(o.flip){g.translate(RP(cx)*2,0);g.scale(-1,1);}if(o.rot){g.translate(cx,by);g.rotate(o.rot);g.translate(-cx,-by);}
- if(s!=1){g.imageSmoothingEnabled=s*KS!=Math.round(s*KS);g.drawImage(src,X,Y,CW,CH,x,y,CW*s,CH*s);}else{const p=RP(ph);g.drawImage(src,X,Y,CW,cut,x,y+p,CW,cut-p*.5);g.drawImage(src,X,Y+cut,CW,CH-cut,x,y+cut-(p?.34:0),CW,CH-cut+(p?.34:0));}g.restore();}
+ if(sk)auraB(sk,x,y,s,ka);
+ if(s!=1){g.imageSmoothingEnabled=s*KS!=Math.round(s*KS);g.drawImage(src,X,Y,CW,CH,x,y,CW*s,CH*s);}else{const p=RP(ph);g.drawImage(src,X,Y,CW,cut,x,y+p,CW,cut-p*.5);g.drawImage(src,X,Y+cut,CW,CH-cut,x,y+cut-(p?.34:0),CW,CH-cut+(p?.34:0));}if(sk)auraF(sk,x,y,s,ka);g.restore();}
 /* zmenšené figurky (parťák na mapě, seznamy): z plné grafiky, hladce a s tmavým obrysem */
 const WKC=new Map();
-function smallCv(id,back,sh,s){const k=id+(back?'b':'f')+(sh?'s':'')+Math.round(s*1000);let q=WKC.get(k);if(q)return q;const[src,X,Y]=monSrc(id,back,sh),z=s*KS,w=Math.ceil(CW*z),h=Math.ceil(CH*z);q=document.createElement('canvas');q.width=w+8;q.height=h+8;const a=document.createElement('canvas');a.width=w+8;a.height=h+8;const x=a.getContext('2d'),y=q.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,X,Y,CW,CH,4,4,w,h);
+function smallCv(id,back,sh,s){const k=id+(back?'b':'f')+(sh||'')+Math.round(s*1000);let q=WKC.get(k);if(q)return q;const[src,X,Y]=monSrc(id,back,sh),z=s*KS,w=Math.ceil(CW*z),h=Math.ceil(CH*z);q=document.createElement('canvas');q.width=w+8;q.height=h+8;const a=document.createElement('canvas');a.width=w+8;a.height=h+8;const x=a.getContext('2d'),y=q.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,X,Y,CW,CH,4,4,w,h);
  const o=document.createElement('canvas');o.width=w+8;o.height=h+8;const v=o.getContext('2d');v.drawImage(a,0,0);v.globalCompositeOperation='source-in';v.fillStyle='#201c34';v.fillRect(0,0,w+8,h+8);const e=Math.max(1,KS*.5);for(let i=0;i<8;i++)y.drawImage(o,Math.cos(i*.785)*e,Math.sin(i*.785)*e);y.drawImage(a,0,0);if(WKC.size>90)WKC.delete(WKC.keys().next().value);WKC.set(k,q);return q;}
 function drawSmall(id,cx,by,s,o){o=o||{};const q=smallCv(id,o.back,o.sh,s),w=q.width/KS,h=q.height/KS;g.save();g.translate(RP(cx),RP(by));if(o.rot)g.rotate(o.rot);g.scale((o.flip?-1:1)*(o.sx||1),o.sy||1);g.imageSmoothingEnabled=!!(o.rot||o.sx||o.sy);if(o.a!=null)g.globalAlpha=o.a;g.drawImage(q,-w/2,-h+4/KS,w,h);g.restore();}
 const walkS=(id,back)=>{const M=META.mons[id],h=M[back?3:1],w=M[back?2:0];return Math.min(clamp(21+h*.25,32,57)/h,74/w);};
 /* parťák na mapě: vpřed je vidět zepředu, nahoru zezadu, při chůzi poskakuje */
-function drawWalk(id,cx,by,dir,go,sh,ph){const back=dir==1,s=walkS(id,back),t=tick*.36+(ph||0),hop=go?Math.abs(Math.sin(t))*4:0,b=go?Math.sin(t*2)*.035:Math.sin(tick*.06+(ph||0))*.018,w=Math.min(30,META.mons[id][back?2:0]*s*.34);g.fillStyle='rgba(18,34,22,.28)';g.beginPath();g.ellipse(cx,by-1,w*(1-hop*.04),4.2,0,0,7);g.fill();drawSmall(id,cx,by-hop,s,{back,sh,flip:dir==3||(back&&id%2),rot:go?Math.sin(t)*.07:0,sx:1-b,sy:1+b});if(sh&&tick%24<2)part({x:cx-16+R()*32,y:by-10-R()*34,l:22,c:'#fff4b0',star:1,s:5});}
-function drawIcon(id,x,y,flip,ph){const M=META.mons[id],s=Math.min(54/M[0],46/M[1],.62);drawSmall(id,x+28,y+47+(ph||0),s,{flip});}
+function drawWalk(id,cx,by,dir,go,sh,ph){const back=dir==1,s=walkS(id,back),t=tick*.36+(ph||0),hop=go?Math.abs(Math.sin(t))*4:0,b=go?Math.sin(t*2)*.035:Math.sin(tick*.06+(ph||0))*.018,w=Math.min(30,META.mons[id][back?2:0]*s*.34);g.fillStyle='rgba(18,34,22,.28)';g.beginPath();g.ellipse(cx,by-1,w*(1-hop*.04),4.2,0,0,7);g.fill();const sk=sh>1?skinS(id,back,sh):null;if(sk)walkAura(sk,cx,by-hop,s,dir==3||(back&&id%2),0);drawSmall(id,cx,by-hop,s,{back,sh,flip:dir==3||(back&&id%2),rot:go?Math.sin(t)*.07:0,sx:1-b,sy:1+b});if(sk)walkAura(sk,cx,by-hop,s,dir==3||(back&&id%2),1);if(sh==1&&tick%24<2)part({x:cx-16+R()*32,y:by-10-R()*34,l:22,c:'#fff4b0',star:1,s:5});}
+function drawIcon(id,x,y,flip,ph,sh){const M=META.mons[id],s=Math.min(54/M[0],46/M[1],.62);drawSmall(id,x+28,y+47+(ph||0),s,{flip,sh});}
 function monThumb(c,id){const x=c.getContext('2d'),[src,X,Y]=monSrc(id),M=META.mons[id],s=Math.min(c.width/M[0],c.height/M[1]);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,X,Y,CW,CH,c.width/2-CW*s/2,c.height-CH*s,CW*s,CH*s);}
 function drawBall(k,x,y,rot){g.drawImage(IMG.balls,((Math.round(rot||0)%8)+8)%8*24,k*24,24,24,RP(x-12),RP(y-12),24,24);}
 /* ---------- částice ---------- */
 function part(o){parts.push(Object.assign({x:0,y:0,vx:0,vy:0,g:0,l:30,t:0,c:'#fff',s:2},o));}
 function stepParts(){for(const p of parts){p.t++;p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;}parts=parts.filter(p=>p.t<p.l);}
-function drawParts(){for(const p of parts){const s=p.shr?Math.max(1,p.s*(1-p.t/p.l)):p.s;if(p.star){const k=Math.round(p.s*(1-Math.abs(p.t/p.l*2-1)));r(p.x-k,p.y,k*2+1,1,p.c);r(p.x,p.y-k,1,k*2+1,p.c);if(k>2)r(p.x-1,p.y-1,3,3,'#fff');}else if(p.leaf){const f=(p.t>>2)&3;r(p.x,p.y,f&1?4:2,f&1?2:4,p.c);r(p.x+1,p.y+1,1,1,'rgba(255,255,255,.4)');}else if(p.ring){g.strokeStyle=p.c;g.lineWidth=1;g.beginPath();g.arc(Math.round(p.x),Math.round(p.y),p.s,0,7);g.stroke();}else r(p.x,p.y,s,s,p.c);}}
+function drawParts(f){for(const p of parts){if(f!=null&&(p.star?1:0)!=f)continue;const s=p.shr?Math.max(1,p.s*(1-p.t/p.l)):p.s;if(p.star){const k=Math.round(p.s*(1-Math.abs(p.t/p.l*2-1)));r(p.x-k,p.y,k*2+1,1,p.c);r(p.x,p.y-k,1,k*2+1,p.c);if(k>2)r(p.x-1,p.y-1,3,3,'#fff');}else if(p.leaf){const f=(p.t>>2)&3;r(p.x,p.y,f&1?4:2,f&1?2:4,p.c);r(p.x+1,p.y+1,1,1,'rgba(255,255,255,.4)');}else if(p.ring){g.strokeStyle=p.c;g.lineWidth=1;g.beginPath();g.arc(Math.round(p.x),Math.round(p.y),p.s,0,7);g.stroke();}else r(p.x,p.y,s,s,p.c);}}
 /* ---------- pouto ---------- */
 const bond=m=>m.bo==null?40:m.bo,hearts=m=>clamp(Math.floor(bond(m)/50),0,5),addBo=(m,n)=>{if(n>0&&(dev('pouto')||(evNow()||{}).k=='valentyn'))n*=2;m.bo=clamp(bond(m)+n,0,255);};
 function heart(x,y,c,s){s=s||1;['.##.##.','#######','#######','.#####.','..###..','...#...'].forEach((l,j)=>[...l].forEach((q,i)=>{if(q=='#')r(x+i*s,y+j*s,s,s,c);}));}
 function drawHearts(m,x,y){const n=hearts(m);for(let i=0;i<5;i++)heart(x+i*13,y,i<n?'#f05878':'rgba(40,40,60,.25)',1.5);}
 /* ---------- pravidla ---------- */
 const xpAt=L=>Math.floor(.8*L*L*L);
-function stats(m){const s=stats0(m);if(m.tt)s.hp=Math.round(s.hp*m.tt);if(RUN&&RUN.on&&G.party.includes(m))for(const k in RUN.b)s[k]=Math.round(s[k]*RUN.b[k]);return s;}
-function stats0(m){const b=SP[m.id].b,L=m.lv,f=(v,i)=>Math.floor((2*v+(m.iv?m.iv[i]:8))*L/100)+5;return{hp:Math.floor((2*b.hp+(m.iv?m.iv[0]:8))*L/100)+L+10,atk:f(b.atk,1),def:f(b.def,2),mag:f(b.mag,3),spd:f(b.spd,4)};}
+function stats(m){const s=stats0(m);if(m.tt)s.hp=Math.round(s.hp*m.tt);if(m.hx)s.hp=Math.round(s.hp*m.hx);if(RUN&&RUN.on&&G.party.includes(m))for(const k in RUN.b)s[k]=Math.round(s[k]*RUN.b[k]);return s;}
+function stats0(m){const b=SP[m.id].b,L=m.lv,q=m.bs||1,f=(v,i)=>Math.floor((2*v*q+(m.iv?m.iv[i]:8))*L/100)+5;return{hp:Math.floor((2*b.hp*q+(m.iv?m.iv[0]:8))*L/100)+L+10,atk:f(b.atk,1),def:f(b.def,2),mag:f(b.mag,3),spd:f(b.spd,4)};}
 function mk(id,lv){const m={id,lv,xp:xpAt(lv),iv:[0,0,0,0,0].map(()=>ri(0,15)),mv:[],st:null,sl:0};const l=SP[id].ls.filter(x=>x[0]<=lv).map(x=>x[1]);[...new Set(l)].slice(-4).sort((p,q)=>{const v=k=>MV[k].p*(SP[id].t.includes(MV[k].t)?1.5:1);return v(q)-v(p);}).forEach(k=>m.mv.push({id:k,pp:MV[k].pp}));m.hp=stats(m).hp;return m;}
-const nm=m=>SP[m.id].n;
+const nm=m=>m.nn||SP[m.id].n;
 function eff(t,x){let e=1;for(const d of typeof x=='object'?tOf(x):SP[x].t){const v=EFF[t][d];e*=v==null?1:v;}return e;}
 const sm=n=>n>=0?(2+n)/2:2/(2-n);
 function newGame(){return{v:1,map:'world',x:10,y:51,dir:0,season:0,steps:0,money:1000,party:[],box:[],bag:{},seen:{},got:{},beat:{},items:{},f:{},q:{},bu:{},vis:{},exp:[],rep:0,badge:0,name:'Milan',mus:true,t:0};}

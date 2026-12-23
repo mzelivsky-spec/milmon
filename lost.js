@@ -2,7 +2,7 @@
 /* MILMON 4.0: Říše ztracených věcí, noví Milmoni ve světě, legendy a doktor Lepič */
 Object.assign(RN,{sen:'ŘÍŠE ZTRACENÝCH VĚCÍ',tron:'TRŮN KRÁLE ŠUPLÍKA'});
 const lost=(n,x,y,o)=>{const a=LATL[n];if(!a)return;g.save();if(o)g.globalAlpha=o;g.drawImage(IMG.lost,a[0],a[1],a[2],a[3],RP(x-a[2]/2),RP(y-a[3]),a[2],a[3]);g.restore();};
-const HAB4={145:'počítač v laboratoři',146:'náves Říše ztracených věcí',147:'za trůnem krále Šuplíka',148:'20. patro Věže snů',149:'10. patro Věže snů',150:'tam, kde všechno začíná'};
+const HAB4={151:'noční mlha, hlavně za úplňku',145:'počítač v laboratoři',146:'náves Říše ztracených věcí',147:'za trůnem krále Šuplíka',148:'20. patro Věže snů',149:'10. patro Věže snů',150:'tam, kde všechno začíná',154:'její stopy vedou ke studánce v Kvítkově'};
 /* ---------- nová várka v krajině ---------- */
 {const A=(k,o)=>{if(WT[k])Object.assign(WT[k][0],o);};A('r1',{Snaplet:1.1,Cuppin:.8,Sheetle:.35});A('r2',{Rollin:1,Beamlet:.8,Snaplet:.7,Pagelet:.4});A('plain',{Toastik:.9,Gramolin:.8,Daggit:.9,Rollin:.6});A('r3',{Balloonie:1.1,Pantofel:.7,Cuppin:.8,Beamlet:.7});A('r4',{Flurriball:1.4,Foldle:.9,Pagelet:.8,Daggit:.5});A('cave',{Daggit:1,Truhlin:.45,Beamlet:.8});A('k1',{Balloonie:.9,Cratlet:.8});A('k2',{Snaplet:1.2,Sheetle:.6});A('k3',{Cratlet:1.6,Toastik:.7});A('k4',{Gramolin:.9,Balloonie:.8});A('krater',{Cratlet:1.6});}
 Object.assign(WT,{s1:[{Pantofel:2.2,Sheetle:1.8,Balloonie:.7,Truhlin:.5},14,18],s2:[{Cuppin:1.8,Toastik:1.7,Muffink:1.7,Rollin:.4,Flurriball:.4},14,18],s3:[{Pagelet:2.1,Foldle:1.9,Gramolin:1,Sheetle:.7},14,18],s4:[{Rollin:2,Balloonie:1.4,Daggit:1.2,Truhlin:.9,Beamlet:1,Cratlet:.6},14,18]});
