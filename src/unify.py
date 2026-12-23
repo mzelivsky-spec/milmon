@@ -4,7 +4,7 @@ import sys,json,numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 from scipy.cluster.vq import kmeans2
-CW,CH,NW,NH,NC,NR0,NR=232,136,236,140,10,10,11; N=108
+CW,CH,NW,NH,NC,NR0,NR=232,136,236,140,10,10,16; N=151
 X4=np.array([[0,1,0],[1,1,1],[0,1,0]],bool); X8=np.ones((3,3),bool)
 def lab(c):
     c=np.asarray(c,float)/255; c=np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4); M=np.array([[.4122214708,.5363325363,.0514459929],[.2119034982,.6806995451,.1073969566],[.0883024619,.2817188376,.6299787005]]); q=np.cbrt(c@M.T)
@@ -78,7 +78,8 @@ if __name__=='__main__':
         for b in(0,1):
             o,c=quant(*cs[k,b],PA,PO); nk.append(c); y,x=(k//NC+b*NR)*NH,k%NC*NW; B[y:y+NH,x:x+NW]=o; ys,xs=np.where(o[...,3]>0); t+=[int(xs.max()-xs.min()+1),int(NH-ys.min())]
         meta.append(t)
-    Image.fromarray(B).save('game/assets/mons.png'); np.savez('src/pal3.npz',PA=PA,PO=PO); json.dump(meta,open('src/mons_meta.json','w')); print('barev',len(np.unique(B[B[...,3]>0][:,:3],axis=0)),'na druh',np.mean(nk),max(nk))
+    Image.fromarray(B[:NH*NR]).save('game/assets/mons.png'); Image.fromarray(B[NH*NR:]).save('game/assets/monsb.png'); np.savez('src/pal3.npz',PA=PA,PO=PO); json.dump(meta,open('src/mons_meta.json','w')); print('barev',len(np.unique(B[B[...,3]>0][:,:3],axis=0)),'na druh',np.mean(nk),max(nk))
+    raise SystemExit   # ikony od verze 4.0 kreslí hra sama z plné grafiky
     # ---- ikony: stejná paleta i obrys, šest nových z čerstvých modelů
     from assets8_icon import icon
     I=np.array(Image.open('src/icons_raw.png').convert('RGBA')); m0=json.loads(open('game_v26/meta.js').read().split('META=')[1].split('\nWORLDS')[0].split(',\nATLAS')[0])['mons']; J=np.zeros((48*NR,560,4),np.uint8)

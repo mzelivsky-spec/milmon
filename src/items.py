@@ -156,6 +156,14 @@ def it():
     O['rod']=rod
     def perla(): m=base(sh=ram(.93,.5,1.),pe=['#5c5c84','#a4a4cc','#d4d0ec','#f0ecfc','#ffffff','#ffffff']); [m.blade('sh',f's{i}',(0,1,-1),(11*math.sin(a),2+13*math.cos(a),-2),3.4,1.6,side=(math.cos(a),-math.sin(a),0)) for i,a in enumerate(np.linspace(-1.15,1.15,6))]; m.ell('sh','lo',(0,2,3),(9.6,3,6.4)); m.ell('pe','p',(0,7,4),(4.6,4.6,4.6)); return m
     O['perla']=perla
+    def lepid(): m=base(); m.at((0,9,0),(0,0,-24)); m.cap('re','b',(0,2,0),(0,13,0),5.4,5); m.cap('wh','l',(0,5,0),(0,10,0),5.9,5.7,0); m.cap('go','n',(0,14,0),(0,19,0),2.6,1.2); m.ell('gl' if 'gl' in m.mats else 'wh','d',(0,22,0),(1.8,2.6,1.8)); return m
+    O['lepid']=lepid
+    def knof(): m=base(bu=ram(.9,1.1)); m.at((0,9,0),(62,0,-10)); m.ell('bu','b',(0,9,0),(10,2.6,10)); m.ell('bu','r',(0,10.4,0),(8,1.6,8)); [m.ell('br','h',(a,12,b),(1.5,.9,1.5),None,0,mode=1) for a,b in((2.6,2.6),(-2.6,2.6),(2.6,-2.6),(-2.6,-2.6))]; return m
+    O['knof']=knof
+    def strepk(): m=base(cy=ram(.5,1.2)); m.at((0,10,0),(0,0,-30)); m.ell('go','r',(0,17,0),(5.4,5.4,2)); m.ell('cy','j',(0,17,1.4),(3.2,3.2,2)); m.cap('go','k',(0,12,0),(0,-1,0),1.8); m.cap('go','k',(0,1,0),(5,1,0),1.7); m.cap('go','k',(0,5,0),(4,5,0),1.7); return m
+    O['strepk']=strepk
+    def polst(): m=base(pl=ram(.62,.6)); m.at((0,8,0),(24,0,-12)); m.ell('wh','p',(0,8,0),(12,4.6,9)); m.ell('wh','c1',(10,8,7),(3,2,3)); m.ell('wh','c2',(-10,8,7),(3,2,3)); m.ell('wh','c3',(10,8,-7),(3,2,3)); m.ell('wh','c4',(-10,8,-7),(3,2,3)); m.poly('go','s',(0,12.6,1),(1,0,0),(0,0,-1),star(5,4.6,.5),1,.8); return m
+    O['polst']=polst
     T=dict(plamen=.05,priboj=.6,kvet=.3,hrom=.14,vanice=.52,zemetres=.09,vichr=.63,temna=.76,svato=.93,psych=.9,ocel=.58,drak=.68)
     for k,h in T.items(): O['sv_'+k]=lambda h=h,k=k:scroll(ram(h,.35 if k=='ocel' else .7 if k in('vichr','vanice') else 1.1,.8 if k in('zemetres','temna') else 1))
     return O

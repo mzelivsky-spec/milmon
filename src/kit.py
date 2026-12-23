@@ -138,3 +138,10 @@ def sheet(ims,path,S=4,bg=(168,208,140),H=None,pad=8):
     H=H or max(i.shape[0] for i in ims)+pad; W=sum(i.shape[1]+pad for i in ims)+pad; o=Image.new('RGBA',(W*S,(H+pad)*S),(*bg,255)); x=pad
     for i in ims: q=Image.fromarray(i); o.alpha_composite(q.resize((q.width*S,q.height*S),0),(x*S,(H-i.shape[0])*S)); x+=i.shape[1]+pad
     o.convert('RGB').save(path); return o.size
+def grid(ims,path,cols=5,S=3,cw=130,ch=140,bg=(168,208,140),lab=None):
+    from PIL import ImageDraw
+    n=len(ims); rows=(n+cols-1)//cols; o=Image.new('RGB',(cols*cw*S,rows*ch*S),bg); d=ImageDraw.Draw(o)
+    for k,i in enumerate(ims):
+        q=Image.fromarray(i).resize((i.shape[1]*S,i.shape[0]*S),0); x=(k%cols)*cw*S+(cw*S-q.width)//2; y=(k//cols+1)*ch*S-q.height-2*S; o.paste(q,(x,y),q)
+        if lab: d.text(((k%cols)*cw*S+4,(k//cols)*ch*S+2),lab[k],fill=(20,40,20))
+    o.save(path); return o.size

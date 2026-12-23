@@ -1,7 +1,13 @@
 'use strict';
 let WORLD=WORLDS.world;const VW=480,VH=320,T=28,Z=3;
-const cv0=document.createElement('canvas');cv0.width=VW;cv0.height=VH;const g=cv0.getContext('2d');
-const IMG={},FILES=['objects','mons','icons','chars','fx','battle','balls','font','fonts','lab','center','gym','gym2','gym3','h1','h2','cave','temple','stones','items','deco','gym4','gym5','gym6','krater','kolo'];
+/* rozměry obrázků: u fúzí se zjistí při složení */
+META.mons=new Proxy(META.mons,{get(t,k){const v=t[k];if(v!==undefined||typeof k!='string')return v;const n=+k;return n>=100000?fuMeta(n):v;}});
+const cv0=document.getElementById('c'),g=cv0.getContext('2d',{alpha:false});
+/* kreslí se rovnou ve vyšším rozlišení (KS bodů na jeden herní bod), aby bylo písmo i figurky ostré */
+let KS=3;function setRes(k){KS=k;cv0.width=VW*k;cv0.height=VH*k;g.setTransform(k,0,0,k,0,0);g.imageSmoothingEnabled=false;if(typeof WKC!='undefined')WKC.clear();}
+const FUB=100000,isFu=id=>id>=FUB;
+const RP=v=>Math.round(v*KS)/KS;
+const IMG={},FILES=['objects','mons','monsb','chars','fx','battle','balls','lab','center','gym','gym2','gym3','h1','h2','cave','temple','stones','items','deco','gym4','gym5','gym6','krater','kolo','sen','tron','lost','logo'];
 // země regionů se načítají až když jsou potřeba (šetří paměť telefonu)
 const GN={world:'ground',w1:'g1_',w2:'g2_'},GL={};
 function loadImg(f){if(IMG[f])return Promise.resolve();return GL[f]||(GL[f]=new Promise((res,rej)=>{const i=new Image();i.onload=()=>{IMG[f]=i;delete GL[f];res();};i.onerror=()=>{delete GL[f];rej(f);};i.src='assets/'+f+'.png';}));}
@@ -10,17 +16,18 @@ const CW=236,CH=140;
 let tick=0,mode='load',G=null,B=null,SCR=null,fade=0,fadeC='10,12,24',busy=0,mv=null,stepN=0,parts=[],shake=0;
 const R=Math.random,ri=(a,b)=>a+Math.floor(R()*(b-a+1)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pickW=(o)=>{let s=0;for(const k in o)s+=o[k];let r=R()*s;for(const k in o){r-=o[k];if(r<=0)return k;}return Object.keys(o)[0];};
 /* ---------- text ---------- */
-const FC={};
-function fontCv(f,c){const k=f+c;if(FC[k])return FC[k];const im=IMG[f],q=document.createElement('canvas');q.width=im.width;q.height=im.height;const x=q.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,q.width,q.height);return FC[k]=q;}
-function tw(s,f){const m=META[f||'font'];let w=0;for(const c of String(s))w+=c==' '?m.sp:(m.g[c]||m.g['?'])[2];return w;}
-function txt(s,x,y,c,o){o=o||{};const f=o.f||'font',m=META[f];s=String(s);if(o.al=='center')x-=tw(s,f)/2;if(o.al=='right')x-=tw(s,f);x=Math.round(x);y=Math.round(y);
- const run=(cv,dx,dy)=>{let X=x+dx;for(const ch of s){if(ch==' '){X+=m.sp;continue;}const q=m.g[ch]||m.g['?'];g.drawImage(cv,q[0],0,q[1],m.h,X-2,y+dy-4,q[1],m.h);X+=q[2];}};
- if(o.sh){const s2=fontCv(f,o.sh);run(s2,1,1);if(f=='font')run(s2,0,1),run(s2,1,0);}run(fontCv(f,c||'#303848'),0,0);}
+/* písmo: Baloo 2 (čitelné), nebo Jersey (retro, volba v Nastavení). hs = zúžení, by = účaří od horního okraje řádku */
+const FNTS={cit:{font:["600 16.8px Baloo",.93,16],fonts:["600 13.6px Baloo",.94,11.9]},retro:{font:["20px Jersey",1,16.1],fonts:["15.5px Jersey",1,11.9]}};let FNT=FNTS.cit;
+const mcx=document.createElement('canvas').getContext('2d'),TWC=new Map();
+function tw(s,f){s=String(s);const q=FNT[f||'font'],k=q[0]+s;let w=TWC.get(k);if(w==null){mcx.font=q[0];w=mcx.measureText(s).width*q[1];if(TWC.size>4000)TWC.clear();TWC.set(k,w);}return w;}
+function txt(s,x,y,c,o){o=o||{};const f=o.f||'font',q=FNT[f];s=String(s);if(o.al=='center')x-=tw(s,f)/2;if(o.al=='right')x-=tw(s,f);g.save();g.font=q[0];g.translate(RP(x),RP(y+q[2]));g.scale(q[1],1);
+ if(o.sh){g.fillStyle=o.sh;g.fillText(s,.9/q[1],.9);}g.fillStyle=c||'#303848';g.fillText(s,0,0);g.restore();}
 const small=(s,x,y,c,o)=>txt(s,x,y,c,Object.assign({f:'fonts'},o||{}));
-function big(s,x,y,k,c,o){o=o||{};const w=tw(s)+4,h=34,q=document.createElement('canvas');q.width=w;q.height=h;const og=g,m=META.font,cx=q.getContext('2d');let X=2;for(const ch of s){if(ch==' '){X+=m.sp;continue;}const r=m.g[ch];cx.drawImage(fontCv('font',c),r[0],0,r[1],m.h,X-2,0,r[1],m.h);X+=r[2];}g.drawImage(q,0,0,w,h,Math.round(x-w*k/2),y,w*k,h*k);}
+const bigW=(s,k)=>{mcx.font='20px Jersey';return mcx.measureText(s).width*k;};
+function big(s,x,y,k,c){g.save();g.font=20*k+'px Jersey';g.textAlign='center';g.fillStyle=c;g.fillText(s,x,y+20*k);g.restore();}
 function wrap(t,w,f){const out=[];for(const p of String(t).split('\n')){let l='';for(const a of p.split(' ')){const n=l?l+' '+a:a;if(tw(n,f)>w&&l){out.push(l);l=a;}else l=n;}out.push(l);}return out;}
 /* ---------- okna ---------- */
-const r=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));};
+const r=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(RP(x),RP(y),RP(w),RP(h));};
 function rr(x,y,w,h,c){r(x+2,y,w-4,h,c);r(x,y+2,w,h-4,c);}
 function win(x,y,w,h){rr(x,y,w,h,'#3a4258');rr(x+2,y+2,w-4,h-4,'#e8bc68');rr(x+4,y+4,w-8,h-8,'#6a7088');rr(x+8,y+6,w-16,h-12,'#ffffff');r(x+8,y+6,w-16,2,'#dfe4ee');}
 function navy(x,y,w,h){r(x,y,w,h,'#30343c');rr(x+4,y+4,w-8,h-8,'#c8a048');rr(x+8,y+8,w-16,h-16,'#e4e0ec');r(x+12,y+12,w-24,h-24,'#2c5068');r(x+12,y+12,w-24,2,'#24425a');}
@@ -55,13 +62,23 @@ function drawMenu(){const u=ui.menu;if(!u)return;if(u.draw){u.draw(u.i,u);return
 /* ---------- kreslení tvorů ---------- */
 const tc=document.createElement('canvas');tc.width=CW;tc.height=CH;const tg=tc.getContext('2d');
 // dýchání: horní část spritu se posune o 1 px, žádné rozmazání
-function drawMon(id,cx,by,o){o=o||{};const sx=id%MC*CW,sy=(Math.floor(id/MC)+(o.back?MR:0))*CH,h=META.mons[id][o.back?3:1],ph=o.still?0:Math.round((Math.sin(tick*.055+id*1.7)+1)/2*(o.back?2:1)),cut=Math.round(CH-h*.42);
- let src=IMG.mons,X=sx,Y=sy;const shc=o.sh&&shinyCv(id,o.back);if(shc){src=shc;X=0;Y=0;}if(o.w>0||o.dark>0){tg.globalCompositeOperation='source-over';tg.clearRect(0,0,CW,CH);tg.drawImage(src,X,Y,CW,CH,0,0,CW,CH);tg.globalCompositeOperation='source-atop';tg.fillStyle=o.w>0?`rgba(${o.wc||'255,255,255'},${o.w})`:`rgba(16,20,40,${o.dark})`;tg.fillRect(0,0,CW,CH);src=tc;X=0;Y=0;}
- g.save();if(o.a!=null)g.globalAlpha=o.a;const s=o.s==null?1:o.s;const x=Math.round(cx-CW/2*s),y=Math.round(by-CH*s);
- if(o.flip){g.translate(Math.round(cx)*2,0);g.scale(-1,1);}
- if(s!=1)g.drawImage(src,X,Y,CW,CH,x,y,CW*s,CH*s);else{g.drawImage(src,X,Y,CW,cut,x,y+ph,CW,cut);g.drawImage(src,X,Y+cut,CW,CH-cut,x,y+cut,CW,CH-cut);}g.restore();}
-function drawIcon(id,x,y,flip,ph){g.save();x=Math.round(x);y=Math.round(y);if(flip){g.translate(x*2+56,0);g.scale(-1,1);}g.drawImage(IMG.icons,id%MC*56,Math.floor(id/MC)*48,56,48,x,y+(ph||0),56,48);g.restore();}
-function drawBall(k,x,y,rot){g.drawImage(IMG.balls,((Math.round(rot||0)%8)+8)%8*24,k*24,24,24,Math.round(x-12),Math.round(y-12),24,24);}
+function monSrc(id,back,sh){if(isFu(id)&&!sh)return fuSrc(id,back);const c=sh&&shinyCv(id,back);return c?[c,0,0]:[back?IMG.monsb:IMG.mons,id%MC*CW,Math.floor(id/MC)*CH];}
+function drawMon(id,cx,by,o){o=o||{};let[src,X,Y]=monSrc(id,o.back,o.sh);const h=META.mons[id][o.back?3:1],ph=o.still?0:(Math.sin(tick*.055+id*1.7)+1)/2*(o.back?2:1.6),cut=Math.round(CH-h*.42);
+ if(o.w>0||o.dark>0){tg.globalCompositeOperation='source-over';tg.clearRect(0,0,CW,CH);tg.drawImage(src,X,Y,CW,CH,0,0,CW,CH);tg.globalCompositeOperation='source-atop';tg.fillStyle=o.w>0?`rgba(${o.wc||'255,255,255'},${o.w})`:`rgba(16,20,40,${o.dark})`;tg.fillRect(0,0,CW,CH);src=tc;X=0;Y=0;}
+ g.save();if(o.a!=null)g.globalAlpha=o.a;const s=o.s==null?1:o.s,x=RP(cx-CW/2*s),y=RP(by-CH*s);
+ if(o.flip){g.translate(RP(cx)*2,0);g.scale(-1,1);}if(o.rot){g.translate(cx,by);g.rotate(o.rot);g.translate(-cx,-by);}
+ if(s!=1){g.imageSmoothingEnabled=s*KS!=Math.round(s*KS);g.drawImage(src,X,Y,CW,CH,x,y,CW*s,CH*s);}else{const p=RP(ph);g.drawImage(src,X,Y,CW,cut,x,y+p,CW,cut-p*.5);g.drawImage(src,X,Y+cut,CW,CH-cut,x,y+cut-(p?.34:0),CW,CH-cut+(p?.34:0));}g.restore();}
+/* zmenšené figurky (parťák na mapě, seznamy): z plné grafiky, hladce a s tmavým obrysem */
+const WKC=new Map();
+function smallCv(id,back,sh,s){const k=id+(back?'b':'f')+(sh?'s':'')+Math.round(s*1000);let q=WKC.get(k);if(q)return q;const[src,X,Y]=monSrc(id,back,sh),z=s*KS,w=Math.ceil(CW*z),h=Math.ceil(CH*z);q=document.createElement('canvas');q.width=w+8;q.height=h+8;const a=document.createElement('canvas');a.width=w+8;a.height=h+8;const x=a.getContext('2d'),y=q.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,X,Y,CW,CH,4,4,w,h);
+ const o=document.createElement('canvas');o.width=w+8;o.height=h+8;const v=o.getContext('2d');v.drawImage(a,0,0);v.globalCompositeOperation='source-in';v.fillStyle='#201c34';v.fillRect(0,0,w+8,h+8);const e=Math.max(1,KS*.5);for(let i=0;i<8;i++)y.drawImage(o,Math.cos(i*.785)*e,Math.sin(i*.785)*e);y.drawImage(a,0,0);if(WKC.size>90)WKC.delete(WKC.keys().next().value);WKC.set(k,q);return q;}
+function drawSmall(id,cx,by,s,o){o=o||{};const q=smallCv(id,o.back,o.sh,s),w=q.width/KS,h=q.height/KS;g.save();g.translate(RP(cx),RP(by));if(o.rot)g.rotate(o.rot);g.scale((o.flip?-1:1)*(o.sx||1),o.sy||1);g.imageSmoothingEnabled=!!(o.rot||o.sx||o.sy);if(o.a!=null)g.globalAlpha=o.a;g.drawImage(q,-w/2,-h+4/KS,w,h);g.restore();}
+const walkS=(id,back)=>{const M=META.mons[id],h=M[back?3:1],w=M[back?2:0];return Math.min(clamp(21+h*.25,32,57)/h,74/w);};
+/* parťák na mapě: vpřed je vidět zepředu, nahoru zezadu, při chůzi poskakuje */
+function drawWalk(id,cx,by,dir,go,sh,ph){const back=dir==1,s=walkS(id,back),t=tick*.36+(ph||0),hop=go?Math.abs(Math.sin(t))*4:0,b=go?Math.sin(t*2)*.035:Math.sin(tick*.06+(ph||0))*.018,w=Math.min(30,META.mons[id][back?2:0]*s*.34);g.fillStyle='rgba(18,34,22,.28)';g.beginPath();g.ellipse(cx,by-1,w*(1-hop*.04),4.2,0,0,7);g.fill();drawSmall(id,cx,by-hop,s,{back,sh,flip:dir==3||(back&&id%2),rot:go?Math.sin(t)*.07:0,sx:1-b,sy:1+b});if(sh&&tick%24<2)part({x:cx-16+R()*32,y:by-10-R()*34,l:22,c:'#fff4b0',star:1,s:5});}
+function drawIcon(id,x,y,flip,ph){const M=META.mons[id],s=Math.min(54/M[0],46/M[1],.62);drawSmall(id,x+28,y+47+(ph||0),s,{flip});}
+function monThumb(c,id){const x=c.getContext('2d'),[src,X,Y]=monSrc(id),M=META.mons[id],s=Math.min(c.width/M[0],c.height/M[1]);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,X,Y,CW,CH,c.width/2-CW*s/2,c.height-CH*s,CW*s,CH*s);}
+function drawBall(k,x,y,rot){g.drawImage(IMG.balls,((Math.round(rot||0)%8)+8)%8*24,k*24,24,24,RP(x-12),RP(y-12),24,24);}
 /* ---------- částice ---------- */
 function part(o){parts.push(Object.assign({x:0,y:0,vx:0,vy:0,g:0,l:30,t:0,c:'#fff',s:2},o));}
 function stepParts(){for(const p of parts){p.t++;p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;}parts=parts.filter(p=>p.t<p.l);}
@@ -72,30 +89,31 @@ function heart(x,y,c,s){s=s||1;['.##.##.','#######','#######','.#####.','..###..
 function drawHearts(m,x,y){const n=hearts(m);for(let i=0;i<5;i++)heart(x+i*13,y,i<n?'#f05878':'rgba(40,40,60,.25)',1.5);}
 /* ---------- pravidla ---------- */
 const xpAt=L=>Math.floor(.8*L*L*L);
-function stats(m){const b=SP[m.id].b,L=m.lv,f=(v,i)=>Math.floor((2*v+(m.iv?m.iv[i]:8))*L/100)+5;return{hp:Math.floor((2*b.hp+(m.iv?m.iv[0]:8))*L/100)+L+10,atk:f(b.atk,1),def:f(b.def,2),mag:f(b.mag,3),spd:f(b.spd,4)};}
+function stats(m){const s=stats0(m);if(m.tt)s.hp=Math.round(s.hp*m.tt);if(RUN&&RUN.on&&G.party.includes(m))for(const k in RUN.b)s[k]=Math.round(s[k]*RUN.b[k]);return s;}
+function stats0(m){const b=SP[m.id].b,L=m.lv,f=(v,i)=>Math.floor((2*v+(m.iv?m.iv[i]:8))*L/100)+5;return{hp:Math.floor((2*b.hp+(m.iv?m.iv[0]:8))*L/100)+L+10,atk:f(b.atk,1),def:f(b.def,2),mag:f(b.mag,3),spd:f(b.spd,4)};}
 function mk(id,lv){const m={id,lv,xp:xpAt(lv),iv:[0,0,0,0,0].map(()=>ri(0,15)),mv:[],st:null,sl:0};const l=SP[id].ls.filter(x=>x[0]<=lv).map(x=>x[1]);[...new Set(l)].slice(-4).sort((p,q)=>{const v=k=>MV[k].p*(SP[id].t.includes(MV[k].t)?1.5:1);return v(q)-v(p);}).forEach(k=>m.mv.push({id:k,pp:MV[k].pp}));m.hp=stats(m).hp;return m;}
 const nm=m=>SP[m.id].n;
 function eff(t,id){let e=1;for(const d of SP[id].t){const v=EFF[t][d];e*=v==null?1:v;}return e;}
 const sm=n=>n>=0?(2+n)/2:2/(2-n);
 function newGame(){return{v:1,map:'world',x:10,y:51,dir:0,season:0,steps:0,money:1000,party:[],box:[],bag:{},seen:{},got:{},beat:{},items:{},f:{},q:{},bu:{},vis:{},exp:[],rep:0,badge:0,name:'Milan',mus:true,t:0};}
-const SAVE='milmon_gba_v1';
+const SLOT=(()=>{try{const n=+localStorage.getItem('milmon_slot');return n==2||n==3?n:1;}catch(e){return 1;}})(),SAVE='milmon_gba_v1'+(SLOT>1?'_s'+SLOT:''),IK=SLOT>1?'s'+SLOT+'_':'';let RUN=null,SPX=1;
 /* ---------- ukládání: hlavní uložení, kopie v druhém úložišti a pět starších záloh ---------- */
 let savT=0,savAt=0,savOk=true,idb=null;
 const okG=o=>!!(o&&typeof o=='object'&&Array.isArray(o.party)&&o.bag&&o.got&&typeof o.map=='string');
 const parseG=t=>{try{const o=JSON.parse(t);return okG(o)?o:null;}catch(e){return null;}};
-const save=()=>{let ok=false;try{G.sv=Date.now();const t=JSON.stringify(G);try{localStorage.setItem(SAVE,t);ok=true;}catch(e){}if(idbPut('main',t))ok=true;}catch(e){}savOk=ok;savAt=performance.now();if(ok)savT=50;return ok;};
+const save=()=>{let ok=false;try{G.sv=Date.now();const t=JSON.stringify(G);try{localStorage.setItem(SAVE,t);ok=true;}catch(e){}if(idbPut(IK+'main',t))ok=true;}catch(e){}savOk=ok;savAt=performance.now();if(ok)savT=50;return ok;};
 const load=()=>{try{return parseG(localStorage.getItem(SAVE));}catch(e){return null;}};
 function idbOpen(){return new Promise(res=>{try{const q=indexedDB.open('milmon',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>{idb=q.result;res(true);};q.onerror=q.onblocked=()=>res(false);setTimeout(()=>res(false),1500);}catch(e){res(false);}});}
 function idbPut(k,v){if(!idb)return false;try{idb.transaction('s','readwrite').objectStore('s').put(v,k);return true;}catch(e){return false;}}
 function idbGet(k){return new Promise(res=>{if(!idb)return res(null);try{const q=idb.transaction('s').objectStore('s').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null);setTimeout(()=>res(null),1500);}catch(e){res(null);}});}
 const backups=()=>{const o=[];for(let i=0;i<5;i++)try{const q=JSON.parse(localStorage.getItem(SAVE+'_b'+i));if(q&&parseG(q.d))o.push(Object.assign(q,{i}));}catch(e){}return o.sort((a,b)=>b.t-a.t);};
-function backup(o,n){if(!okG(o)||!o.party.length)return false;try{const L=backups(),d=JSON.stringify(o),free=[0,1,2,3,4].find(i=>!L.some(q=>q.i==i)),i=free!=null?free:L[L.length-1].i,v=JSON.stringify({t:Date.now(),n,d});localStorage.setItem(SAVE+'_b'+i,v);idbPut('b'+i,v);return true;}catch(e){return false;}}
-async function loadBest(){let a=load();const b=parseG(await idbGet('main'));if(b&&(!a||(b.sv||0)>(a.sv||0)))a=b;if(!a){for(let i=0;i<5;i++){const v=await idbGet('b'+i);try{if(v&&!localStorage.getItem(SAVE+'_b'+i))localStorage.setItem(SAVE+'_b'+i,v);}catch(e){}}const L=backups();if(L.length)a=parseG(L[0].d);}return a;}
+function backup(o,n){if(!okG(o)||!o.party.length)return false;try{const L=backups(),d=JSON.stringify(o),free=[0,1,2,3,4].find(i=>!L.some(q=>q.i==i)),i=free!=null?free:L[L.length-1].i,v=JSON.stringify({t:Date.now(),n,d});localStorage.setItem(SAVE+'_b'+i,v);idbPut(IK+'b'+i,v);return true;}catch(e){return false;}}
+async function loadBest(){let a=load();const b=parseG(await idbGet(IK+'main'));if(b&&(!a||(b.sv||0)>(a.sv||0)))a=b;if(!a){for(let i=0;i<5;i++){const v=await idbGet(IK+'b'+i);try{if(v&&!localStorage.getItem(SAVE+'_b'+i))localStorage.setItem(SAVE+'_b'+i,v);}catch(e){}}const L=backups();if(L.length)a=parseG(L[0].d);}return a;}
 /* ---------- třpytivé zbarvení ---------- */
 const SHC=new Map();
-function shinyCv(id,back){const k=id+(back?'b':'f');if(SHC.has(k))return SHC.get(k);let q=null;try{q=document.createElement('canvas');q.width=CW;q.height=CH;const x=q.getContext('2d',{willReadFrequently:true});x.drawImage(IMG.mons,id%MC*CW,(Math.floor(id/MC)+(back?MR:0))*CH,CW,CH,0,0,CW,CH);const im=x.getImageData(0,0,CW,CH),d=im.data,h0=[.5,.36,.62,.44,.28,.72][id%6];
+function shinyCv(id,back){const k=id+(back?'b':'f');if(SHC.has(k))return SHC.get(k);let q=null;try{q=document.createElement('canvas');q.width=CW;q.height=CH;const x=q.getContext('2d',{willReadFrequently:true});{const m=isFu(id)?fuSrc(id,back):[back?IMG.monsb:IMG.mons,id%MC*CW,Math.floor(id/MC)*CH];x.drawImage(m[0],m[1],m[2],CW,CH,0,0,CW,CH);}const im=x.getImageData(0,0,CW,CH),d=im.data,h0=[.5,.36,.62,.44,.28,.72][id%6];
   for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const R0=d[i]/255,G0=d[i+1]/255,B0=d[i+2]/255,M=Math.max(R0,G0,B0),m=Math.min(R0,G0,B0),c=M-m;let h=0;if(c>0)h=M==R0?((G0-B0)/c+6)%6:M==G0?(B0-R0)/c+2:(R0-G0)/c+4;h=(h/6+h0)%1*6;const s2=Math.min(c*1.12+(M>.75&&c<.12?.05:0),M),lo=M-s2,X=s2*(1-Math.abs(h%2-1)),t=h<1?[s2,X,0]:h<2?[X,s2,0]:h<3?[0,s2,X]:h<4?[0,X,s2]:h<5?[X,0,s2]:[s2,0,X],y0=.3*R0+.59*G0+.11*B0,y1=.3*(t[0]+lo)+.59*(t[1]+lo)+.11*(t[2]+lo),k2=(y0-y1)*.55;for(let j=0;j<3;j++)d[i+j]=clamp(Math.round((t[j]+lo+k2)*255),0,255);}
   x.putImageData(im,0,0);}catch(e){q=null;}if(SHC.size>10)SHC.delete(SHC.keys().next().value);SHC.set(k,q);return q;}
 const give=(k,n)=>{G.bag[k]=(G.bag[k]||0)+n;if(G.bag[k]<=0)delete G.bag[k];};
 const healAll=()=>G.party.forEach(m=>{m.hp=stats(m).hp;m.st=null;m.mv.forEach(q=>q.pp=MV[q.id].pp);});
-const seen=id=>{G.seen[id]=1;},got=id=>{G.seen[id]=1;G.got[id]=1;};
+const seen=id=>{if(isFu(id)){G.seen[fuA(id)]=G.seen[fuB(id)]=1;return;}G.seen[id]=1;},got=id=>{seen(id);if(isFu(id)){(G.fus=G.fus||{})[id]=1;return;}G.got[id]=1;};
