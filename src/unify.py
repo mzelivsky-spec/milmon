@@ -37,17 +37,32 @@ def grow(o):
     """původní buňka → větší buňka"""
     r=np.zeros((NH,NW,4),np.uint8); r[3:3+CH,2:2+CW]=o; return r
 def work(o,back,det=0):
-    o=grow(o); m=o[...,3]>127; L=lab(o[...,:3]); lb,n=ndi.label(m,X8); sz=ndi.sum(m,lb,range(1,n+1)) if n else []; tiny=np.isin(lb,[i+1 for i,s in enumerate(sz) if s<14]); e=edge(m)
+    o=grow(o); m=o[...,3]>127
+    # drobné dírky uvnitř těla se zalijí barvou okolí, osamocené tečky zmizí
+    hl,hn=ndi.label(~m)
+    if hn:
+        hs=ndi.sum(~m,hl,range(1,hn+1)); small=np.isin(hl,[i+1 for i,q in enumerate(hs) if q<=6]); small[0]=small[-1]=False; small[:,0]=small[:,-1]=False
+        if small.any(): ix=ndi.distance_transform_edt(~m,return_distances=False,return_indices=True); o=o.copy(); o[small]=o[ix[0],ix[1]][small]; o[small,3]=255; m=m|small
+    dl,dn=ndi.label(m,X8)
+    if dn>1:
+        ds=ndi.sum(m,dl,range(1,dn+1)); dot=np.isin(dl,[i+1 for i,q in enumerate(ds) if q<=3])
+        if dot.any(): o=o.copy(); o[dot]=0; m=m&~dot
+    L=lab(o[...,:3]); lb,n=ndi.label(m,X8); sz=ndi.sum(m,lb,range(1,n+1)) if n else []; tiny=np.isin(lb,[i+1 for i,s in enumerate(sz) if s<14]); e=edge(m)
     if back: e[2+CH,:]=False; e[2+CH,:]|=m[2+CH,:]&~(np.roll(m,1,1)&np.roll(m,-1,1))[2+CH,:]
-    dark=L[...,0]<.40; body=m&~e; q=tone(L,m); q=q if det else np.where(body[...,None],clean(q,body),q)
+    dark=L[...,0]<.40; body=m&~e; q=L.copy() if det==2 else tone(L,m); q=q if det else np.where(body[...,None],clean(q,body),q)
     core=m&~(e&dark); nb,ok=nearmean(q,core,m,2); nb=np.where(ok[...,None],nb,q); r=q.copy(); z=e&dark&~tiny; r[z]=ink(nb)[z]
     # světlé okraje dostanou obrys zvenku
-    lite=e&~dark&~tiny; lite&=~(det&(L[...,0]<.80)&(np.hypot(L[...,1],L[...,2])>.085)); g=ndi.binary_dilation(lite,X4)&~m
+    lite=e&~dark&~tiny; lite&=~(bool(det)&(L[...,0]<.80)&(np.hypot(L[...,1],L[...,2])>.085)); g=ndi.binary_dilation(lite,X4)&~m
     if back: g[3+CH:]=False
     nb,ok=nearmean(q,lite,m,1); r[g]=ink(nb)[g]; mm=m|g
     # díra 1px mezi dvěma obrysy se zalije
     h=~mm&(ndi.convolve(mm.astype(int),X4.astype(int),mode='constant')>=4); r[h]=ink(nearmean(r,mm,mm,1)[0])[h]; mm|=h
-    return r,mm,(z|g|h)
+    # zbylé dírky do 6 px (vznikly mezi obrysy)
+    hl,hn=ndi.label(~mm); k=np.zeros_like(mm)
+    if hn>1:
+        hs=ndi.sum(~mm,hl,range(1,hn+1)); k=np.isin(hl,[i+1 for i,q in enumerate(hs) if q<=6]); k[0]=k[-1]=False; k[:,0]=k[:,-1]=False
+        if k.any(): r[k]=ink(nearmean(r,mm,mm,1)[0])[k]; mm=mm|k
+    return r,mm,(z|g|h|k)
 def master(cells,n=150,no=26):
     P,W,O=[],[],[]
     for r,m,e in cells:
@@ -64,12 +79,20 @@ def quant(r,m,e,PA,PO,nc=26):
         if k in keep: break
         keep.append(k)
     keep=np.array(keep); a=keep[d[:,keep].argmin(1)]; o[i,:3]=rgb(PA[a]); v=r[e]*S; a=((v[:,None]-PO[None]*S)**2).sum(2).argmin(1); o[e,:3]=rgb(PO[a]); o[m,3]=255; return o,len(keep)
+def P3(cs,Z,PD):
+    """24 odstínů navíc pro záda vymodelovaná ve verzi 4.5"""
+    import os
+    if os.path.exists('src/pal45.npz'): return np.load('src/pal45.npz')['P']
+    S=np.array([1,2.2,2.2]); R=[]
+    for k in sorted(Z): r,m,e=cs[k,1]; v=r[m&~e]; v=v[np.random.RandomState(k).choice(len(v),900)]; d=(((v[:,None]-PD[None])*S)**2).sum(2).min(1); R.append(v[d>.0006])
+    P=kmeans2(np.concatenate(R)*S,24,iter=40,minit='++',seed=5)[0]/S; np.savez('src/pal45.npz',P=P); return P
 if __name__=='__main__':
     A=np.array(Image.open('src/mons_raw.png').convert('RGBA')); cell=lambda k,b:A[(k//NC+b*NR0)*CH:(k//NC+b*NR0+1)*CH,k%NC*CW:k%NC*CW+CW]
     try: over=dict(np.load('src/over.npz'))
     except FileNotFoundError: over={}
     DET=lambda k:f'{k}_0' in over
-    cs={(k,b):work(over[f'{k}_{b}'] if f'{k}_{b}' in over else cell(k,b),b,DET(k)) for k in range(N) for b in(0,1)}
+    Z3={0,3,6,15,16,18,19,21,87,88,90,91}; DEB=lambda k,b:2 if b and k in Z3 else int(DET(k))   # vymodelovaná záda mají bohatší paletu
+    cs={(k,b):work(over[f'{k}_{b}'] if f'{k}_{b}' in over else cell(k,b),b,DEB(k,b)) for k in range(N) for b in(0,1)}
     import os
     if os.path.exists('src/pal3.npz'): PA,PO=(np.load('src/pal3.npz')[q] for q in('PA','PO'))
     else: PA,PO=master([cs[k,0] for k in range(N)])
@@ -80,12 +103,12 @@ if __name__=='__main__':
         for k in range(N):
             if DET(k): r,m,e=cs[k,0]; v=r[m]; v=v[np.random.RandomState(k).choice(len(v),900)]; d=(((v[:,None]-PA[None])*S)**2).sum(2).min(1); R.append(v[d>.0012])
         R=np.concatenate(R); print('zbytek',len(R)); P2=kmeans2(R*S,70,iter=40,minit='++',seed=5)[0]/S; np.savez('src/pal42.npz',P2=P2)
-    PD,PE=np.concatenate([PA,P2]),np.concatenate([PO,P2])
+    PD,PE=np.concatenate([PA,P2]),np.concatenate([PO,P2]); PF=np.concatenate([PD,P3(cs,Z3,PD)])
     B=np.zeros((NH*NR*2,NW*NC,4),np.uint8); meta=[]; nk=[]
     for k in range(N):
         t=[]
         for b in(0,1):
-            o,c=quant(*cs[k,b],PD,PE,40) if DET(k) else quant(*cs[k,b],PA,PO); nk.append(c); y,x=(k//NC+b*NR)*NH,k%NC*NW; B[y:y+NH,x:x+NW]=o; ys,xs=np.where(o[...,3]>0); t+=[int(xs.max()-xs.min()+1),int(NH-ys.min())]
+            o,c=quant(*cs[k,b],PF,PE,44) if DEB(k,b)==2 else quant(*cs[k,b],PD,PE,40) if DEB(k,b) else quant(*cs[k,b],PA,PO); nk.append(c); y,x=(k//NC+b*NR)*NH,k%NC*NW; B[y:y+NH,x:x+NW]=o; ys,xs=np.where(o[...,3]>0); t+=[int(xs.max()-xs.min()+1),int(NH-ys.min())]
         meta.append(t)
     Image.fromarray(B[:NH*NR]).save('game/assets/mons.png'); Image.fromarray(B[NH*NR:]).save('game/assets/monsb.png'); np.savez('src/pal3.npz',PA=PA,PO=PO); json.dump(meta,open('src/mons_meta.json','w')); print('barev',len(np.unique(B[B[...,3]>0][:,:3],axis=0)),'na druh',np.mean(nk),max(nk))
     raise SystemExit   # ikony od verze 4.0 kreslí hra sama z plné grafiky

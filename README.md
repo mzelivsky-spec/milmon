@@ -6,6 +6,8 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
+- **Prohlídka všech 168 Milmonů (4.5):** 55 druhů má v souboji nová záda (38 z nich předtím ukazovalo otočený obličej), Fogling, Daggit, Excalibrand, Grimoirex a Globelisk mají čitelný obličej a z kreseb zmizely dírky a osamocené pixely
+- **Hádanka v každé aréně (4.5):** Aurelia pečeti sezón, Liána květy a liány, Ignáta balvany do lávy. K tomu dřívější klouzavý led u Maríny a teleporty u Oriona a Bořivoje. U vchodu tří nových hádanek stojí cedule s nápovědou
 - **Filmové Záře (4.4):** poslední podoby mají místo obyčejného úderu krátký film ve 2D/3D s létající kamerou. 32 Milmonů má film i útok úplně vlastní. B ho zkrátí, v Nastavení jde omezit
 - **Titán ve dvou (4.4):** s kamarádem naživo (nebo s bratránkem, kterého hraje hra) proti jednomu obrovi. Tři váhy se stropem levelu: Obr do 30, Kolos do 60, Prastarý do 100, takže to nikdo za druhého neodtáhne. Společný úder SPOLU a za deset srdíček legenda Duorion
 - **Živá krajina (4.4):** odrazy ve vodě a na ledu, stopy ve sněhu a písku, louže a duha po dešti, měsíc v jezeře, světlušky, motýli, vír listí, polární záře a paprsky při východu slunce

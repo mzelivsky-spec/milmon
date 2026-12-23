@@ -91,16 +91,16 @@ def d_hazardon():
     return m
 # ======================================================================= meč
 def d_daggit():
-    m=daggit(); add(m,wh=(WH,{})); pat(m,sh=('fur',2.6,.18),le=('wood2',3,.2)); [m.poly('gl',f'rn{i}',(2.6+i*2.4,38+i*8.6,i*-1.4),(0,0,1),(0,1,0),[(-2.6,0),(0,2),(2.6,0),(0,-2)],3.6,.4) for i in range(3)]
-    flames(m,'gl','ff',(-22,10,3),5,13,4,2,(-.5,1,0)); [spark(m,'gl',f's{i}',p,3) for i,p in enumerate(((14,52,14),(-14,44,-10),(16,34,-20)))]; m.chain('go','ch',bez([(4,20,16),(12,10,18),(12,8,8)],6),[1.1]*7,0); return m
+    m=daggit(); add(m,wh=(WH,{})); pat(m,sh=('fur',2.6,.18),le=('wood2',3,.2)); [m.poly('gl',f'rn{i}',(2.0-i*.9,44+i*8.6,0),(0,0,1),(0,1,0),[(-2.6,0),(0,2),(2.6,0),(0,-2)],3.6,.4) for i in range(3)]
+    flames(m,'gl','ff',(-22,10,3),5,13,4,2,(-.5,1,0)); [spark(m,'gl',f's{i}',p,3) for i,p in enumerate(((14,52,14),(-14,44,-10),(16,34,-20)))]; return m
 def d_excalibrand():
     m=excalibrand(); add(m,wh=(WH,{}),re=(RD,{})); pat(m,sh=('fur',3,.18),dk=('cloth',8,.16),go=('mot',7,.07))
     # mračno mečů za zády
     for i,a in enumerate((-.32,.22,.76,2.38,2.92,3.46)): sword(m,f'sw{i}',scr((0,64,0),26*math.cos(a),26*math.sin(a),-26),sdir(math.cos(a),math.sin(a)),(44,54,58,58,54,44)[i],5,gl='gl')
     P=[scr((0,64,0),34*math.cos(a),34*math.sin(a),-27) for a in np.linspace(0,TAU,31)]; m.chain('gl','hr',P,[1.2]*31,0); flames(m,'gl','ff',(-42,24,12),7,24,6,3,(-.3,1,0)); flames(m,'gl','fe',(-34,8,6),5,14,5,4,(-.6,1,0))
-    for z in(1,-1): [m.crystal('go',f'pk{z}{i}',(-2+i*4,62,z*(25+i)),(-8+i*5,76-abs(i-1)*4,z*(33+i*2)),3,6,.75) for i in range(3)]; ring(m,'st',f'pl{z}',(0,55,z*23),9,8,1.4,14); m.chain('go',f'hm{z}',[(-24,11,z*12),(-28,8,z*22),(-24,12,z*31)],[1.4]*3,0)
-    ring(m,'go','shr',(28.6,30,34),4.6,14.6,1.5,20,ty=17); gem(m,'ge','shg',(31,34,35),2.6,n=(1,0,.3)); m.chain('go','bl1',[(13,30,-12),(16,28,0),(12,30,13)],[2,2.4,2],0); m.ell('go','bk',(17,28,0),(2.6,4,4)); [spark(m,'gl',f's{i}',p,4) for i,p in enumerate(((20,112,24),(-10,132,-20),(24,84,-36)))]; return m
-B1=dict(cuppin=(108,d_cuppin,1.15),teapotle=(109,d_teapotle,1.1),samovarn=(110,d_samovarn,.90),snaplet=(111,d_snaplet,.95),snapvine=(112,d_snapvine,.95),carnivorex=(113,d_carnivorex,.92),rollin=(114,d_rollin,1.05),hazardon=(115,d_hazardon,.93),daggit=(116,d_daggit,1.0),excalibrand=(117,d_excalibrand,.88))
+    for z in(1,-1): [m.crystal('go',f'pk{z}{i}',(-6+i*3,64,z*(29+i)),(-10+i*3,76-abs(i-1)*4,z*(39+i*2)),3,6,.75) for i in range(3)]; ring(m,'st',f'pl{z}',(-3,56,z*28),9,8,1.4,14); m.chain('go',f'hm{z}',[(-24,11,z*12),(-28,8,z*22),(-24,12,z*31)],[1.4]*3,0)
+    ring(m,'go','shr',(24.6,28,41),4.6,14.6,1.5,20,ty=17); gem(m,'ge','shg',(27,32,42),2.6,n=(1,0,.3)); m.chain('go','bl1',[(12,27,-16),(16,25,0),(12,27,16)],[2,2.4,2],0); m.ell('go','bk',(17,25,0),(2.6,4,4)); [spark(m,'gl',f's{i}',p,4) for i,p in enumerate(((20,112,24),(-10,132,-20),(24,84,-36)))]; return m
+B1=dict(cuppin=(108,d_cuppin,1.15),teapotle=(109,d_teapotle,1.1),samovarn=(110,d_samovarn,.90),snaplet=(111,d_snaplet,.95),snapvine=(112,d_snapvine,.95),carnivorex=(113,d_carnivorex,.92),rollin=(114,d_rollin,1.05),hazardon=(115,d_hazardon,.93),daggit=(116,d_daggit,1.12,dict(yaw=58,yb=44)),excalibrand=(117,d_excalibrand,.88,dict(yaw=60,yb=40)))
 # ======================================================================= knihy
 def rings_(m,mat,g,P,r): [m.chain(mat,g,[tuple(p)]*2,[r,r],0) for p in P]
 def d_pagelet():
@@ -186,7 +186,7 @@ def d_pantozaur():
     P=[(48,92,2),(62,88,4),(76,92,6),(88,86,8)]; m.chain('gl','br',P,[4,6,5,1.6],2); [m.ell('gl',f'bs{i}',p,(1.8,1.8,1.8),None,0) for i,p in enumerate(((70,100,4),(84,98,8),(92,92,2),(64,80,6)))]
     for z in(1,-1): [m.crystal('wh',f'tc{z}{q}',(27,3,z*20+q),(33,1.4,z*20+q*1.2),2,5,.85) for q in(-5,0,5)]
     return m
-B2=dict(pagelet=(118,d_pagelet,1.05),tomelin=(119,d_tomelin,1.05),grimoirex=(120,d_grimoirex,.92),cratlet=(121,d_cratlet,1.15),calderon=(122,d_calderon,1.0),magmatitan=(123,magmatitan5,.755,dict(yaw=42)),toastik=(124,d_toastik,1.1),toastron=(125,d_toastron,.94),gramolin=(126,d_gramolin,1.05),operaphon=(127,d_operaphon,.92),pantofel=(128,d_pantofel,1.15),pantoflon=(129,d_pantoflon,1.0),pantozaur=(130,d_pantozaur,.90))
+B2=dict(pagelet=(118,d_pagelet,1.05),tomelin=(119,d_tomelin,1.05),grimoirex=(120,d_grimoirex,.92,dict(yaw=66,yb=50)),cratlet=(121,d_cratlet,1.15),calderon=(122,d_calderon,1.0),magmatitan=(123,magmatitan5,.755,dict(yaw=42)),toastik=(124,d_toastik,1.1),toastron=(125,d_toastron,.94),gramolin=(126,d_gramolin,1.05),operaphon=(127,d_operaphon,.92),pantofel=(128,d_pantofel,1.15),pantoflon=(129,d_pantoflon,1.0),pantozaur=(130,d_pantozaur,.90))
 # ======================================================================= truhla
 SU=['#8c5cb0','#b07cd0','#d4a4ec','#f0ccfc','#fceaff','#ffffff']
 def suckers(m,mat,g,P,r,up=(0,0,1)):
@@ -290,7 +290,7 @@ def d_originor():
     for i,(x,y,s_) in enumerate(((66,-28,1.1),(-64,-16,1.1),(-50,40,.95))): crane(m,f'c{i}',scr((0,52,0),x,y,6),s_,(('pa','wh','go'),('go','wh','pa'),('wh','pa','go'))[i])
     for z in(1,-1): m.chain('cr',f'nf{z}',[(15,48,z*9),(37,97,z*.8)],[.8,.6],0)
     [tri(m,'go',f'cw{i}',(31-i*4,104-i*1.4,2.4),(31-i*4,104-i*1.4,-2.4),(24-i*7,120-i*3,0),1.2) for i in range(3)]; return m
-B3=dict(truhlin=(131,d_truhlin,1.1),mimicrown=(132,d_mimicrown,.95),beamlet=(133,d_beamlet,1.08),pharosaur=(134,d_pharosaur,.96),balloonie=(135,d_balloonie,1.0),zeppelord=(136,d_zeppelord,1.0),muffink=(137,d_muffink,1.05),gateaugre=(138,d_gateaugre,.92),flurriball=(139,d_flurriball,1.0),globelisk=(140,d_globelisk,.98),sheetle=(141,d_sheetle,1.05),phantasheet=(142,d_phantasheet,.865),foldle=(143,d_foldle,1.05),originor=(144,d_originor,.98))
+B3=dict(truhlin=(131,d_truhlin,1.1),mimicrown=(132,d_mimicrown,.95),beamlet=(133,d_beamlet,1.08),pharosaur=(134,d_pharosaur,.96),balloonie=(135,d_balloonie,1.0),zeppelord=(136,d_zeppelord,1.0),muffink=(137,d_muffink,1.05),gateaugre=(138,d_gateaugre,.92),flurriball=(139,d_flurriball,1.0),globelisk=(140,d_globelisk,.96,dict(yaw=58,yb=44)),sheetle=(141,d_sheetle,1.05),phantasheet=(142,d_phantasheet,.865),foldle=(143,d_foldle,1.05),originor=(144,d_originor,.98))
 # ======================================================================= legendy
 def panel(m,g,c,w,h,mats_,d=0):
     """okno chyby v rovině obrazovky"""
@@ -478,8 +478,8 @@ def d_shiblizzard(v='f'):
 # ---- trojka po svém
 def d_scytheon(v='f'):
     m=trio.scytheon(v); [pat(m,**{k:('plate',7,.13)}) for k in m.mats if k not in('ey','no','bk') and not m.mats[k].get('glow')]; add(m,pr=PRL,gl9=(['#189848','#50e070','#a8ffb0','#e4ffe8','#ffffff','#ffffff'],L_)); c=(0,56,0); [arc_(m,'gl9',f'sl{i}',c,R0,a0,a1,[.4+1.9*math.sin(math.pi*k/15) for k in range(16)],16,8) for i,(R0,a0,a1) in enumerate(((50,2.5,3.5),(56,2.6,3.4),(52,-.5,.35)))]; [spark(m,'pr',f's{i}',scr(c,*p,8),4) for i,p in enumerate(((-44,24),(46,30)))]; return m
-B6=dict(capybo=(9,d_capybo,1.18,dict(b=1.2)),plumfinch=(10,d_plumfinch,1.05,dict(b=1.24)),nebulap=(11,d_nebulap,1.12,dict(b=1.16,bk=1)),voltasp=(12,d_voltasp,1.02,dict(b=1.1)),thornbeetle=(13,d_thornbeetle,1.2,dict(b=1.12,bk=1)),frostelle=(14,d_frostelle,.87,dict(b=1.1)),
- puffolt=(24,d_puffolt,1.0,dict(b=1.4)),galevolt=(25,d_galevolt,1.0,dict(b=1.25)),tempestrion=(26,d_tempestrion,.905,dict(b=1.2)),pebblit=(27,d_pebblit,1.0,dict(b=1.5)),geodillo=(28,d_geodillo,1.0,dict(b=1.35)),amethyrax=(29,d_amethyrax,.93,dict(b=1.1)),lunik=(30,d_lunik,1.0,dict(b=1.5)),nightalon=(31,d_nightalon,1.0,dict(b=1.25)),selenarch=(32,d_selenarch,.86,dict(b=1.12,vw=1)),
+B6=dict(capybo=(9,d_capybo,1.18,dict(b=1.16,yb=54)),plumfinch=(10,d_plumfinch,1.05,dict(b=1.24)),nebulap=(11,d_nebulap,1.12,dict(b=1.16,bk=1)),voltasp=(12,d_voltasp,1.02,dict(b=1.1,yb=56)),thornbeetle=(13,d_thornbeetle,1.2,dict(b=1.12,bk=1)),frostelle=(14,d_frostelle,.87,dict(b=1.1)),
+ puffolt=(24,d_puffolt,1.0,dict(b=1.36,yb=56)),galevolt=(25,d_galevolt,1.0,dict(b=1.2,yb=52)),tempestrion=(26,d_tempestrion,.905,dict(b=1.2)),pebblit=(27,d_pebblit,1.0,dict(b=1.4,yb=56)),geodillo=(28,d_geodillo,1.0,dict(b=1.35)),amethyrax=(29,d_amethyrax,.93,dict(b=1.04,yb=50)),lunik=(30,d_lunik,1.0,dict(b=1.36,yb=66)),nightalon=(31,d_nightalon,1.0,dict(b=1.2,yb=60)),selenarch=(32,d_selenarch,.86,dict(b=1.12,vw=1)),
  scytheon=(73,d_scytheon,.88,dict(vw=1,b=1.1)),shibble=(81,d_shibble,1.08,dict(vw=1,b=1.39)),shibloom=(82,d_shibloom,1.12,dict(vw=1,b=1.16)),shiblaze=(83,d_shiblaze,1.12,dict(vw=1,b=1.16)),shiboulder=(84,d_shiboulder,1.12,dict(vw=1,b=1.16)),shiblizzard=(85,d_shiblizzard,1.12,dict(vw=1,b=1.16)))
 ALL={}; ALL.update(B1); ALL.update(B2); ALL.update(B3); ALL.update(B4); ALL.update(B5); ALL.update(B6)
 for k_,b_ in dict(cuppin=1.25,teapotle=1.15,snaplet=1.25,snapvine=1.12,rollin=1.2,daggit=1.25,pagelet=1.2,tomelin=1.12,cratlet=1.25,toastik=1.2,gramolin=1.2,pantofel=1.25,pantoflon=1.2,truhlin=1.25,beamlet=1.2,balloonie=1.2,muffink=1.2,flurriball=1.2,sheetle=1.3,foldle=1.25).items(): ALL[k_]=(*ALL[k_][:3],dict(ALL[k_][3] if len(ALL[k_])>3 else {},b=b_))

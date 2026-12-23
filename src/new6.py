@@ -22,16 +22,18 @@ def crescent(m,mat,g,c,R,w,a0,a1,d=-30,n=26): m.chain(mat,g,[scr(c,R*math.cos(t)
 def soul(m,g,p,s=1,mat='gh'): p=A(*p); m.ell(mat,g,tuple(p),(3.4*s,3.6*s,3.4*s),None,1); m.chain(mat,g,[tuple(p+A(0,2*s,0)),tuple(p+A(*sdir(2.4*s,6*s))),tuple(p+A(*sdir(.6*s,10.5*s)))],[2.4*s,1.4*s,.4],1.5)
 # ---------------------------------------------------------------- 1: chomáč mlhy s očima
 def fogling():
-    m=wm(Mon()); c=(0,26,0)
-    fog(m,'b',[(2,25,0,17),(-12,24,0,13),(-4,34,2,13),(10,32,3,10),(-10,18,8,9),(8,17,8,9),(-8,18,-9,9),(9,18,-8,8),(-20,28,2,8)],4,'mi'); fog(m,'b2',[(-15,14,10,6.4),(-4,12,13,6.8),(8,12,13,6),(17,14,5,5.6),(-20,15,0,6),(-12,13,-11,6),(3,12,-14,6)],3)
+    m=wm(Mon()); c=(0,34,0)
+    # baculatá hlava z mlhy, tělíčko schované za ní, jasný obličej dopředu
+    fog(m,'b',[(-10,17,0,14),(-18,19,0,11),(0,14,8,9),(0,14,-8,9)],4,'mi'); fog(m,'hd',[(6,37,0,19),(8,31,11,11),(8,31,-11,11),(2,45,0,13)],5,'mi')
     for z in(1,-1):
-        m.cap('mi','b',(-1,38,z*8),(-9,60,z*15),7.4,1.2,3); m.blade('vg',f'e{z}',(1.6,41,z*9),(-6.6,57,z*15),3.8,1,side=(0,0,1)); m.ell('no',f'y{z}o',(15.4,30,z*7.2),(4,6.4,5),(0,z*-18,4),0); m.ell('gh',f'y{z}g',(17.6,29.4,z*7.7),(2.6,4.8,3.7),(0,z*-18,4),0); m.ell('no',f'y{z}p',(19.4,29.2,z*8.1),(1.2,3,1.5),(0,z*-18,4),0); m.ell('wh',f'y{z}w',(20.2,31.6,z*8.8),(.8,1.4,1.2),None,0)
-        m.cap('mi',f'p{z}',(12,15,z*9),(20,11,z*10),4.4,3.4,2); m.ell('vg',f'ch{z}',(17,22.6,z*12),(1.6,1.3,2.2),None,0)
-    m.ell('no','n',(21.2,25.4,0),(1.7,1.4,2),None,0); m.ell('mo_','mo',(19.4,20.6,0),(1.6,2.6,3.2),None,0); m.crystal('wh','t1',(20.6,22.6,2),(21,19.6,2.1),1,5,.85); m.crystal('wh','t2',(20.6,22.6,-2),(21,19.6,-2.1),1,5,.85)
-    wisp(m,'mi','tl',[(-22,28,0),(-38,24,2),(-36,46,4),(-47,50,6)],6.4); wisp(m,'cl','tl2',[(-27,27,2),(-42,33,3),(-39,48,5)],3); m.crystal('ic','cr',(12,41,0),(16,49,0),3.2,6,.6); m.crystal('ic','cr2',(9,42,3),(9,48,5),2,6,.6)
-    # hřívka z mlhy a kroužek páry pod tělem
-    for i,(a,h) in enumerate(((-.9,10),(-.3,13),(.3,12),(.9,9))): wisp(m,'cl',f'h{i}',[(-6,40,a*9),(-12,46,a*12),(-22,47+h,a*15)],3.4)
-    for i,a in enumerate(np.linspace(.1,TAU+.1,8)[:-1]): m.ell('cl',f'f{i}',(25*math.cos(a),4,22*math.sin(a)),(6.6,2.4,5),None,1)
+        m.cap('mi','hd',(2,48,z*11),(-3,68,z*19),7.6,1.3,3); m.blade('vg',f'e{z}',(6.4,50,z*11.6),(-.6,65.4,z*18.4),4.4,1,side=(0,0,1))
+        m.ell('no',f'y{z}o',(22.4,37,z*8.8),(3.4,7.2,5.6),(0,z*-22,0),0); m.ell('gh',f'y{z}g',(24.4,36.2,z*9.2),(2.4,5.6,4.4),(0,z*-22,0),0); m.ell('no',f'y{z}p',(26,36,z*9.0),(1.2,3.6,2.3),(0,z*-22,0),0); m.ell('wh',f'y{z}w',(27,38.8,z*8.2),(.9,1.6,1.4),None,0)
+        m.cap('mi',f'p{z}',(8,10,z*8),(16,4.6,z*10),5.4,4.2,2); [m.ell('mi',f'p{z}t{q}',(19.6,3.6,z*10+q*2.6),(2.2,2.4,1.8),None,1) for q in(-1,0,1)]; m.ell('vg',f'ch{z}',(21.6,29.4,z*13.4),(1.8,1.8,2.8),None,0)
+        [m.blade('cl','hd',(4,34-i*5,z*17),(-1,30-i*6,z*(25-i)),4.4,2.4,side=(0,1,0),k=2) for i in range(3)]
+    m.ell('mi','hd',(20,29.4,0),(7.4,5.4,7.4),None,3); m.ell('no','n',(27.4,31.6,0),(1.9,1.7,2.4),None,0); m.ell('mo_','mo',(25.2,25.8,0),(2,2.5,3.4),None,0); [m.crystal('wh',f't{z}',(27,28,z*2.4),(27.2,25.2,z*2.4),1,5,.85) for z in(1,-1)]
+    wisp(m,'mi','tl',[(-24,24,0),(-38,22,6),(-38,42,10),(-48,50,12)],7); wisp(m,'cl','tl2',[(-28,24,3),(-42,30,9),(-40,46,12)],3.2); m.crystal('ic','cr',(17,50,0),(21,62,0),3.2,6,.6)
+    for i,(z,h) in enumerate(((-3,9),(3,12))): wisp(m,'cl',f'h{i}',[(-2,53,z),(-9,58,z*1.3),(-14,60+h,z*1.6)],4)
+    for i,a in enumerate(np.linspace(.1,TAU+.1,10)[:-1]): m.ell('cl',f'f{i%2}',(-2+27*math.cos(a),3.4,25*math.sin(a)),(8,2.8,7),None,1)
     [soul(m,f's{i}',scr(c,*p,0),.62) for i,p in enumerate(((31,16),(-34,-6)))]; return m
 # ---------------------------------------------------------------- 2: mlžný vlk, vyje na měsíc
 def howlmist():
@@ -96,6 +98,6 @@ def eluni():
     c=(-4,52,0); crescent(m,'mo','big',c,47,5.4,.45,3.55,-34); 
     for i,t in enumerate(np.linspace(-1.05,.12,5)): q=scr(c,50*math.cos(t),50*math.sin(t),-28); m.ell('in_',f'ph{i}',q,(4.2,4.2,4.2),None,0); m.ell('mo',f'ph{i}m',tuple(A(*q)+A(*sdir(1.5-i*.75,0,1.4))),(max(.8,4-abs(i-2)*1.1),3.8,3.6),None,0)
     [spark(m,'mo' if i%2 else 'gh',f'sp{i}',scr(c,*p,2),4.4 if i%2 else 3.4) for i,p in enumerate(((-54,-12),(38,34),(-44,-40),(26,-42),(-8,56)))]; return m
-B7=dict(fogling=(151,fogling,1.14,dict(b=1.16,yaw=56)),howlmist=(152,howlmist,.98,dict(b=1.08)),cerbermist=(153,cerbermist,.93,dict(yaw=40)),eluni=(154,eluni,1.0,dict(b=1.12)))
+B7=dict(fogling=(151,fogling,1.04,dict(b=1.16,yaw=60,yb=52)),howlmist=(152,howlmist,.98,dict(b=1.08)),cerbermist=(153,cerbermist,.93,dict(yaw=40)),eluni=(154,eluni,1.0,dict(b=1.12)))
 import det; det.ALL.update(B7)
 if __name__=='__main__': det.run6(sys.argv[1:],list(B7),'/home/claude/m3/t/new6.png',4)
