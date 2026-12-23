@@ -6,7 +6,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
-- **Velký úklid celé hry (4.7):** Milmoni z předloh mají zezadu původní kresbu (startéři, Taya, Kimi a všechny jejich podoby), modelovaní mají nové světlo, větší oči a hlubší stíny. Domy dostaly komíny, květiny a velké znaky, pokoje, laboratoř, Léčebna i první tři arény jsou celé překreslené a mapa kraje ukazuje opravdovou krajinu
+- **Velký úklid celé hry (4.7):** modelovaní Milmoni mají nové světlo, větší oči a hlubší stíny (záda startérů, Tayi, Kimi a dalších jsou od 4.7.1 zase z verze 4.6). Domy dostaly komíny, květiny a velké znaky, pokoje, laboratoř, Léčebna i první tři arény jsou celé překreslené a mapa kraje ukazuje opravdovou krajinu
 - **Svátky, které žijí (4.7):** každý z pěti svátků má v Kvítkově vlastní kulisy a drobné příhody – stánek, kapr Karel, oblouk z růží, košík vajíček, hrad z písku, bublající kotel. Vyzdobené jsou i domy a pokoje. A na Štědrý den se vyplatí zajít ke stromečku
 - **Záda, která sedí (4.6):** přes 50 Milmonů má zezadu znovu udělané tělo, hlavu nebo ruce – dlaně jsou otočené od nás, hlava kouká na soupeře a pláště opravdu zakrývají záda
 - **Prohlídka všech 168 Milmonů (4.5):** 55 druhů má v souboji nová záda (38 z nich předtím ukazovalo otočený obličej), Fogling, Daggit, Excalibrand, Grimoirex a Globelisk mají čitelný obličej a z kreseb zmizely dírky a osamocené pixely

@@ -110,6 +110,10 @@ if __name__=='__main__':
         for b in(0,1):
             o,c=quant(*cs[k,b],PF,PE,44) if DEB(k,b)==2 else quant(*cs[k,b],PD,PE,40) if DEB(k,b) else quant(*cs[k,b],PA,PO); nk.append(c); y,x=(k//NC+b*NR)*NH,k%NC*NW; B[y:y+NH,x:x+NW]=o; ys,xs=np.where(o[...,3]>0); t+=[int(xs.max()-xs.min()+1),int(NH-ys.min())]
         meta.append(t)
+    # 4.7.1: tihle mají zezadu přesně obrázek z verze 4.6 (Milanovi se malované hlavy ve 4.7 nelíbily)
+    A46=np.array(Image.open('src/monsb_46.png').convert('RGBA'))
+    for k in (0,3,6,15,16,18,19,21,32,33,38,39,46,57,58,59,61,62,64,65,74,76,79,86,87,88,89,90,91,129):
+        y,x=k//NC*NH,k%NC*NW; o=A46[y:y+NH,x:x+NW]; B[y+NR*NH:y+NR*NH+NH,x:x+NW]=o; ys,xs=np.where(o[...,3]>0); meta[k][2:4]=[int(xs.max()-xs.min()+1),int(NH-ys.min())]
     Image.fromarray(B[:NH*NR]).save('game/assets/mons.png'); Image.fromarray(B[NH*NR:]).save('game/assets/monsb.png'); np.savez('src/pal3.npz',PA=PA,PO=PO); json.dump(meta,open('src/mons_meta.json','w')); print('barev',len(np.unique(B[B[...,3]>0][:,:3],axis=0)),'na druh',np.mean(nk),max(nk))
     raise SystemExit   # ikony od verze 4.0 kreslí hra sama z plné grafiky
     # ---- ikony: stejná paleta i obrys, šest nových z čerstvých modelů
