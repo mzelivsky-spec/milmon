@@ -1,11 +1,8 @@
 'use strict';
 let WORLD=WORLDS.world;const VW=480,VH=320,T=28,Z=3;
-/* rozměry obrázků: u fúzí se zjistí při složení */
-META.mons=new Proxy(META.mons,{get(t,k){const v=t[k];if(v!==undefined||typeof k!='string')return v;const n=+k;return n>=100000?fuMeta(n):v;}});
 const cv0=document.getElementById('c'),g=cv0.getContext('2d',{alpha:false});
 /* kreslí se rovnou ve vyšším rozlišení (KS bodů na jeden herní bod), aby bylo písmo i figurky ostré */
 let KS=3;function setRes(k){KS=k;cv0.width=VW*k;cv0.height=VH*k;g.setTransform(k,0,0,k,0,0);g.imageSmoothingEnabled=false;if(typeof WKC!='undefined')WKC.clear();}
-const FUB=100000,isFu=id=>id>=FUB;
 const RP=v=>Math.round(v*KS)/KS;
 const IMG={},FILES=['objects','mons','monsb','chars','fx','battle','balls','lab','center','gym','gym2','gym3','h1','h2','cave','temple','stones','items','deco','gym4','gym5','gym6','krater','kolo','sen','tron','lost','logo'];
 // země regionů se načítají až když jsou potřeba (šetří paměť telefonu)
@@ -62,7 +59,7 @@ function drawMenu(){const u=ui.menu;if(!u)return;if(u.draw){u.draw(u.i,u);return
 /* ---------- kreslení tvorů ---------- */
 const tc=document.createElement('canvas');tc.width=CW;tc.height=CH;const tg=tc.getContext('2d');
 // dýchání: horní část spritu se posune o 1 px, žádné rozmazání
-function monSrc(id,back,sh){if(isFu(id)&&!sh)return fuSrc(id,back);const c=sh&&shinyCv(id,back);return c?[c,0,0]:[back?IMG.monsb:IMG.mons,id%MC*CW,Math.floor(id/MC)*CH];}
+function monSrc(id,back,sh){const c=sh&&shinyCv(id,back);return c?[c,0,0]:[back?IMG.monsb:IMG.mons,id%MC*CW,Math.floor(id/MC)*CH];}
 function drawMon(id,cx,by,o){o=o||{};let[src,X,Y]=monSrc(id,o.back,o.sh);const h=META.mons[id][o.back?3:1],ph=o.still?0:(Math.sin(tick*.055+id*1.7)+1)/2*(o.back?2:1.6),cut=Math.round(CH-h*.42);
  if(o.w>0||o.dark>0){tg.globalCompositeOperation='source-over';tg.clearRect(0,0,CW,CH);tg.drawImage(src,X,Y,CW,CH,0,0,CW,CH);tg.globalCompositeOperation='source-atop';tg.fillStyle=o.w>0?`rgba(${o.wc||'255,255,255'},${o.w})`:`rgba(16,20,40,${o.dark})`;tg.fillRect(0,0,CW,CH);src=tc;X=0;Y=0;}
  g.save();if(o.a!=null)g.globalAlpha=o.a;const s=o.s==null?1:o.s,x=RP(cx-CW/2*s),y=RP(by-CH*s);
@@ -93,14 +90,17 @@ function stats(m){const s=stats0(m);if(m.tt)s.hp=Math.round(s.hp*m.tt);if(RUN&&R
 function stats0(m){const b=SP[m.id].b,L=m.lv,f=(v,i)=>Math.floor((2*v+(m.iv?m.iv[i]:8))*L/100)+5;return{hp:Math.floor((2*b.hp+(m.iv?m.iv[0]:8))*L/100)+L+10,atk:f(b.atk,1),def:f(b.def,2),mag:f(b.mag,3),spd:f(b.spd,4)};}
 function mk(id,lv){const m={id,lv,xp:xpAt(lv),iv:[0,0,0,0,0].map(()=>ri(0,15)),mv:[],st:null,sl:0};const l=SP[id].ls.filter(x=>x[0]<=lv).map(x=>x[1]);[...new Set(l)].slice(-4).sort((p,q)=>{const v=k=>MV[k].p*(SP[id].t.includes(MV[k].t)?1.5:1);return v(q)-v(p);}).forEach(k=>m.mv.push({id:k,pp:MV[k].pp}));m.hp=stats(m).hp;return m;}
 const nm=m=>SP[m.id].n;
-function eff(t,id){let e=1;for(const d of SP[id].t){const v=EFF[t][d];e*=v==null?1:v;}return e;}
+function eff(t,x){let e=1;for(const d of typeof x=='object'?tOf(x):SP[x].t){const v=EFF[t][d];e*=v==null?1:v;}return e;}
 const sm=n=>n>=0?(2+n)/2:2/(2-n);
 function newGame(){return{v:1,map:'world',x:10,y:51,dir:0,season:0,steps:0,money:1000,party:[],box:[],bag:{},seen:{},got:{},beat:{},items:{},f:{},q:{},bu:{},vis:{},exp:[],rep:0,badge:0,name:'Milan',mus:true,t:0};}
 const SLOT=(()=>{try{const n=+localStorage.getItem('milmon_slot');return n==2||n==3?n:1;}catch(e){return 1;}})(),SAVE='milmon_gba_v1'+(SLOT>1?'_s'+SLOT:''),IK=SLOT>1?'s'+SLOT+'_':'';let RUN=null,SPX=1;
 /* ---------- ukládání: hlavní uložení, kopie v druhém úložišti a pět starších záloh ---------- */
 let savT=0,savAt=0,savOk=true,idb=null;
 const okG=o=>!!(o&&typeof o=='object'&&Array.isArray(o.party)&&o.bag&&o.got&&typeof o.map=='string');
-const parseG=t=>{try{const o=JSON.parse(t);return okG(o)?o:null;}catch(e){return null;}};
+/* fúze z verze 4.0 se při načtení rozdělí zpátky na dva Milmony */
+function noFuse(o){const sp=m=>{if(!m||!(m.id>=100000))return[m];const a=Math.floor((m.id-100000)/1000),b=(m.id-100000)%1000,d=m.fa&&m.fb?Math.max(0,m.lv-Math.round((m.fa.lv+m.fb.lv)/2)):0;return[[a,m.fa],[b,m.fb]].map(([id,q],i)=>{const c=q?JSON.parse(JSON.stringify(q)):mk(id,m.lv);c.id=id;if(q&&d){c.lv=Math.min(100,c.lv+d);c.xp=xpAt(c.lv);}delete c.it;if(!i&&m.it)c.it=m.it;if(!q&&!i&&m.sh)c.sh=1;c.st=null;c.hp=stats(c).hp;return c;});};
+ if(![...o.party,...(o.box||[]),...(o.exp||[]).map(e=>e.m),...(o.eggs||[])].some(m=>m&&m.id>=100000)&&!o.fus)return o;o.box=o.box||[];const P=[];for(const m of o.party){const q=sp(m);P.push(q[0]);if(q[1])o.box.push(q[1]);}o.party=P;o.box=o.box.flatMap(sp);for(const e of o.exp||[]){const q=sp(e.m);e.m=q[0];if(q[1])o.box.push(q[1]);}for(const e of o.eggs||[])if(e.id>=100000)e.id=Math.floor((e.id-100000)/1000);for(const m of[...o.party,...o.box])o.got[m.id]=o.seen[m.id]=1;delete o.fus;if(o.rz&&o.rz.m==2)o.rz.m=1;return o;}
+const parseG=t=>{try{const o=JSON.parse(t);return okG(o)?noFuse(o):null;}catch(e){return null;}};
 const save=()=>{let ok=false;try{G.sv=Date.now();const t=JSON.stringify(G);try{localStorage.setItem(SAVE,t);ok=true;}catch(e){}if(idbPut(IK+'main',t))ok=true;}catch(e){}savOk=ok;savAt=performance.now();if(ok)savT=50;return ok;};
 const load=()=>{try{return parseG(localStorage.getItem(SAVE));}catch(e){return null;}};
 function idbOpen(){return new Promise(res=>{try{const q=indexedDB.open('milmon',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>{idb=q.result;res(true);};q.onerror=q.onblocked=()=>res(false);setTimeout(()=>res(false),1500);}catch(e){res(false);}});}
@@ -111,9 +111,9 @@ function backup(o,n){if(!okG(o)||!o.party.length)return false;try{const L=backup
 async function loadBest(){let a=load();const b=parseG(await idbGet(IK+'main'));if(b&&(!a||(b.sv||0)>(a.sv||0)))a=b;if(!a){for(let i=0;i<5;i++){const v=await idbGet(IK+'b'+i);try{if(v&&!localStorage.getItem(SAVE+'_b'+i))localStorage.setItem(SAVE+'_b'+i,v);}catch(e){}}const L=backups();if(L.length)a=parseG(L[0].d);}return a;}
 /* ---------- třpytivé zbarvení ---------- */
 const SHC=new Map();
-function shinyCv(id,back){const k=id+(back?'b':'f');if(SHC.has(k))return SHC.get(k);let q=null;try{q=document.createElement('canvas');q.width=CW;q.height=CH;const x=q.getContext('2d',{willReadFrequently:true});{const m=isFu(id)?fuSrc(id,back):[back?IMG.monsb:IMG.mons,id%MC*CW,Math.floor(id/MC)*CH];x.drawImage(m[0],m[1],m[2],CW,CH,0,0,CW,CH);}const im=x.getImageData(0,0,CW,CH),d=im.data,h0=[.5,.36,.62,.44,.28,.72][id%6];
+function shinyCv(id,back){const k=id+(back?'b':'f');if(SHC.has(k))return SHC.get(k);let q=null;try{q=document.createElement('canvas');q.width=CW;q.height=CH;const x=q.getContext('2d',{willReadFrequently:true});x.drawImage(back?IMG.monsb:IMG.mons,id%MC*CW,Math.floor(id/MC)*CH,CW,CH,0,0,CW,CH);const im=x.getImageData(0,0,CW,CH),d=im.data,h0=[.5,.36,.62,.44,.28,.72][id%6];
   for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const R0=d[i]/255,G0=d[i+1]/255,B0=d[i+2]/255,M=Math.max(R0,G0,B0),m=Math.min(R0,G0,B0),c=M-m;let h=0;if(c>0)h=M==R0?((G0-B0)/c+6)%6:M==G0?(B0-R0)/c+2:(R0-G0)/c+4;h=(h/6+h0)%1*6;const s2=Math.min(c*1.12+(M>.75&&c<.12?.05:0),M),lo=M-s2,X=s2*(1-Math.abs(h%2-1)),t=h<1?[s2,X,0]:h<2?[X,s2,0]:h<3?[0,s2,X]:h<4?[0,X,s2]:h<5?[X,0,s2]:[s2,0,X],y0=.3*R0+.59*G0+.11*B0,y1=.3*(t[0]+lo)+.59*(t[1]+lo)+.11*(t[2]+lo),k2=(y0-y1)*.55;for(let j=0;j<3;j++)d[i+j]=clamp(Math.round((t[j]+lo+k2)*255),0,255);}
   x.putImageData(im,0,0);}catch(e){q=null;}if(SHC.size>10)SHC.delete(SHC.keys().next().value);SHC.set(k,q);return q;}
 const give=(k,n)=>{G.bag[k]=(G.bag[k]||0)+n;if(G.bag[k]<=0)delete G.bag[k];};
 const healAll=()=>G.party.forEach(m=>{m.hp=stats(m).hp;m.st=null;m.mv.forEach(q=>q.pp=MV[q.id].pp);});
-const seen=id=>{if(isFu(id)){G.seen[fuA(id)]=G.seen[fuB(id)]=1;return;}G.seen[id]=1;},got=id=>{seen(id);if(isFu(id)){(G.fus=G.fus||{})[id]=1;return;}G.got[id]=1;};
+const seen=id=>{G.seen[id]=1;},got=id=>{G.seen[id]=1;G.got[id]=1;};

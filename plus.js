@@ -1,6 +1,6 @@
 'use strict';
 /* MILMON 2.7: míčky, vlohy, typy, trofeje, třpytivá místa, denní dárek, průvodce, zálohy a appka */
-const VER='4.0',N1=(k,n)=>{G.n=G.n||{};G.n[k]=(G.n[k]||0)+(n==null?1:n);},NC=k=>(G.n&&G.n[k])||0;
+const VER='4.1',N1=(k,n)=>{G.n=G.n||{};G.n[k]=(G.n[k]||0)+(n==null?1:n);},NC=k=>(G.n&&G.n[k])||0;
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
 async function rew(L,pre){for(const[k,n]of L)give(k,n);AU.sfx('item');await say((pre||'Dostal jsi: ')+L.map(([k,n])=>`${n}× ${ITEMS[k].n}`).join(', ')+'!');}
 /* ---------- chytání ---------- */
@@ -30,7 +30,7 @@ async function endFx(){for(const s of['me','foe']){const m=B[s];if(m.hp<=0||B.me
 /* ---------- přehled typů ---------- */
 const TL=Object.keys(TYPES),effT=(a,L)=>L.reduce((e,d)=>e*(EFF[a][d]==null?1:EFF[a][d]),1);
 function badges(L,x,y,w,o){o=o||{};let X=x,Y=y;L.forEach(q=>{const t=q.t||q;if(X+50>x+w){X=x;Y+=17;}badge(t,X,Y,48);X+=51;});return Y+17;}
-async function foeInfo(){const id=B.foe.id,q=SP[id],W4=TL.filter(t=>effT(t,q.t)>=4),W2=TL.filter(t=>effT(t,q.t)==2),H=TL.filter(t=>{const e=effT(t,q.t);return e<1&&e>0;}),Z=TL.filter(t=>effT(t,q.t)==0),best=B.me.mv.filter(m=>m.pp>0&&MV[m.id].p&&eff(MV[m.id].t,id)>1).map(m=>MV[m.id].n);
+async function foeInfo(){const id=B.foe.id,q=Object.assign({},SP[id],{t:tOf(B.foe)}),W4=TL.filter(t=>effT(t,q.t)>=4),W2=TL.filter(t=>effT(t,q.t)==2),H=TL.filter(t=>{const e=effT(t,q.t);return e<1&&e>0;}),Z=TL.filter(t=>effT(t,q.t)==0),best=B.me.mv.filter(m=>m.pp>0&&MV[m.id].p&&eff(MV[m.id].t,B.foe)>1).map(m=>MV[m.id].n);
  await choose(['x'],{draw:()=>{win(12,6,456,222);txt(q.n,28,14,'#303848',LT0);q.t.forEach((t,k)=>badge(t,150+k*54,17,50));small('Vloha '+VL[q.t[0]][0]+': '+VL[q.t[0]][1],28,36,'#5868a0');let y=58;const row=(n,L,c)=>{if(!L.length)return;small(n,28,y-1,c);y=badges(L,150,y,306)+5;};row('Bolí ho hodně (4×)',W4,'#1c8048');row('Bolí ho víc (2×)',W2,'#2c9858');row('Bolí ho míň',H,'#c05040');row('Nepůsobí na něj',Z,'#808898');
   if(y<206){r(28,y+1,424,1,'#d0d4e0');small(best.length?'Tvoje trumfy: '+best.join(', '):'Žádný tvůj útok na něj není super účinný.',28,y+6,best.length?'#2c9858':'#808898');}}});}
 const LT0={sh:'#d8dce8'};
@@ -81,7 +81,7 @@ const GUIDE=[['Ovládání',['Křížem chodíš, A mluvíš a potvrzuješ, B se
  ['Události',['Každý den je ve světě něco jiného: hejno, zlatý den nebo padající hvězdy.','O svátcích hledej v Kvítkově sváteční výzdobu, dárky v krajině a vzácné Milmony.','V Léčebně tě čeká Koloseum, ve městech Potulný obchodník a Tajemný vyzyvatel.']],
  ['S kamarádem',['Oba otevřete START, S kamarádem. Jeden založí místnost a druhý zadá její kód.','Uvidíte se na mapě. Když se k sobě otočíte a zmáčknete A, můžete bojovat nebo měnit.','Bez spojení to jde taky: pošli kamarádovi kód týmu a vyzve tvůj tým.']],
  ['Evoluce',['Většina se vyvíjí na levelu 16 a 36, vzácní později. Pomůže Bonbon síly.','Šiby potřebují sezónní šutr. Každý z nich udělá jinou podobu.','Občas potkáš třpytivého Milmona v jiné barvě. Šanci zvedne Vábnička.']],
- ['Fúze',['Doktor Lepič v laboratoři ti dá lepidlo. Pak najdeš v nabídce START Fúzní dílnu.','První Milmon dá hlavu, barvy, HP a magii. Druhý tělo, útok, obranu a rychlost.','Fúze se dál vyvíjí a rozlepit ji můžeš zdarma. Divoké fúze občas potkáš v trávě.']],
+ ['Doktor Lepič',['V laboratoři umí Přenosomatem přenést typ, vlohu nebo útok z jednoho Milmona na druhého.','Oba ti zůstanou a vypadají pořád stejně. Stojí to jedno Přenosové lepidlo.','Přenesený typ a vlohu ti kdykoliv zdarma vrátí zpátky.']],
  ['Sny',['Po prvním odznaku zajdi domů ke skříni. Najdeš v ní Polštář snů.','Usneš na něm kdekoliv: čeká Říše ztracených věcí, Titán dne, Věž snů a výměna naslepo.','Za knoflíky dostaneš od Starožitníka poklady i vejce. Vejce se líhnou chůzí.']],
  ['Ukládání',['Hra se ukládá sama, pořád. Poznáš to podle diskety v rohu.','V nabídce Záloha si postup zkopíruješ jako kód nebo soubor, třeba do jiného telefonu.','Nejjistější je nainstalovat hru jako appku na plochu.']]];
 async function guide(){let i=0;for(;;){i=await choose(GUIDE,{i,rows:GUIDE.length,draw:q=>{r(0,0,480,320,'#4c7a5c');for(let y=0;y<16;y++)r(0,y*20,480,10,'#487456');head('Průvodce','verze '+VER);win(8,36,142,278);win(156,36,316,278);GUIDE.forEach((e,k)=>{const y=43+k*22;if(k==q)rr(18,y-1,122,22,'#fff0c0');txt(e[0],28,y,k==q?'#a04820':'#303848',LT0);});let y=48;txt(GUIDE[q][0],172,y,'#a04820',LT0);y+=28;for(const p of GUIDE[q][1]){for(const l of wrap(p,284)){txt(l,172,y,'#303848',LT0);y+=20;}y+=8;}}});if(i<0)return;}}

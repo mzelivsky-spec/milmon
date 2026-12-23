@@ -4,13 +4,13 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 **Hrát:** https://mzelivsky-spec.github.io/milmon/
 
-## Novinky ve verzi 4.0
+## Novinky ve verzi 4
 
-- **Cross-Evolution, fúze kohokoliv s kýmkoliv:** přes 22 000 kombinací, každá s vlastním obrázkem, jménem, typy, útoky a dalším vývojem. Hlava z prvního, tělo z druhého. Rozlepit jde kdykoliv zdarma. Divoké fúze běhají i v trávě
+- **Doktor Lepič a jeho Přenosomat:** přenese typ, vlohu nebo útok z jednoho Milmona na druhého. Oba zůstanou a vypadají pořád stejně
 - **151 Milmonů:** 43 nových, hlavně věci a divnosti (hrnek, toustovač, kostka, pantofle, zeměkoule se sněhem, truhla) a šest nových legend včetně úplně prvního Milmona
 - **Říše ztracených věcí:** nový kraj za skříní. Deka z ponožek, kuchyně, knihovna, herna, čtyři strážci a král Šuplík
 - **Polštář snů:** Titán dne (každý den jiný obr, pro všechny hráče stejný), nekonečná Věž snů s výběrem odměn a výměna naslepo přes zrcadlo
-- **Tři herní režimy:** Klasika, Randomizer a Fúzní chaos. **Tři pozice** pro tři hráče na jednom telefonu
+- **Tři herní režimy:** Klasika, Randomizer a Tvrďák. **Tři pozice** pro tři hráče na jednom telefonu
 - **Vejce**, která se líhnou chůzí, nové denní události a box s obrázky
 - **Nové logo, filmové intro a živá titulní obrazovka**, hra se kreslí v trojnásobném rozlišení, čitelnější písmo a ostrý parťák na mapě
 - **Nastavení:** písmo, rychlost textu a soubojů, ostrost, noc na mapě
@@ -77,8 +77,7 @@ Oba potřebují internet a stejnou verzi hry. Telefony seznámí veřejný serve
 - `isles.js` – Ohnivé souostroví, odznaky, Koloseum a události
 - `net.js`, `peerjs.min.js` – hra s kamarádem
 - `fun.js` – Taya a Kimi, pantofle, zprávy od bratránka, psí kousky a hlášky na titulce (tady se přidávají vtipy)
-- `fuse.js` – skládání fúzí: obrázek, jméno, typy, útoky (tabulka `HD_` říká, kde má kdo hlavu)
-- `mega.js` – Fúzní dílna, Polštář snů, Titán dne, Věž snů, vejce, randomizer, box, nastavení
+- `mega.js` – Přenosomat, Polštář snů, Titán dne, Věž snů, vejce, randomizer, box, nastavení
 - `lost.js` – Říše ztracených věcí: postavy, texty, legendy a kde žijí noví Milmoni
 - `title4.js` – filmové intro, titulní obrazovka, pozice a režimy hry
 - `facts.js` – zajímavosti do Milmodexu
