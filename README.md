@@ -6,7 +6,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
-- **Větší obraz a menší ovladač (4.9):** na mobilu drženém na výšku je obraz o čtvrtinu vyšší. V krajině je vidět dál, v souboji celé bojiště a malé pokoje jsou zvětšené. Křížek a tlačítka jsou o něco menší
+- **Větší obraz (4.9):** na mobilu drženém na výšku je obraz o čtvrtinu vyšší. V krajině je vidět dál, v souboji celé bojiště a malé pokoje jsou zvětšené. Od 4.9.1 jsou větší i křížek a tlačítka, velikost se řídí šířkou telefonu
 - **Foldle, Originor a Terrorix (4.9):** papíroví ptáci mají novou podobu a Errorix se na levelu 50 vyvine v čtyřrukého Terrorixe, jubilejní 170. druh
 - **Nová podoba 94 Milmonů (4.8):** osmdesát z nich je překreslených úplně, zepředu i zezadu, pejsci a startéři mají nová záda. Předlohy vznikly v generátoru obrázků, do pixelů a barev hry jsou převedené ručně laděnými skripty
 - **Živé efekty (4.8):** poslední podoby, legendy a ti, kdo se nevyvíjejí, mají kolem sebe blesky, jiskry, bubliny, planety, karty, mince nebo polární záři. V Nastavení se dají ubrat i vypnout
