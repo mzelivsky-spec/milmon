@@ -56,7 +56,7 @@ const FACT=[
 'Plášť je ve skutečnosti utěrka. Ale kdo by mu to říkal.',
 'Desku si obrací sám, ale musíš se dívat jinam.',
 'Na narozeniny si přeje jediné: potlesk vestoje.',
-'Podrážku má zdobenou otisky zubů. Je na ně hrdý.',
+'Bydlí v levé pantofli zdobené otisky zubů. Je na ně hrdý.',
 'Boj začíná zdvořilým zaklepáním. Podpatkem.',
 'Kdykoliv se někde ztratí pantofle, trochu povyroste.',
 'Uvnitř má schovanou ještě jednu, menší truhlu. A v ní svačinu.',
@@ -67,8 +67,8 @@ const FACT=[
 'Na palubě podává jen limonádu. Bublinky mu pomáhají stoupat.',
 'Polevu si češe každé ráno lžičkou.',
 'Svíčky sfoukne, jen když má opravdu velké přání. Zatím to nikdy nebyl mír.',
-'Čepici mu upletla babička, která bydlí uvnitř.',
-'Kdo se zadívá dovnitř, uvidí svoje okno. A v něm sebe, jak se dívá.',
+'Čepici mu upletla babička. Meč prý taky.',
+'Kdo se zadívá do jeho kopí, uvidí svoje okno. A v něm sebe, jak se dívá.',
 'Praní snáší špatně. Hlavně ždímání.',
 'Na žehličku nemluví od té příhody v září.',
 'Umí se složit do kapsy. Rozložit už mu to tak nejde.',
@@ -95,4 +95,5 @@ const FACT=[
 'Zrníček rýže má přesně tři sta padesát. Přepočítával je dvakrát.',
 'Přilbu si zdobí plátkem citronu. Prý je to proti upírům. A rýmě.',
 'Prkénko pod nohama je z jeho první vyhrané bitvy. Taky byla s večeří.',
-'Neposlouchá trenéra. Poslouchá dva. Nejradši ty, co se u toho hádají.'];
+'Neposlouchá trenéra. Poslouchá dva. Nejradši ty, co se u toho hádají.',
+'Taktovku má z paprsku ranního slunce. Když ji odloží, je chvíli zataženo.'];

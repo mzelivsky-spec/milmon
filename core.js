@@ -66,8 +66,9 @@ function drawMon(id,cx,by,o){o=o||{};let[src,X,Y]=monSrc(id,o.back,o.sh);const s
  if(o.w>0||o.dark>0){tg.globalCompositeOperation='source-over';tg.clearRect(0,0,CW,CH);tg.drawImage(src,X,Y,CW,CH,0,0,CW,CH);tg.globalCompositeOperation='source-atop';tg.fillStyle=o.w>0?`rgba(${o.wc||'255,255,255'},${o.w})`:`rgba(16,20,40,${o.dark})`;tg.fillRect(0,0,CW,CH);src=tc;X=0;Y=0;}
  g.save();if(o.a!=null)g.globalAlpha=o.a;const s=o.s==null?1:o.s,x=RP(cx-CW/2*s),y=RP(by-CH*s);
  if(o.flip){g.translate(RP(cx)*2,0);g.scale(-1,1);}if(o.rot){g.translate(cx,by);g.rotate(o.rot);g.translate(-cx,-by);}
+ const zv=ZVT[id]&&!o.plain&&!o.still&&!(o.a<.85)&&!(o.w>.25)&&!(o.dark>0)&&s>=.62&&src!=tc?[src,X,Y]:null;if(zv)zvE(id,o.back,cx,by,s,0,zv);
  if(sk)auraB(sk,x,y,s,ka);
- if(s!=1){g.imageSmoothingEnabled=s*KS!=Math.round(s*KS);g.drawImage(src,X,Y,CW,CH,x,y,CW*s,CH*s);}else{const p=RP(ph);g.drawImage(src,X,Y,CW,cut,x,y+p,CW,cut-p*.5);g.drawImage(src,X,Y+cut,CW,CH-cut,x,y+cut-(p?.34:0),CW,CH-cut+(p?.34:0));}if(sk)auraF(sk,x,y,s,ka);g.restore();}
+ if(s!=1){g.imageSmoothingEnabled=s*KS!=Math.round(s*KS);g.drawImage(src,X,Y,CW,CH,x,y,CW*s,CH*s);}else{const p=RP(ph);g.drawImage(src,X,Y,CW,cut,x,y+p,CW,cut-p*.5);g.drawImage(src,X,Y+cut,CW,CH-cut,x,y+cut-(p?.34:0),CW,CH-cut+(p?.34:0));}if(sk)auraF(sk,x,y,s,ka);if(zv)zvE(id,o.back,cx,by,s,1,zv);g.restore();}
 /* zmenšené figurky (parťák na mapě, seznamy): z plné grafiky, hladce a s tmavým obrysem */
 const WKC=new Map();
 function smallCv(id,back,sh,s){const k=id+(back?'b':'f')+(sh||'')+Math.round(s*1000);let q=WKC.get(k);if(q)return q;const[src,X,Y]=monSrc(id,back,sh),z=s*KS,w=Math.ceil(CW*z),h=Math.ceil(CH*z);q=document.createElement('canvas');q.width=w+8;q.height=h+8;const a=document.createElement('canvas');a.width=w+8;a.height=h+8;const x=a.getContext('2d'),y=q.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,X,Y,CW,CH,4,4,w,h);
@@ -95,7 +96,7 @@ function mk(id,lv){const m={id,lv,xp:xpAt(lv),iv:[0,0,0,0,0].map(()=>ri(0,15)),m
 const nm=m=>m.nn||SP[m.id].n;
 function eff(t,x){let e=1;for(const d of typeof x=='object'?tOf(x):SP[x].t){const v=EFF[t][d];e*=v==null?1:v;}return e;}
 const sm=n=>n>=0?(2+n)/2:2/(2-n);
-function newGame(){return{v:1,map:'world',x:10,y:51,dir:0,season:0,steps:0,money:1000,party:[],box:[],bag:{},seen:{},got:{},beat:{},items:{},f:{},q:{},bu:{},vis:{},exp:[],rep:0,badge:0,name:'Milan',mus:true,t:0};}
+function newGame(){return{v:1,map:'world',x:10,y:51,dir:0,season:0,steps:0,money:1000,party:[],box:[],bag:{},seen:{},got:{},beat:{},items:{},f:{p48:1},q:{},bu:{},vis:{},exp:[],rep:0,badge:0,name:'Milan',mus:true,t:0};}
 const SLOT=(()=>{try{const n=+localStorage.getItem('milmon_slot');return n==2||n==3?n:1;}catch(e){return 1;}})(),SAVE='milmon_gba_v1'+(SLOT>1?'_s'+SLOT:''),IK=SLOT>1?'s'+SLOT+'_':'';let RUN=null,SPX=1;
 /* ---------- ukládání: hlavní uložení, kopie v druhém úložišti a pět starších záloh ---------- */
 let savT=0,savAt=0,savOk=true,idb=null;

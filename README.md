@@ -6,6 +6,10 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
+- **Nová podoba 94 Milmonů (4.8):** osmdesát z nich je překreslených úplně, zepředu i zezadu, pejsci a startéři mají nová záda. Předlohy vznikly v generátoru obrázků, do pixelů a barev hry jsou převedené ručně laděnými skripty
+- **Živé efekty (4.8):** poslední podoby, legendy a ti, kdo se nevyvíjejí, mají kolem sebe blesky, jiskry, bubliny, planety, karty, mince nebo polární záři. V Nastavení se dají ubrat i vypnout
+- **Symphoniel (4.8):** nový, 169. Milmon a třetí podoba operní pěvkyně Operaphon, s vlastním filmem Symfonie nebes
+- **Hezčí voda (4.8):** odráží se jen to, co stojí u břehu, odraz ztmavne do vody a zvlní se, měsíc je jen na hladině
 - **Velký úklid celé hry (4.7):** modelovaní Milmoni mají nové světlo, větší oči a hlubší stíny (záda startérů, Tayi, Kimi a dalších jsou od 4.7.1 zase z verze 4.6). Domy dostaly komíny, květiny a velké znaky, pokoje, laboratoř, Léčebna i první tři arény jsou celé překreslené a mapa kraje ukazuje opravdovou krajinu
 - **Svátky, které žijí (4.7):** každý z pěti svátků má v Kvítkově vlastní kulisy a drobné příhody – stánek, kapr Karel, oblouk z růží, košík vajíček, hrad z písku, bublající kotel. Vyzdobené jsou i domy a pokoje. A na Štědrý den se vyplatí zajít ke stromečku
 - **Záda, která sedí (4.6):** přes 50 Milmonů má zezadu znovu udělané tělo, hlavu nebo ruce – dlaně jsou otočené od nás, hlava kouká na soupeře a pláště opravdu zakrývají záda
@@ -37,7 +41,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 - 8 měst a vesnic, 5 krajů, jeskyně, chrám, sopečný kráter a **6 arén** s vlastní hádankou i odznakem, 65 trenérů, zlý Tým Zatmění, titul šampiona a po něm velmistryně Zora
 - **Hra s kamarádem:** jeden založí místnost, druhý zadá čtyřpísmenný kód. Uvidíte se na mapě, můžete spolu bojovat a měnit si Milmony. Bez spojení jde vyzvat kamarádův tým přes kód týmu
-- **168 Milmonů**, 18 typů, legendy, které se ukážou jen v jedné sezóně
+- **169 Milmonů**, 18 typů, legendy, které se ukážou jen v jedné sezóně
 - **Animace útoků** pro všech 18 typů, 231 útoků a **Záře**: nabije se během souboje a pustí jeden obrovský úder
 - **Události:** každý den něco jiného (hejna, zlatý den, padající hvězdy…) a svátky podle kalendáře. O Vánocích svítí v Kvítkově stromeček a v trávě běhá Snowmil
 - **Koloseum:** série soubojů za žetony a odměny
