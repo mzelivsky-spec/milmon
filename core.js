@@ -4,7 +4,7 @@ const cv0=document.getElementById('c');let g=cv0.getContext('2d',{alpha:false});
 /* kreslí se rovnou ve vyšším rozlišení (KS bodů na jeden herní bod), aby bylo písmo i figurky ostré */
 let KS=3;function setRes(k){KS=k;cv0.width=VW*k;cv0.height=VH*k;g.setTransform(k,0,0,k,0,0);g.imageSmoothingEnabled=false;if(typeof WKC!='undefined')WKC.clear();}
 const RP=v=>Math.round(v*KS)/KS;
-const IMG={},FILES=['objects','mons','monsb','chars','fx','battle','balls','lab','center','gym','gym2','gym3','h1','h2','cave','temple','stones','items','deco','gym4','gym5','gym6','krater','kolo','sen','tron','lost','logo','studna'];
+const IMG={},FILES=['objects','mons','monsb','chars','fx','battle','balls','lab','center','home','h3','h4','obs','gym','gym2','gym3','h1','h2','cave','temple','stones','items','deco','gym4','gym5','gym6','krater','kolo','sen','tron','lost','logo','studna'];
 // země regionů se načítají až když jsou potřeba (šetří paměť telefonu)
 const GN={world:'ground',w1:'g1_',w2:'g2_'},GL={};
 function loadImg(f){if(IMG[f])return Promise.resolve();return GL[f]||(GL[f]=new Promise((res,rej)=>{const i=new Image();i.onload=()=>{IMG[f]=i;delete GL[f];res();};i.onerror=()=>{delete GL[f];rej(f);};i.src='assets/'+f+'.png';}));}
@@ -54,8 +54,10 @@ function drawMsg(){const m=ui.msg;if(!m)return;const bt=mode=='battle';const L=m
  L.forEach((l,i)=>{if(n>0)txt(l.slice(0,Math.floor(n)),x,y+i*21,c,{sh});n-=l.length;});
  if(m.res&&n>=0&&!m.auto&&(tick>>4)&1){const X=bt?452:446,Y=bt?298:296;for(let i=0;i<4;i++)r(X+i,Y+i*2,8-i*2,2,'#e05858');}}
 function drawMenu(){const u=ui.menu;if(!u)return;if(u.draw){u.draw(u.i,u);return;}const h=u.rows*22+18;if(u.cols>1){return;}gold(u.x,u.y,u.w,h);
- for(let k=0;k<u.rows;k++){const it=u.items[u.top+k];if(it==null)break;const o=typeof it=='string'?{t:it}:it,Y=u.y+9+k*22;if(u.top+k==u.i)arrow(u.x+12,Y+5);txt(o.t,u.x+28,Y,o.dim?'#a0a4b4':'#303848',{sh:'#d8d8e4'});if(o.r)txt(o.r,u.x+u.w-14,Y,o.dim?'#a0a4b4':'#5868a0',{al:'right',sh:'#d8d8e4'});}
+ for(let k=0;k<u.rows;k++){const it=u.items[u.top+k];if(it==null)break;const o=typeof it=='string'?{t:it}:it,Y=u.y+9+k*22,ox=u.ic?46:28;if(u.top+k==u.i){rr(u.x+8,Y-1,u.w-(u.items.length>u.rows?21:16),21,'#fff0c4');arrow(u.x+12,Y+5);}if(u.ic)u.ic(o.t,u.x+26,Y+2);txt(o.t,u.x+ox,Y,o.dim?'#a0a4b4':'#303848',{sh:'#d8d8e4'});if(o.r)txt(o.r,u.x+u.w-14,Y,o.dim?'#a0a4b4':'#5868a0',{al:'right',sh:'#d8d8e4'});}
  if(u.items.length>u.rows){const H=h-24,s=Math.max(10,H*u.rows/u.items.length);r(u.x+u.w-10,u.y+12+(H-s)*u.top/(u.items.length-u.rows),3,s,'#a87840');}}
+/* předkreslený kus obrazu: fn kreslí do vlastního plátna w×h, podruhé už se jen kopíruje */
+const PKC=new Map();function kus(k,w,h,fn){k+='@'+KS;let q=PKC.get(k);if(!q){if(PKC.size>60)PKC.clear();q=document.createElement('canvas');q.width=Math.ceil(w*KS);q.height=Math.ceil(h*KS);const g0=g;g=q.getContext('2d');g.scale(KS,KS);g.imageSmoothingEnabled=false;try{fn();}finally{g=g0;}PKC.set(k,q);}return q;}
 /* ---------- kreslení tvorů ---------- */
 const tc=document.createElement('canvas');tc.width=CW;tc.height=CH;const tg=tc.getContext('2d');
 // dýchání: horní část spritu se posune o 1 px, žádné rozmazání

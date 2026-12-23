@@ -50,9 +50,9 @@ def work(o,back,det=0):
     L=lab(o[...,:3]); lb,n=ndi.label(m,X8); sz=ndi.sum(m,lb,range(1,n+1)) if n else []; tiny=np.isin(lb,[i+1 for i,s in enumerate(sz) if s<14]); e=edge(m)
     if back: e[2+CH,:]=False; e[2+CH,:]|=m[2+CH,:]&~(np.roll(m,1,1)&np.roll(m,-1,1))[2+CH,:]
     dark=L[...,0]<.40; body=m&~e; q=L.copy() if det==2 else tone(L,m); q=q if det else np.where(body[...,None],clean(q,body),q)
-    core=m&~(e&dark); nb,ok=nearmean(q,core,m,2); nb=np.where(ok[...,None],nb,q); r=q.copy(); z=e&dark&~tiny; r[z]=ink(nb)[z]
+    core=m&~(e&(dark|(det==2))); nb,ok=nearmean(q,core,m,2); nb=np.where(ok[...,None],nb,q); r=q.copy(); z=e&(dark|(det==2))&~tiny; r[z]=ink(nb)[z]
     # světlé okraje dostanou obrys zvenku
-    lite=e&~dark&~tiny; lite&=~(bool(det)&(L[...,0]<.80)&(np.hypot(L[...,1],L[...,2])>.085)); g=ndi.binary_dilation(lite,X4)&~m
+    lite=e&~dark&~tiny&(det!=2); lite&=~(bool(det)&(L[...,0]<.80)&(np.hypot(L[...,1],L[...,2])>.085)); g=ndi.binary_dilation(lite,X4)&~m
     if back: g[3+CH:]=False
     nb,ok=nearmean(q,lite,m,1); r[g]=ink(nb)[g]; mm=m|g
     # díra 1px mezi dvěma obrysy se zalije
@@ -91,7 +91,7 @@ if __name__=='__main__':
     try: over=dict(np.load('src/over.npz'))
     except FileNotFoundError: over={}
     DET=lambda k:f'{k}_0' in over
-    Z3={0,3,6,15,16,18,19,21,32,33,34,35,36,38,39,46,57,58,59,61,62,64,65,72,74,76,79,87,88,90,91}; DEB=lambda k,b:2 if b and k in Z3 else int(DET(k))   # vymodelovaná záda mají bohatší paletu
+    Z3={32,34,35,36,72}; DEB=lambda k,b:2 if b and k in Z3 else int(DET(k))   # vymodelovaná záda mají bohatší paletu
     cs={(k,b):work(over[f'{k}_{b}'] if f'{k}_{b}' in over else cell(k,b),b,DEB(k,b)) for k in range(N) for b in(0,1)}
     import os
     if os.path.exists('src/pal3.npz'): PA,PO=(np.load('src/pal3.npz')[q] for q in('PA','PO'))

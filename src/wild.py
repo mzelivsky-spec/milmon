@@ -40,7 +40,7 @@ def capybo():
     # mandarinka na hlavě
     m.ell('or','man',(18,63.4,0),(8.2,6.8,8.2)); m.cap('lf','st',(18,69,0),(17,71.6,0),1.3,1); m.blade('lf','lf1',(17.6,70.6,0),(26,74.6,4),3,1.2,side=(0,.3,1)); m.blade('lf','lf2',(17.4,70.6,0),(9,73,5),2.6,1.2,side=(0,.3,1))
     e=dict(B='#1c0e0c',I='#ffffff',b='#4a2a1c',L='#7a4626')
-    m.stamp((26.4,47.6,11.4),["LLLLLL","BBBBBB","BIBBbB",".BBBB."],e); m.stamp((30.6,47.6,-9.4),["LLLL","BBBB","IBbB",".BB."],e)
+    m.stamp((26.4,47.6,11.4),["LLLLLLL","BBBBBBB","BIIBbbB","BIIBbbB",".BBbbB.","..BBB.."],e); m.stamp((30.6,47.6,-9.4),["LLLLL","BBBBB","BIBbB","BIBbB",".BBB."],e)
     m.stamp((44,33.6,1),["B....B",".BBBB."],dict(B='#3a201a')); m.stamp((30,37,11.6),["pp.p","pppp"],dict(p='#d88464')); m.home(); return m
 # ---------------------------------------------------------------- Plumfinch
 def plumfinch():
@@ -97,8 +97,8 @@ def nebulap(back=False):
     for z in(1,-1): m.cap('in','head',(19,60,z*7),(14,69,z*11.5),5,3.4,2); m.ell('ea',f'e{z}',(17.6,67,z*11.8),(2.6,4.2,2.2),(0,0,25),0)
     star(m,'ye','head',(36,59,0),4.6,u=(0,0,1),v=(-.5,1,0),t=14,mode=1)
     for i in range(4): m.blade('vi',f'm{i}',(20-i*4,61-i*2.4,0),(14-i*6,70-i*4.4,(-1)**i*2),3.4,1.8,side=(1,1,0))
-    e=dict(B='#141030',p='#fca4c8',l='#6a5a9c')
-    m.stamp((34.6,52,9.6),["B....B","BB..BB",".BBBB.","B.B.B."],e); m.stamp((37,52,-8.4),["B..B","BBBB",".B.B"],e); m.stamp((37.4,45.4,9.4),["p.p","ppp"],e); m.home(); return m
+    e=dict(B='#f4ecff',p='#fca4c8',l='#6a5a9c')
+    m.stamp((29.6,56.6,11),["B......B","BB....BB",".BBBBBB.","B.B..B.B"],e); m.stamp((37,52,-8.4),["B...B","BB.BB",".BBB.","B.B.B"],e); m.stamp((37.4,45.4,9.4),["p.p","ppp"],e); m.home(); return m
 # ---------------------------------------------------------------- Voltasp
 def voltasp():
     m=Mon()

@@ -8,7 +8,11 @@ put(A,42,27,'M'); put(B,34,12,'M')
 if D3['grid'][46][20]=='.': put(D3,20,46,'M')
 else: put(D3,21,46,'M')
 al={'home':'h1','rival':'h2','house3':'h2','p1':'h2','p2':'h1','p3':'h1','m1':'h2','m2':'h1','obs':'lab','q1':'h1','q2':'h2','q3':'h2','q4':'h1'}
-for k,a in al.items(): r[k]=dict(r[a],img=a)
+OB={'home':'home','p3':'h3','q4':'h3','m1':'h4','q2':'h4','obs':'obs'}; OKN=json.load(open('src/okna.json'))
+for k,a in al.items(): r[k]=dict(r[a],img=OB.get(k,a))
+for k in r:
+    q=OKN.get(r[k].get('img',k))
+    if q: r[k]['okna']=q
 J=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':'))
 s=open('game/meta.js').read() if False else ''
 old=open('game_v13/meta.js').read(); i=old.index('const MC='); META=old[i:old.index(';\nconst WORLD=')]

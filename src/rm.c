@@ -47,7 +47,11 @@ void render(const P*ps,int np,int W,int Hh,int SS,float ox,float oy,float sc,con
    for(int i=0;i<120;i++){p=add(O,mul(F,z));s=scene(ps,ix,n,p,0);if(s.d<.04f){hit=1;break;}z-=fmaxf(s.d*.85f,.05f);if(z<zmin)break;}
    if(!hit)continue;s=scene(ps,ix,n,p,1);mat[o]=s.mat;grp[o]=s.grp;prim[o]=s.prim;dep[o]=z;float e=.12f;V N;N.x=scene(ps,ix,n,v(p.x+e,p.y,p.z),0).d-scene(ps,ix,n,v(p.x-e,p.y,p.z),0).d;N.y=scene(ps,ix,n,v(p.x,p.y+e,p.z),0).d-scene(ps,ix,n,v(p.x,p.y-e,p.z),0).d;N.z=scene(ps,ix,n,v(p.x,p.y,p.z+e),0).d-scene(ps,ix,n,v(p.x,p.y,p.z-e),0).d;N=nrm(N);
    nrmo[o*3]=dot(N,R);nrmo[o*3+1]=dot(N,U);nrmo[o*3+2]=dot(N,F);
-   float ao=0,sc=1;for(int i=1;i<=4;i++){float dd=i*1.7f;V q=add(p,mul(N,dd));ao+=(dd-fmaxf(scene(ps,all,np,q,0).d,-1))*sc;sc*=.62f;}ao=cl(1-ao*.085f,0,1);
+   float ao=0,sc=1;for(int i=1;i<=4;i++){float dd=i*1.7f;V q=add(p,mul(N,dd));ao+=(dd-fmaxf(scene(ps,all,np,q,0).d,-1))*sc;sc*=.62f;}ao=cl(1-ao*.098f,0,1);
    float so=1,tt=1.5f;for(int i=0;i<16;i++){V q=add(add(p,mul(N,.6f)),mul(L,tt));float d=scene(ps,all,np,q,0).d;so=fminf(so,.5f+.5f*d/(tt*.18f));if(so<0||tt>46)break;tt+=cl(d,1.5f,6);}so=cl(so,0,1);so=so*so*(3-2*so);
-   float df=dot(N,L);float dl=cl(df,0,1);sh[o]=cl(.30f*(.55f+.45f*N.y)*ao+.80f*dl*(.35f+.65f*so)*(.55f+.45f*ao)+.10f*cl(dot(N,F),0,1)*ao,0,1.2f);}
+   float df=dot(N,L);float dl=cl(df,0,1);
+   // v2: měkké klíčové světlo, obloha shora, odraz zespodu, hlubší kouty
+   float nr=dot(N,R),nu=dot(N,U),nf=dot(N,F);float a2=ao*ao;dl=cl((df+.10f)/1.10f,0,1);dl=dl*(.62f+.38f*dl);
+   float bn=cl(.62f*nr-.55f*nu+.25f*nf,0,1);
+   sh[o]=cl(.255f*(.58f+.42f*nu)*(.35f*ao+.65f*a2)+.70f*dl*(.26f+.74f*so)*(.50f+.50f*ao)+.055f*bn*ao+.080f*cl(nf,0,1)*ao,0,1.1f);}
   free(ix);}free(all);}

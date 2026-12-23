@@ -9,6 +9,8 @@ def eye(m,p,q,c,far=1,s=1,mad=0,hi='#ffffff',dk='#1a1020'):
     """dvě oči: velké na bližší straně, menší na vzdálenější"""
     e=dict(B=dk,I=hi,c=c[0],l=c[1])
     A_={1:[".BBB.","BIIBB","BIBcB","BBccB","BclcB",".BBB."],2:[".BBBB.","BIIBBB","BIIBcB","BBBccB","BBcclB","BcclcB",".BBBB."],0:["BBB","IBc","BcB"]}[s]; B_={1:[".BB.","BIBB","BBcB","BclB",".BB."],2:[".BBB.","BIBBB","BBBcB","BBclB","BcclB",".BBB."],0:["BB","Ic"]}[s]
+    s=max(2,s) if mad else min(3,s+1)
+    A_={0:["BBB","IBc","BcB"],2:[".BBBB.","BIIBBB","BIIBcB","BBBccB","BBcclB","BccllB",".BBBB."],3:[".BBBBB.","BBBBBBB","BIIBBcB","BIIBccB","BBBcclB","BccclIB","BcclllB",".BBBBB."]}[s]; B_={0:["BB","Ic"],2:[".BBB.","BIBBB","BIBcB","BBccB","BcclB",".BBB."],3:[".BBBB.","BBBBBB","BIIBcB","BIIccB","BBcclB","BcclIB","BcllB.",".BBB.."]}[s]
     if mad: A_=[r if i else r.replace('.','B',1)[:1]+'BBB'+r[4:] for i,r in enumerate(A_)]; A_[0]='B'*(len(A_[1])-2)+'..'; A_[1]='B'*len(A_[1]); B_=B_[:]; B_[0]='..'+'B'*(len(B_[1])-2); B_[1]='B'*len(B_[1])
     m.stamp(p,A_,e); m.stamp(q,B_,e)
 def bearmats(m):

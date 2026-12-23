@@ -16,7 +16,7 @@ def whead(m,g,p,rot,s=1.,op=0,eye='gh',ears=1,mat='mi',big_=0):
         if op: [m.crystal('wh',f'{g}B{z}{x}',f(x,-7.4-op*(x/20.),z*2.4),f(x,-3.6-op*(x/20.),z*2.7),1.15*s,5,.85) for x in(16.4,12.6)]
         if ears: m.cap(mat,g,f(-5,7,z*7),f(-15,24,z*12.4),6*s,1.1*s,3*s); m.blade('dp',f'{g}e{z}',f(-2.4,8.6,z*7.6),f(-12.6,22.4,z*12.6),3.6*s,1*s,side=(0,0,1))
         for i,(a,b) in enumerate(((-3,-5),(2,0),(7,5))): m.blade(mat,g,f(-3,-3+a,z*9),f(-16,-7+b*1.5,z*(16+i)),3.8*s,2.4*s,side=(0,1,0),k=1.5)
-        m.ell(eye,f'{g}y{z}',f(8.6,3.2,z*7.8),(3.7*s,2*s,2.2*s),(0,0,-22),0); m.cap('dp',g,f(4.6,6.6,z*8),f(12.6,4,z*6.4),1.9*s,1.3*s,1*s)
+        m.ell(eye,f'{g}y{z}',f(8.6,3.2,z*7.8),(4.5*s,2.9*s,2.6*s),(0,0,-22),0); m.cap('dp',g,f(4.6,6.6,z*8),f(12.6,4,z*6.4),1.9*s,1.3*s,1*s)
     m.ell('no',g+'n',f(25,-1.4,0),(2.8*s,2.2*s,2.8*s),None,0); m.home()
 def crescent(m,mat,g,c,R,w,a0,a1,d=-30,n=26): m.chain(mat,g,[scr(c,R*math.cos(t),R*math.sin(t),d) for t in np.linspace(a0,a1,n)],[max(.5,w*math.sin(math.pi*i/(n-1))) for i in range(n)],0)
 def soul(m,g,p,s=1,mat='gh'): p=A(*p); m.ell(mat,g,tuple(p),(3.4*s,3.6*s,3.4*s),None,1); m.chain(mat,g,[tuple(p+A(0,2*s,0)),tuple(p+A(*sdir(2.4*s,6*s))),tuple(p+A(*sdir(.6*s,10.5*s)))],[2.4*s,1.4*s,.4],1.5)

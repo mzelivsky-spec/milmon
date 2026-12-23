@@ -104,7 +104,7 @@ def vor(P,s=0):
                 J=I+np.array((a,b,c)); h=[_h(J[:,0],J[:,1],J[:,2],s+q) for q in(1,2,3)]; q=np.stack([J[:,i]+.15+.7*h[i] for i in range(3)],1)-P; d=np.sqrt((q*q).sum(1)); n=d<d1; d2=np.where(n,d1,np.minimum(d2,d)); c1=np.where(n,h[0],c1); d1=np.where(n,d,d1)
     return d1,d2,c1
 def detail(m,mat,dep,sh,nr,R,U,F,ox,oy,k,Lw):
-    z=mat>=0; n=nr[z]; f=np.clip(1-np.abs(n@F),0,1); b=np.clip(-(n@Lw),0,1); sh[z]+=(getattr(m,'rim',.42)*np.clip((f-.45)/.55,0,1)**1.5*np.clip(b*1.6,0,1)).astype(np.float32)
+    z=mat>=0; n=nr[z]; f=np.clip(1-np.abs(n[:,2]),0,1); b=np.clip(n[:,0]*.80-n[:,1]*.10,0,1); sh[z]+=(getattr(m,'rim',.42)*.62*np.clip((f-.52)/.48,0,1)**1.6*np.clip(b*1.5,0,1)).astype(np.float32); base=sh.copy()
     for nme in m.names:
         q=m.mats[nme]; pt=q.get('pat')
         if not pt: continue
@@ -137,21 +137,26 @@ def detail(m,mat,dep,sh,nr,R,U,F,ox,oy,k,Lw):
             elif kd=='star':
                 C=np.floor(P/f).astype(np.int64); h=_h(C[:,0],C[:,1],C[:,2],11); q3=(C+.5)*f-P; cr=(h>.72)&(np.sqrt((q3*q3).sum(1))<a); sw=(cr,tgt)
             elif kd=='mot': v=noise3(P/f,9); d+=a*np.where(v>.62,1,np.where(v<.36,-1,0))
-        sh[ys,xs]+=d.astype(np.float32)
+        q0=base[ys,xs]; w=.48+.52*np.exp(-((q0-.40)/.20)**2); sh[ys,xs]+=(d*w).astype(np.float32)
         if sw is not None:
             cr,tg=sw; z=cr; mat[ys[z],xs[z]]=m.mats[tg]['i']
-RIM=[0]
+RIM=[0]; TK=[.90,.0]
 def pix(m,view,mat,grp,prm,dep,sh,nr,SS,W,H,cam,lines,tiny=False):
     B=lambda a:a.reshape(H,SS,W,SS,-1).transpose(0,2,1,3,4).reshape(H,W,SS*SS,-1)
     M,Gp,Dp,Sh,Nr=B(mat)[...,0],B(grp)[...,0],B(dep)[...,0],B(sh)[...,0],B(nr)
     cov=(M>=0).mean(2); a=cov>=.5; nm=len(m.names); wt=np.array([m.mats[n].get('w',1.) for n in m.names])
     cnt=np.stack([(M==i).sum(2)*wt[i] for i in range(nm)],2); mm=cnt.argmax(2); sel=M==mm[...,None]; c=np.maximum(sel.sum(2),1)
     s=(Sh*sel).sum(2)/c; d=np.where(sel,Dp,0).sum(2)/c; n=(Nr*sel[...,None]).sum(2)/c[...,None]
+    for _ in range(2):
+        acc=s*2.0; ww=np.full((H,W),2.0)
+        for j,i,wg in((1,0,1),(-1,0,1),(0,1,1),(0,-1,1),(1,1,.6),(1,-1,.6),(-1,1,.6),(-1,-1,.6)):
+            s2=np.roll(s,(j,i),(0,1)); ok=np.roll(a,(j,i),(0,1))&a&(np.roll(mm,(j,i),(0,1))==mm)&(np.abs(np.roll(d,(j,i),(0,1))-d)<3.2); e=wg*ok*np.exp(-((s2-s)/.13)**2); acc+=s2*e; ww+=e
+        s=acc/ww
     g=np.zeros((H,W),int)
     for y,x in zip(*np.where(a)): g[y,x]=np.bincount(Gp[y,x][sel[y,x]]).argmax()
     tone=np.zeros((H,W),int)
     for i,nme in enumerate(m.names):
-        q=m.mats[nme]; T=q.get('t',(.17,.30,.45,.62,.80)); z=a&(mm==i); t=np.digitize(s+q.get('b',0),T)+1
+        q=m.mats[nme]; T=q.get('t',(.17,.30,.45,.62,.80)); T=tuple(v*TK[0]+TK[1] for v in T); z=a&(mm==i); t=np.digitize(s+q.get('b',0),T)+1
         if q.get('gloss'): hv=N(np.array([-.52,.74,1.5])); t=np.where((n@hv)/np.maximum(np.linalg.norm(n,axis=2),1e-6)>q['gloss'],6,t)
         t=np.clip(t,1,6); tone[z]=t[z]
     # osamělé tóny pryč
