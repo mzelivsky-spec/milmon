@@ -4,7 +4,7 @@ import sys,json,numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 from scipy.cluster.vq import kmeans2
-CW,CH,NW,NH,NC,NR0,NR=232,136,236,140,10,10,16; N=155
+CW,CH,NW,NH,NC,NR0,NR=232,136,236,140,10,10,17; N=168
 X4=np.array([[0,1,0],[1,1,1],[0,1,0]],bool); X8=np.ones((3,3),bool)
 def lab(c):
     c=np.asarray(c,float)/255; c=np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4); M=np.array([[.4122214708,.5363325363,.0514459929],[.2119034982,.6806995451,.1073969566],[.0883024619,.2817188376,.6299787005]]); q=np.cbrt(c@M.T)

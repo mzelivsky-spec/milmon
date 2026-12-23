@@ -12,6 +12,6 @@ for k,a in al.items(): r[k]=dict(r[a],img=a)
 J=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':'))
 s=open('game/meta.js').read() if False else ''
 old=open('game_v13/meta.js').read(); i=old.index('const MC='); META=old[i:old.index(';\nconst WORLD=')]
-j=META.index('"mons":')+7; tx=META[j:]; lead=len(tx)-len(tx.lstrip()); mm,e0=json.JSONDecoder().raw_decode(tx.lstrip()); assert len(mm)==81; MONS=json.load(open('src/mons_meta.json')); assert len(MONS)==155; META=META[:j]+J(MONS)+tx[lead+e0:]
+j=META.index('"mons":')+7; tx=META[j:]; lead=len(tx)-len(tx.lstrip()); mm,e0=json.JSONDecoder().raw_decode(tx.lstrip()); assert len(mm)==81; MONS=json.load(open('src/mons_meta.json')); assert len(MONS)==168; META=META[:j]+J(MONS)+tx[lead+e0:]
 assert 'MR=9' in META; META=META.replace('MR=9','MR=0')
 open('game/meta.js','w').write(META+',\nATLAS='+J(w2['atlas'])+',ROWH='+str(w2['rowh'])+',\nWORLDS={world:'+J(w0)+',\nw1:'+J(A)+',\nw2:'+J(B)+',\nw3:'+J(D3)+'},\nDECO='+open('src/deco.json').read()+',\nLATL='+open('src/lost.json').read()+',\nROOMS='+J(r)+';\n')

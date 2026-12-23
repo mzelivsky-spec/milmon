@@ -484,7 +484,7 @@ B6=dict(capybo=(9,d_capybo,1.18,dict(b=1.2)),plumfinch=(10,d_plumfinch,1.05,dict
 ALL={}; ALL.update(B1); ALL.update(B2); ALL.update(B3); ALL.update(B4); ALL.update(B5); ALL.update(B6)
 for k_,b_ in dict(cuppin=1.25,teapotle=1.15,snaplet=1.25,snapvine=1.12,rollin=1.2,daggit=1.25,pagelet=1.2,tomelin=1.12,cratlet=1.25,toastik=1.2,gramolin=1.2,pantofel=1.25,pantoflon=1.2,truhlin=1.25,beamlet=1.2,balloonie=1.2,muffink=1.2,flurriball=1.2,sheetle=1.3,foldle=1.25).items(): ALL[k_]=(*ALL[k_][:3],dict(ALL[k_][3] if len(ALL[k_])>3 else {},b=b_))
 def go6(k,v):
-    q=ALL[k]; i,f,a=q[:3]; o=q[3] if len(q)>3 else {}; VW[:]=[v,o.get('yaw',36)]; storm.BACK[0]=v=='b'; mo=f(v) if o.get('vw') else f(True) if o.get('bk') and v=='b' else f(); r=render(mo,v,scale=a*(o.get('b',1) if v=='b' else 1),yaw=o.get('yaw',36),W=440,H=300,lines=1.8); return r
+    q=ALL[k]; i,f,a=q[:3]; o=q[3] if len(q)>3 else {}; yw=o.get('yb',o.get('yaw',36)) if v=='b' else o.get('yaw',36); VW[:]=[v,yw]; storm.BACK[0]=v=='b'; mo=f(v) if o.get('vw') else f(True) if o.get('bk') and v=='b' else f(); r=render(mo,v,scale=a*(o.get('b',1) if v=='b' else 1),yaw=yw,W=440,H=300,lines=1.8); return r
 def run6(argv,names=None,out='/home/claude/m3/t/det.png',cols=5):
     from multiprocessing import Pool; sv='save' in argv; ks=[k for k in argv if k in ALL] or names or list(ALL); vs='fb' if sv or 'back' in argv else 'f'
     with Pool(2) as p: r=p.starmap(go6,[(k,v) for k in ks for v in vs],chunksize=1)

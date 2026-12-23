@@ -6,7 +6,13 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
-- **Stínová a hvězdná podoba (4.3):** každý ze 155 Milmonů ji může mít, s živou aurou na mapě i v souboji a s vlastním nástupem. Nedají se koupit ani vylosovat, musí se vybojovat
+- **Filmové Záře (4.4):** poslední podoby mají místo obyčejného úderu krátký film ve 2D/3D s létající kamerou. 32 Milmonů má film i útok úplně vlastní. B ho zkrátí, v Nastavení jde omezit
+- **Titán ve dvou (4.4):** s kamarádem naživo (nebo s bratránkem, kterého hraje hra) proti jednomu obrovi. Tři váhy se stropem levelu: Obr do 30, Kolos do 60, Prastarý do 100, takže to nikdo za druhého neodtáhne. Společný úder SPOLU a za deset srdíček legenda Duorion
+- **Živá krajina (4.4):** odrazy ve vodě a na ledu, stopy ve sněhu a písku, louže a duha po dešti, měsíc v jezeře, světlušky, motýli, vír listí, polární záře a paprsky při východu slunce
+- **Všech patnáct starších bojišť překreslených** ve dvojnásobném rozlišení a rozhýbaných: vodopád, láva, bouře, diváci, noční obloha podle hodin (4.4)
+- **13 nových Milmonů (4.4):** duch s maskami, severní drak se šesti křídly, džin z vodnice, suši samuraj a suši obr, společná legenda
+- **Večer u vodnice a suši (4.4):** bratranci z desátého kolene, Cheb proti Plzni
+- **Stínová a hvězdná podoba (4.3):** každý Milmon ji může mít, s živou aurou na mapě i v souboji a s vlastním nástupem. Nedají se koupit ani vylosovat, musí se vybojovat
 - **Úplněk podle skutečného měsíce (4.3):** po setmění ožije v Kvítkově měsíční studánka a tvůj Milmon v ní může vyzvat vlastní stín
 - **Padající hvězdy (4.3):** v noci padají na mapu úlomky hvězd. Se sedmi pustí hvězdář Kosma tvého Milmona ke zkoušce: souhvězdí a Strážce hvězd. Víc jich padá při skutečných meteorických rojích a na Silvestra
 - **Šatník v Milmodexu, mlžná vlčí řada Fogling, Howlmist, Cerbermist a mýtická Eluni**, po které zatím vedou jen stopy ve tmě (4.3)
@@ -26,16 +32,16 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 - 8 měst a vesnic, 5 krajů, jeskyně, chrám, sopečný kráter a **6 arén** s vlastní hádankou i odznakem, 65 trenérů, zlý Tým Zatmění, titul šampiona a po něm velmistryně Zora
 - **Hra s kamarádem:** jeden založí místnost, druhý zadá čtyřpísmenný kód. Uvidíte se na mapě, můžete spolu bojovat a měnit si Milmony. Bez spojení jde vyzvat kamarádův tým přes kód týmu
-- **155 Milmonů**, 18 typů, legendy, které se ukážou jen v jedné sezóně
-- **Animace útoků** pro všech 18 typů, 176 útoků a **Záře**: nabije se během souboje a pustí jeden obrovský úder
+- **168 Milmonů**, 18 typů, legendy, které se ukážou jen v jedné sezóně
+- **Animace útoků** pro všech 18 typů, 231 útoků a **Záře**: nabije se během souboje a pustí jeden obrovský úder
 - **Události:** každý den něco jiného (hejna, zlatý den, padající hvězdy…) a svátky podle kalendáře. O Vánocích svítí v Kvítkově stromeček a v trávě běhá Snowmil
 - **Koloseum:** série soubojů za žetony a odměny
 - Den, noc a počasí podle skutečného času
 - **14 míčků**, každý s vlastním efektem, ukazatel šance a hod na přesnost: zmáčkni A, když se kruhy potkají
 - **Vlohy:** každý typ má vlastní schopnost. V souboji tlačítko TYPY ukáže, co na soupeře platí, celá tabulka je v nabídce
-- 94 předmětů: míčky, léky, toniky, vitamíny, 18 svitků s útoky, dárky, bobule a věci, které Milmon drží
+- 96 předmětů: míčky, léky, toniky, vitamíny, 18 svitků s útoky, dárky, bobule a věci, které Milmon drží
 - **Milmodex se zajímavostmi:** ke každému druhu vloha, slabiny, výška, váha a kde žije
-- **Třpytiví Milmoni** ve vzácném zbarvení, 49 trofejí, denní dárek a každý den nová třpytivá místa
+- **Třpytiví Milmoni** ve vzácném zbarvení, 53 trofejí, denní dárek a každý den nová třpytivá místa
 - **Šiba Shibble** se vyvíjí šutrem, každý sezónní kámen z ní udělá jinou podobu. Štěňata sedávají v Kvítkově u Sezónního kamene
 - **Taya, Kimi a jejich páníčci:** dvě řady po čtyřech podobách podle skutečných šib. Taya (Taya, Tayaluna, Tayastella, Tayanova) se směje i na kliku, Kimi (Kimi, Kimirage, Kimifreak, Kimigeddon) je zlatá, jen se občas vzteká. Vyvíjejí se na levelu 18, 36 a 50. V úvodu si vybereš, který pes je tvůj, a ten druhý zůstane u bratránka, tvého věčného soupeře. Psi se nevyměňují, rodina se nevyměňuje
 - **Humor na každém kroku:** úkol Pět pantoflí, zprávy od bratránka, psí kousky při chůzi a hlášky trenérů, které nikdo nečekal
@@ -67,7 +73,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 1. START → S kamarádem → Založit místnost. Ukáže se kód, pošli ho kamarádovi.
 2. Kamarád dá START → S kamarádem → Zadat kód.
-3. Až se na mapě potkáte, otoč se k němu a zmáčkni A: Souboj, Výměna, Zamávat nebo Psí dýchánek (když má každý jiného psa). Jde to i přes START.
+3. Až se na mapě potkáte, otoč se k němu a zmáčkni A: Souboj, Výměna, Zamávat, Psí dýchánek (když má každý jiného psa) nebo Titán ve dvou. Jde to i přes START.
 
 Oba potřebují internet a stejnou verzi hry. Telefony seznámí veřejný server PeerJS, herní data pak jdou přímo mezi nimi. Když se spojení nepovede, zkuste být oba na wi-fi, nebo použijte Můj kód týmu a Souboj přes kód.
 
@@ -86,6 +92,11 @@ Oba potřebují internet a stejnou verzi hry. Telefony seznámí veřejný serve
 - `mega.js` – Přenosomat, Polštář snů, Titán dne, Věž snů, vejce, randomizer, box, nastavení
 - `lost.js` – Říše ztracených věcí: postavy, texty, legendy a kde žijí noví Milmoni
 - `title4.js` – filmové intro, titulní obrazovka, pozice a režimy hry
+- `aura.js` – stínové a hvězdné podoby, úplněk, padající hvězdy
+- `krajina.js` – živá krajina na mapě a pohyb na bojištích
+- `kino.js`, `filmy.js` – malý 3D stroj a scény filmových Září
+- `dvojka.js` – Titán ve dvou: váhy, výpočet kola, bratránek řízený hrou, hlášky
+- `bratranci.js` – večer u vodnice a suši, průvodce a přivítání verze 4.4
 - `facts.js` – zajímavosti do Milmodexu
 - `audio.js` – hudba a zvuky
 - `sw.js`, `manifest.json` – appka a hraní bez internetu (generuje `src/mkpwa.py`, spustit po každé změně)

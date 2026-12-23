@@ -1,6 +1,6 @@
 'use strict';
 let WORLD=WORLDS.world;const VW=480,VH=320,T=28,Z=3;
-const cv0=document.getElementById('c'),g=cv0.getContext('2d',{alpha:false});
+const cv0=document.getElementById('c');let g=cv0.getContext('2d',{alpha:false});
 /* kreslí se rovnou ve vyšším rozlišení (KS bodů na jeden herní bod), aby bylo písmo i figurky ostré */
 let KS=3;function setRes(k){KS=k;cv0.width=VW*k;cv0.height=VH*k;g.setTransform(k,0,0,k,0,0);g.imageSmoothingEnabled=false;if(typeof WKC!='undefined')WKC.clear();}
 const RP=v=>Math.round(v*KS)/KS;

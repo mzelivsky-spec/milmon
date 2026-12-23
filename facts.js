@@ -82,4 +82,17 @@ const FACT=[
 'Když se lekne, rozplyne se. Čumáček mu zůstane viset ve vzduchu ještě pár vteřin.',
 'Měsíc na zádech si nepřinesl. Ten na něj čeká.',
 'Každá hlava má vlastní jméno. Prozradí je jen tomu, koho pustí za bránu.',
-'Kdo o ní jednou snil, ten se směje ze spaní. A nikdy neví čemu.'];
+'Kdo o ní jednou snil, ten se směje ze spaní. A nikdy neví čemu.',
+'Neumí lhát. Jen si občas splete, která tvář je dneska na řadě.',
+'Líčit se nemusí, ale stejně mu to trvá hodinu.',
+'Kdo mu zatleská ve správnou chvíli, dostane přídavek. Kdo ve špatnou, dostane roli.',
+'Když je mu zima, svítí mu křídla. Zima je mu pořád.',
+'Zlaté kroužky na nohou má od Vikingů. Vrátit jim je nechce.',
+'Pod každým křídlem je jiná barva záře. Šestou vidí jen děti.',
+'Uvnitř má pořád čtyři sta mililitrů dobré nálady.',
+'Fouká kroužky tak velké, že jimi proletí i Plumfinch.',
+'Smí mu to foukat jen tomu, kdo přinesl i nějaké suši.',
+'Zrníček rýže má přesně tři sta padesát. Přepočítával je dvakrát.',
+'Přilbu si zdobí plátkem citronu. Prý je to proti upírům. A rýmě.',
+'Prkénko pod nohama je z jeho první vyhrané bitvy. Taky byla s večeří.',
+'Neposlouchá trenéra. Poslouchá dva. Nejradši ty, co se u toho hádají.'];
