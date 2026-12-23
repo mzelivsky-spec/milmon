@@ -36,13 +36,13 @@ def clean(q,m,thr=.055):
 def grow(o):
     """původní buňka → větší buňka"""
     r=np.zeros((NH,NW,4),np.uint8); r[3:3+CH,2:2+CW]=o; return r
-def work(o,back):
+def work(o,back,det=0):
     o=grow(o); m=o[...,3]>127; L=lab(o[...,:3]); lb,n=ndi.label(m,X8); sz=ndi.sum(m,lb,range(1,n+1)) if n else []; tiny=np.isin(lb,[i+1 for i,s in enumerate(sz) if s<14]); e=edge(m)
     if back: e[2+CH,:]=False; e[2+CH,:]|=m[2+CH,:]&~(np.roll(m,1,1)&np.roll(m,-1,1))[2+CH,:]
-    dark=L[...,0]<.40; body=m&~e; q=tone(L,m); q=np.where(body[...,None],clean(q,body),q)
+    dark=L[...,0]<.40; body=m&~e; q=tone(L,m); q=q if det else np.where(body[...,None],clean(q,body),q)
     core=m&~(e&dark); nb,ok=nearmean(q,core,m,2); nb=np.where(ok[...,None],nb,q); r=q.copy(); z=e&dark&~tiny; r[z]=ink(nb)[z]
     # světlé okraje dostanou obrys zvenku
-    lite=e&~dark&~tiny; g=ndi.binary_dilation(lite,X4)&~m
+    lite=e&~dark&~tiny; lite&=~(det&(L[...,0]<.80)&(np.hypot(L[...,1],L[...,2])>.085)); g=ndi.binary_dilation(lite,X4)&~m
     if back: g[3+CH:]=False
     nb,ok=nearmean(q,lite,m,1); r[g]=ink(nb)[g]; mm=m|g
     # díra 1px mezi dvěma obrysy se zalije
@@ -68,15 +68,24 @@ if __name__=='__main__':
     A=np.array(Image.open('src/mons_raw.png').convert('RGBA')); cell=lambda k,b:A[(k//NC+b*NR0)*CH:(k//NC+b*NR0+1)*CH,k%NC*CW:k%NC*CW+CW]
     try: over=dict(np.load('src/over.npz'))
     except FileNotFoundError: over={}
-    cs={(k,b):work(over[f'{k}_{b}'] if f'{k}_{b}' in over else cell(k,b),b) for k in range(N) for b in(0,1)}
+    DET=lambda k:f'{k}_0' in over
+    cs={(k,b):work(over[f'{k}_{b}'] if f'{k}_{b}' in over else cell(k,b),b,DET(k)) for k in range(N) for b in(0,1)}
     import os
     if os.path.exists('src/pal3.npz'): PA,PO=(np.load('src/pal3.npz')[q] for q in('PA','PO'))
     else: PA,PO=master([cs[k,0] for k in range(N)])
+    # propracovaní Milmoni mají k základní paletě ještě 70 vlastních odstínů
+    if os.path.exists('src/pal42.npz'): P2=np.load('src/pal42.npz')['P2']
+    else:
+        S=np.array([1,2.2,2.2]); R=[]
+        for k in range(N):
+            if DET(k): r,m,e=cs[k,0]; v=r[m]; v=v[np.random.RandomState(k).choice(len(v),900)]; d=(((v[:,None]-PA[None])*S)**2).sum(2).min(1); R.append(v[d>.0012])
+        R=np.concatenate(R); print('zbytek',len(R)); P2=kmeans2(R*S,70,iter=40,minit='++',seed=5)[0]/S; np.savez('src/pal42.npz',P2=P2)
+    PD,PE=np.concatenate([PA,P2]),np.concatenate([PO,P2])
     B=np.zeros((NH*NR*2,NW*NC,4),np.uint8); meta=[]; nk=[]
     for k in range(N):
         t=[]
         for b in(0,1):
-            o,c=quant(*cs[k,b],PA,PO); nk.append(c); y,x=(k//NC+b*NR)*NH,k%NC*NW; B[y:y+NH,x:x+NW]=o; ys,xs=np.where(o[...,3]>0); t+=[int(xs.max()-xs.min()+1),int(NH-ys.min())]
+            o,c=quant(*cs[k,b],PD,PE,40) if DET(k) else quant(*cs[k,b],PA,PO); nk.append(c); y,x=(k//NC+b*NR)*NH,k%NC*NW; B[y:y+NH,x:x+NW]=o; ys,xs=np.where(o[...,3]>0); t+=[int(xs.max()-xs.min()+1),int(NH-ys.min())]
         meta.append(t)
     Image.fromarray(B[:NH*NR]).save('game/assets/mons.png'); Image.fromarray(B[NH*NR:]).save('game/assets/monsb.png'); np.savez('src/pal3.npz',PA=PA,PO=PO); json.dump(meta,open('src/mons_meta.json','w')); print('barev',len(np.unique(B[B[...,3]>0][:,:3],axis=0)),'na druh',np.mean(nk),max(nk))
     raise SystemExit   # ikony od verze 4.0 kreslí hra sama z plné grafiky

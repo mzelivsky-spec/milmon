@@ -86,7 +86,61 @@ def render(m,view='f',yaw=36,pitch=13,scale=1.0,SS=5,W=230,H=190,light=(-.52,.74
     # měřítko: kamera se škáluje přes SS (jednotka = 1/scale px)
     cam=np.array([*R,*U,*F],np.float32); lt=np.array(Lw,np.float32)
     lib.render(arr,len(m.ps),W,H,SS,ctypes.c_float(-W/2/scale),ctypes.c_float(H*.80/scale),ctypes.c_float(scale),f(cam),f(lt),f(mat),f(grp),f(prm),f(dep),f(sh),f(nr))
+    detail(m,mat,dep,sh,nr,R,U,F,-W/2/scale,H*.80/scale,scale*SS,L[0]*R+L[1]*U+L[2]*F)
     return pix(m,view,mat,grp,prm,dep,sh,nr,SS,W,H,(R*scale,U*scale,F),lines/scale,tiny)
+# ---------- povrch: srst, šupiny, skála s prasklinami, dřevo, plech, látka, žíly, hvězdy
+def _h(i,j,k,s=0): n=(i*374761393+j*668265263+k*2147483647+s*1274126177)&0xffffffff; n=((n^(n>>13))*1274126177)&0xffffffff; return ((n^(n>>16))&0xffff)/65535.
+def noise3(P,s=0):
+    I=np.floor(P).astype(np.int64); f=P-I; f=f*f*(3-2*f); o=0
+    for a in(0,1):
+        for b in(0,1):
+            for c in(0,1): o=o+_h(I[:,0]+a,I[:,1]+b,I[:,2]+c,s)*(f[:,0] if a else 1-f[:,0])*(f[:,1] if b else 1-f[:,1])*(f[:,2] if c else 1-f[:,2])
+    return o
+def vor(P,s=0):
+    I=np.floor(P).astype(np.int64); d1=np.full(len(P),9.); d2=np.full(len(P),9.); c1=np.zeros(len(P))
+    for a in(-1,0,1):
+        for b in(-1,0,1):
+            for c in(-1,0,1):
+                J=I+np.array((a,b,c)); h=[_h(J[:,0],J[:,1],J[:,2],s+q) for q in(1,2,3)]; q=np.stack([J[:,i]+.15+.7*h[i] for i in range(3)],1)-P; d=np.sqrt((q*q).sum(1)); n=d<d1; d2=np.where(n,d1,np.minimum(d2,d)); c1=np.where(n,h[0],c1); d1=np.where(n,d,d1)
+    return d1,d2,c1
+def detail(m,mat,dep,sh,nr,R,U,F,ox,oy,k,Lw):
+    z=mat>=0; n=nr[z]; f=np.clip(1-np.abs(n@F),0,1); b=np.clip(-(n@Lw),0,1); sh[z]+=(getattr(m,'rim',.42)*np.clip((f-.45)/.55,0,1)**1.5*np.clip(b*1.6,0,1)).astype(np.float32)
+    for nme in m.names:
+        q=m.mats[nme]; pt=q.get('pat')
+        if not pt: continue
+        ys,xs=np.where(mat==q['i'])
+        if not len(ys): continue
+        P=(R[None]*((xs+.5)/k+ox)[:,None]+U[None]*(oy-(ys+.5)/k)[:,None]+F[None]*dep[ys,xs][:,None]).astype(float); n=nr[ys,xs]; d=np.zeros(len(ys)); sw=None
+        for t in (pt if isinstance(pt,list) else [pt]):
+            kd,f,a=t[:3]; tgt=t[3] if len(t)>3 else None; w=t[4] if len(t)>4 else None
+            if kd=='fur':
+                D=N(w if w is not None else (-.45,-1,.15)); Q=P-np.outer(P@D,D)*.80; v=noise3(Q/f,1)*.7+noise3(Q/f*2.1+7,2)*.3; d+=a*2*np.clip((v-.5)*1.7,-.6,.6)
+            elif kd=='scale':
+                b=P[:,1]/f; r=np.floor(b); u=(P[:,0]*.75+P[:,2]*.95)/(f*1.25)+.5*(r%2); u=u-np.floor(u)-.5; v=b-r; e=np.sqrt((u*2)**2*.9+(1-v)**2*1.1); d+=np.where(e>1.0,-a,a*.35*(1-e))
+            elif kd=='rock':
+                d1,d2,c=vor(P/f,5); d+=(c-.5)*a; cr=(d2-d1)<(w or .10); 
+                if tgt: sw=(cr,tgt) if sw is None else sw
+                else: d[cr]-=a*1.1
+            elif kd=='wood':
+                v=P[:,0]*.35+P[:,2]*.35+noise3(P/(f*4),3)*f*3.4; d+=np.where((v/f-np.floor(v/f))<.30,-a,a*.2)
+            elif kd=='wood2':
+                v=P[:,1]+noise3(P/(f*4),3)*f*2; d+=np.where((v/f-np.floor(v/f))<.28,-a,a*.2)
+            elif kd=='plate':
+                u=(P[:,0]*.8+P[:,2]*.8)/f; v=P[:,1]/f+.5*(np.floor(u)%2); g=np.minimum(np.abs(u-np.round(u)),np.abs(v-np.round(v)))*f; d+=np.where(g<.55,-a,0)
+            elif kd=='cloth':
+                th=np.arctan2(P[:,2],P[:,0]+(w or 0)); v=np.sin(th*f+noise3(P/14,4)*4.4+P[:,1]*.02); d+=a*np.where(v<-.35,-1,np.where(v>.55,.55,0))
+            elif kd=='vein':
+                v=np.abs(noise3(P/f,6)-.5); cr=v<(w or .035); sw=(cr,tgt) if tgt else sw
+                if not tgt: d[cr]-=a
+            elif kd=='stripe':
+                v=np.sin(P@N(w if w is not None else (1,.25,0))/f*6.283+noise3(P/(f*1.6),8)*4.5); cr=v>(a or .45); sw=(cr,tgt)
+            elif kd=='star':
+                C=np.floor(P/f).astype(np.int64); h=_h(C[:,0],C[:,1],C[:,2],11); q3=(C+.5)*f-P; cr=(h>.72)&(np.sqrt((q3*q3).sum(1))<a); sw=(cr,tgt)
+            elif kd=='mot': v=noise3(P/f,9); d+=a*np.where(v>.62,1,np.where(v<.36,-1,0))
+        sh[ys,xs]+=d.astype(np.float32)
+        if sw is not None:
+            cr,tg=sw; z=cr; mat[ys[z],xs[z]]=m.mats[tg]['i']
+RIM=[0]
 def pix(m,view,mat,grp,prm,dep,sh,nr,SS,W,H,cam,lines,tiny=False):
     B=lambda a:a.reshape(H,SS,W,SS,-1).transpose(0,2,1,3,4).reshape(H,W,SS*SS,-1)
     M,Gp,Dp,Sh,Nr=B(mat)[...,0],B(grp)[...,0],B(dep)[...,0],B(sh)[...,0],B(nr)

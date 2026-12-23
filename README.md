@@ -6,6 +6,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
+- **Propracovaní Milmoni (4.2):** 78 druhů dostalo srst, šupiny, dřevo, praskliny s lávou, ozdoby a záře, zepředu i zezadu. Volcadrake a Magmatitan jsou úplně nově
 - **Doktor Lepič a jeho Přenosomat:** přenese typ, vlohu nebo útok z jednoho Milmona na druhého. Oba zůstanou a vypadají pořád stejně
 - **151 Milmonů:** 43 nových, hlavně věci a divnosti (hrnek, toustovač, kostka, pantofle, zeměkoule se sněhem, truhla) a šest nových legend včetně úplně prvního Milmona
 - **Říše ztracených věcí:** nový kraj za skříní. Deka z ponožek, kuchyně, knihovna, herna, čtyři strážci a král Šuplík
