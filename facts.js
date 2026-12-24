@@ -166,4 +166,13 @@ const FACT=[
 'Lucernu nosí, aby lidi viděli, že jde. Prý je to slušnost.',
 'Dýně kolem něj zpívají ve sboru. Repertoár má jednu písničku.',
 'Uši používá jako kormidlo. V zatáčkách je slyšet, jak pískají.',
-'Zlaté vejce pod ní je teplé. A občas se samo pootočí.'];
+'Zlaté vejce pod ní je teplé. A občas se samo pootočí.',
+'Lucernu mu rozsvítila babička. Prý ať doma nezapomene zhasnout.',
+'Svatozář si čistí každou neděli. Kosu jen o prázdninách.',
+'Pořadová čísla rozdává sám. Číslo třináct prý nikdo nechce.',
+'Uši slyší i květinu, která si jen myslí, že roste.',
+'Karty má z listí. Na podzim proto vždycky vyhraje.',
+'Kdo mu zatleská, tomu zmizí peněženka. Vrátí ji i s vizitkou.',
+'Když kýchne, v celé ulici blikne světlo. A pak se všichni omluví.',
+'Zápasil i se zvonkem u dveří. Prohrál na body.',
+'Za měsíc spotřebuje čtyři deodoranty. Každý na jinou ruku.'];

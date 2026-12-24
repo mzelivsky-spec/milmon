@@ -8,6 +8,9 @@ const MV={
  ledkopi:['Ledové kopí','I',80,95,12,'p',{crit:1}],koulovka:['Koulovačka','I',60,100,18,'p',{foe:'spd',by:-1,ch:.3}],kalamita:['Sněhová kalamita','I',120,85,5,'s',{st:'frz',ch:.15}],
  lumparna:['Sladkost, nebo lumpárna','S',65,100,16,'s',{foe:'def',by:-1,ch:.4}],kosa:['Ohnivá kosa','S',85,95,12,'p',{st:'brn',ch:.25}],sklizen:['Půlnoční sklizeň','S',120,85,5,'s',{st:'brn',ch:.3}],
  pomlazka:['Šleh pomlázkou','N',65,100,18,'p',{crit:1}],kvetkopi:['Kvetoucí kopí','H',85,95,12,'p',{heal:.25}],zlatvej:['Zlaté vejce','H',120,85,5,'s',{foe:'atk',by:-1,ch:.3}],
+ lucduse:['Lucerna duší','S',65,100,16,'s',{heal:.2}],zendusi:['Žeň duší','S',85,95,12,'p',{crit:1}],kridsoum:['Křídla soumraku','S',120,85,5,'s',{foe:'mag',by:-1,ch:.3}],
+ klamlist:['Klamný list','L',65,100,16,'s',{foe:'atk',by:-1,ch:.4}],karttrik:['Karetní trik','M',85,95,12,'s',{foe:'def',by:-1,ch:.25}],velkailu:['Velká iluze','M',120,85,5,'s',{st:'slp',ch:.2}],
+ jiskrhak:['Jiskrový hák','E',65,100,16,'p',{st:'par',ch:.2}],dvojdir:['Dvojitý direkt','C',85,95,12,'p',{crit:1}],ctyrnar:['Čtyřruký nářez','E',120,85,5,'p',{foe:'def',by:-1,ch:.3}],
  nalev:['Kyselý nálev','P',50,100,20,'s',{foe:'def',by:-1,ch:.3}],cibulka:['Nakrájená cibule','P',65,100,16,'s',{foe:'atk',by:-1,ch:.3}],utopenec:['Letící utopenec','P',80,95,12,'p',{st:'brn',ch:.2}],feferdech:['Feferonkový dech','F',90,95,10,'s',{st:'brn',ch:.3}],poslrun:['Poslední runda','P',120,85,5,'s',{st:'slp',ch:.2}],
  lopata:['Lopatou do pece','F',55,100,20,'p',{foe:'def',by:-1,ch:.2}],kopyto:['Čertí kopyto','N',70,100,15,'p',{crit:1}],bochnik:['Žhavý bochník','F',80,95,12,'p',{st:'brn',ch:.25}],certipec:['Čertí pec','F',120,85,5,'p',{st:'brn',ch:.3}],
  duchkolo:['Přízračné kolo','S',55,100,18,'p',{foe:'def',by:-1,ch:.2}],kovadlo:['Rána na kovadlině','K',85,95,10,'p',{st:'brn',ch:.2}],kovarna:['Poslední kovárna','K',130,90,5,'p',{god:2}],skloprach:['Skleněné střepy','W',60,100,18,'s',{crit:1}],duhasklo:['Duha přes sklo','O',85,95,10,'s',{foe:'atk',by:-1,ch:.3}],sklomor:['Skleněný příliv','W',130,90,5,'s',{god:2}],
@@ -72,7 +75,8 @@ const LS={hospoda:'naraz nalev 6osvih 11cibulka 16jiskra 22utopenec 28zotav 34ky
  shiba:'naraz stek 5rychly 10preclik 15zoomies 20kousnuti 25kost 30rev 38drtiv',shjaro:'naraz stek 5trn 10zablesk 15zoomies 20list 26sakura 31kost 36svato 42kvet',shleto:'naraz stek 5jiskra 10pest 15zoomies 20kolo 26slunkolo 31kop 36uder 42plamen',shpodzim:'naraz stek 5blato 10ozubi 15pancir 20ocel 26amonit 31kost 36zemetres 42rev',shzima:'naraz stek 5ledh 10hvezda 15zoomies 20mlhov 26polar 31kost 36vanice 42rev',
  taya:'naraz stek 5hvezda 9zablesk 14zoomies 19srpek 24prani 30mlhov 36galaxie 42svato 46nebesa 50brana',kimi:'naraz vrceni 5jiskra 9kousnuti 14zoomies 19kolo 24zar 30rafani 36runahn 42temna 46plamen 50zkaza',
  bear:'naraz vrceni 5pest 9skrab 13rychly 18smrst 24kop 30ozubi 36medpest 42ocel 46uder 52perlik',moth:'naraz hedvabi 6hryz 12pancir 16mysl 22muriprach 30snovlna 36motvir 42psych 48oko 54hvezda',drake:'naraz vrceni 6jiskradr 11jiskra 16kousnuti 24drak 30ohntan 36spar 44plamen 50drbou 56vyhen',cact:'naraz vrceni 5trn 10pest 15jehlici 20rust 26objeti 32kop 38slunpap 44uder 50zotav',
- snow:'naraz osvih 5snehkoule 11zablesk 17koulovka 22zrcadlo 27ledkopi 33hojzar 38vanice 44svato 52kalamita',pump:'skrab vrceni 5jiskra 11drap 17posmech 22lumparna 27kolo 33temna 38kosa 44zar 52sklizen',bunny:'naraz osvih 5rychly 11zablesk 17pomlazka 22zoomies 27prekvap 33hojzar 38kvetkopi 44svato 52zlatvej'};
+ snow:'naraz osvih 5snehkoule 11zablesk 17koulovka 22zrcadlo 27ledkopi 33hojzar 38vanice 44svato 52kalamita',pump:'skrab vrceni 5jiskra 11drap 17posmech 22lumparna 27kolo 33temna 38kosa 44zar 52sklizen',bunny:'naraz osvih 5rychly 11zablesk 17pomlazka 22zoomies 27prekvap 33hojzar 38kvetkopi 44svato 52zlatvej',
+ smrt:'drap vrceni 6hypno 11lucduse 17posmech 22hojzar 28zendusi 34temna 39nocmura 45svato 52kridsoum',iluze:'skrab pyl 6mysl 11list 17klamlist 22hypno 28karttrik 34psych 39kvet 45oko 52velkailu',rohov:'vyboj vrceni 5pest 11jiskrhak 16rychly 21hrom 27dvojdir 33nabiti 38uder 44bleskoule 52ctyrnar'};
 for(const k in LS)LS[k]=LS[k].split(' ').map(q=>{const m=q.match(/^(\d*)(\w+)$/);return[+m[1]||1,m[2]];});
 // jméno, typy, [hp,atk,def,mag,spd], evoluce[level,id], xp, chytatelnost, sezóna, learnset, popis, kategorie
 const SPD=[
@@ -314,7 +318,16 @@ const SPD=[
  ['Jack-O-Ghoul','S','F',[80,88,78,106,82],[44,236],184,55,2,LS.pump,'Kosu si půjčil na plevel. Zatím ji nevrátil a na plevel se nikdo radši neptá.','Strašidelný'],
  ['Harvesthorn','S','F',[102,108,92,136,94],0,264,30,2,LS.pump,'O půlnoci obchází pole a počítá dýně. Když mu jedna chybí, vezme si místo ní první hlavu, která jde kolem.','Sklizňový'],
  ['Leporivort','N','H',[82,96,76,78,106],[44,238],184,55,0,LS.bunny,'Rytíř řádu Velikého pátku. Kopí má kvetoucí, zbroj ze skořápky a trénuje na čokoládových soupeřích.','Rytířský'],
- ['Ostarares','N','H',[108,110,98,108,108],0,264,30,0,LS.bunny,'Sedí na zlatém vejci a nikdo neví, co je uvnitř. Ona to ví, ale prozradí to až po koledě.','Jarní']];
+ ['Ostarares','N','H',[108,110,98,108,108],0,264,30,0,LS.bunny,'Sedí na zlatém vejci a nikdo neví, co je uvnitř. Ona to ví, ale prozradí to až po koledě.','Jarní'],
+ ['Mornie','S','H',[52,46,52,64,54],[22,240],66,130,3,LS.smrt,'Malý duch s velkou lucernou. Chodí si pro ztracené dušičky, a když žádnou nenajde, vezme aspoň ztracenou ponožku.','Lucernička'],
+ ['Reaperaph','S','H',[74,92,74,98,84],[44,241],184,55,3,LS.smrt,'Kosu má na trávu. Opravdu. Jen už mu to nikdo nevěří a trávu mezitím nechal zarůst.','Sběratel duší'],
+ ['Mortangel','S','H',[96,118,94,134,98],0,264,30,3,LS.smrt,'Půlka hlavy mu hoří a druhá se u toho nudí. Každého se nejdřív slušně zeptá, jestli má lísteček s číslem.','Anděl konce'],
+ ['Miralet','L','M',[50,46,50,64,66],[20,243],66,130,0,LS.iluze,'V tlapce nosí květinku, která není květinka. Co to je, neprozradí ani za piškot. Za dva možná.','Šibalský'],
+ ['Phantoma','L','M',[70,72,70,100,102],[42,244],182,55,0,LS.iluze,'Pod maskou z okvětních lístků má ještě jednu masku. Té druhé se bojí i on sám.','Kouzelnický'],
+ ['Illusior','L','M',[92,86,94,138,122],0,264,30,0,LS.iluze,'Jednou nechal zmizet celý les. Vrátil ho druhý den a o tři stromy víc. Čí jsou, to se dodnes neví.','Velký iluzionista'],
+ ['Voltpup','E','C',[50,62,46,48,66],[20,246],66,130,1,LS.rohov,'Štěně, které se nabilo o koberec a už nepřestalo. Boxuje se vším, co se hýbe, a pak se tomu omluví olíznutím.','Jiskřivý'],
+ ['Sparkblitz','E','C',[78,104,72,66,96],[42,247],182,55,1,LS.rohov,'Rukavice si nesundává ani na oběd. Polévku proto jí celkem dlouho a kousek od stolu.','Boxerský'],
+ ['Voltastrike','E','C',[108,144,104,86,92],0,264,30,1,LS.rohov,'Má čtyři ruce a cvičí je všechny, každý den. Na nohy se ho radši neptej.','Čtyřruký']];
 const SP=SPD.map((d,i)=>({id:i,n:d[0],t:d[2]?[d[1],d[2]]:[d[1]],b:{hp:d[3][0],atk:d[3][1],def:d[3][2],mag:d[3][3],spd:d[3][4]},ev:d[4]||null,xp:d[5],cr:d[6],s:d[7],ls:d[8],d:d[9],k:d[10],lg:d[11]||0}));
 const SPR=SP,SPN=SP.length;
 const ID={};SP.forEach(s=>ID[s.n]=s.id);

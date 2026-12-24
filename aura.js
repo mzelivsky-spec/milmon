@@ -18,7 +18,7 @@ const GL3=Array.from({length:256},(_,i)=>{const m=.5+.5*Math.sin(i/256*6.28319);
 const SF1=rgba32(72,240,196,255),SF2=rgba32(24,96,104,232),SF3=rgba32(16,10,34,222),SF4=rgba32(52,26,84,232),SG1=rgba32(22,14,44,206),SG2=rgba32(44,120,124,190);
 const SKS=new Map();
 function skinS(id,back,k){const key=id*4+(back?2:0)+(k-2);let S=SKS.get(key);if(S){SKS.delete(key);SKS.set(key,S);return S;}
- S={id,back,k,t:-99,h:META.mons[id][back?3:1],w:META.mons[id][back?2:0]};const c=document.createElement('canvas');c.width=CW;c.height=CH;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(back?IMG.monsb:IMG.mons,id%MC*CW,Math.floor(id/MC)*CH,CW,CH,0,0,CW,CH);S.bc=c;S.bx=x;
+ S={id,back,k,t:-99,h:META.mons[id][back?3:1],w:META.mons[id][back?2:0]};const c=document.createElement('canvas');c.width=CW;c.height=CH;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(...monA(id,back),CW,CH,0,0,CW,CH);S.bc=c;S.bx=x;
  try{S.bi=x.getImageData(0,0,CW,CH);}catch(e){return S;}
  const d=S.bi.data,b32=S.b32=new Uint32Array(d.buffer),N=CW*CH,M=new Uint8Array(N),L=new Float32Array(N),C=new Float32Array(N),H=new Float32Array(N),hs=new Uint32Array(512);let cnt=0,sx=0,sy=0;
  for(let i=0;i<N;i++)if(d[i*4+3]>127){M[i]=1;[L[i],C[i],H[i]]=lch3(d[i*4],d[i*4+1],d[i*4+2]);hs[Math.min(511,L[i]*511|0)]++;cnt++;sx+=i%CW;sy+=i/CW|0;}else b32[i]=0;
