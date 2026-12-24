@@ -74,7 +74,7 @@ async function gift(){if(!G.party.length){await say('Mia: Ahoj! Nejdřív si vyb
  let c=0;for(;;){show('Kterého si chceš prohlédnout?');const T=MIA[i],j=await choose(T.map(k=>({t:SP[k].n,r:G.got[k]?'máš':SP[k].lg?'Legenda':TYPES[SP[k].t[0]].n})).concat(['Rozmyslím si to']),{x:222,y:60,w:250,i:c});ui.msg=null;if(j<0||j==T.length){await say('Mia: Jasně, nikam nespěchají. Dva z nich právě spí a třetí to předstírá.');return;}
   c=j;const id=T[j];if(!await reveal(id,`Chceš si vzít Milmona ${SP[id].n}?`))continue;
   (G.f.mia=G.f.mia||{})[i]=1;const lv=clamp(lv3()-5,5,Math.max(5,(SP[id].ev?SP[id].ev[0]:60)-1)),m=mk(id,lv);AU.sfx('item');const vt=place(m);give('star',1);
-  await say(`Získal jsi Milmona ${SP[id].n} a k němu 1× Hvězdný bonbon!`);if(!vt)await say('Tým je plný, čeká na tebe v boxu v Léčebně.');await say('Mia: A ty zbylé dva jednou potkáš venku. Kde, to na tebe nepovím!');save();return;}}
+  await say(`Získal jsi Milmona ${SP[id].n} a k němu 1× Hvězdný bonbon!`);if(!vt)await say('Tým je plný, čeká na tebe v boxu v Milmoncentru.');await say('Mia: A ty zbylé dva jednou potkáš venku. Kde, to na tebe nepovím!');save();return;}}
 /* uvítání verze 5.5: kdo viděl 5.4, ví o Cragshellovi z geody */
 async function gift55(){const v=G.f.p54;G.f.p54=G.f.p55=1;AU.sfx('see');if(v)await say('Jasana: Cragshell už v geodě nebydlí, prý tam měl vysoký nájem. Místo ní si pořídil kamenné brnění. Sluší mu to!');else await say('Jasana: Konečně vím, kam Craglingové mizí! Na levelu 18 jim naroste kamenné brnění a říkají si Cragshell. Z něj je pak na levelu 36 Gemwyrm.');await say('Jasana: Celá rodina se nechala nově vyfotit. Žijí v Křišťálové jeskyni a na svahu sopky.');save();}
 /* uvítání verze 5.8: sváteční evoluce a střed kola */

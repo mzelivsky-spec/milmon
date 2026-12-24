@@ -97,7 +97,7 @@ async function throwBall(k){const it=ITEMS[k],f=B.foe,s=stats(f),fx=B.fx.foe,q=k
  if(!ok){AU.sfx('open');B.ball=null;fx.hide=false;await anim(280,t=>{fx.s=.08+.92*t;fx.w=1-t;fx.y=-60*(1-t);});fx.s=1;fx.w=0;fx.y=0;AU.cry(f.id);await say([VR('Ale ne! Vyskočil ven!','Vyskočil ven! Prý tam nebylo okno.'),VR('Škoda, už to skoro bylo!','Škoda! Už si tam i zul boty.'),VR('Ach! Zdálo se, že je chycený!','Ach! Tak blízko! Míček se stydí.')][n]);return false;}
  AU.sfx('click');for(let i=0;i<10;i++)part({x:FX0[0]+R()*50-25,y:FX0[1]-20-R()*30,vy:-.6,l:34,c:'#ffe060',star:1,s:7});await wait(500);AU.stop();AU.sfx('caught');await say(`Skvěle! ${nm(f)} je chycený!`);
  const nw=!G.got[f.id];got(f.id);N1('catch');if(f.sh){G.shi=G.shi||{};G.shi[f.id]=1;N1('shiny');}if(k=='leci'){f.hp=stats(f).hp;f.st=null;f.mv.forEach(q=>q.pp=MV[q.id].pp);await say(`Léčivý ball ho hned celého uzdravil.`);}if(k=='srdce'){f.bo=160;await say(`${nm(f)} se na tebe usmívá. Máte spolu 3 srdíčka!`);}if(nw)await say(`Údaje o ${nm(f)} přibyly do Milmodexu.`);
- if(G.party.length<6)G.party.push(f);else{G.box.push(f);await say(`Tým je plný. ${nm(f)} čeká v boxu v Léčebně.`);}return true;}
+ if(G.party.length<6)G.party.push(f);else{G.box.push(f);await say(`Tým je plný. ${nm(f)} čeká v boxu v Milmoncentru.`);}return true;}
 async function learn(m,k){if(m.mv.some(q=>q.id==k))return;if(m.mv.length<4){m.mv.push({id:k,pp:MV[k].pp});AU.sfx('item');await say(`${nm(m)} se naučil ${MV[k].n}!`);return;}
  await say(`${nm(m)} se chce naučit ${MV[k].n}, ale umí už čtyři útoky.`);show(`Který útok má zapomenout kvůli ${MV[k].n}?`);
  const i=await choose(m.mv.map(q=>({t:MV[q.id].n,r:MV[q.id].p||'–'})).concat([{t:MV[k].n+' neučit'}]),{x:210,y:60,w:260});if(i<0||i==4){await say(`${nm(m)} se ${MV[k].n} nenaučil.`);return;}
@@ -148,7 +148,7 @@ async function battle(foes,o){o=o||{};foes=foesIn(foes,o);if(G.map=='sen'||G.map
  else if(res=='lose'){await say('Nezbývá ti žádný Milmon, který by mohl bojovat…');await say(VR('Všechno se ti zatmělo před očima!','Všechno se ti zatmělo před očima! Velmi dramaticky, jako v seriálu.'));}
  await fadeTo(1,320);const ev=res=='lose'?[]:[...G.party];B=null;parts=[];mode=pm;ui.msg=null;
  if(res=='lose'&&o.safe)healAll();
- else if(res=='lose'){G.money-=Math.floor(G.money/10);healAll();const c=G.f.center?['center',6,5]:['world',10,51];if(G.f.center)G.f.back=G.f.cback||[9,16,'world'];else await needGround('world',G.season);G.map=c[0];G.x=c[1];G.y=c[2];G.dir=c[0]=='center'?1:0;fol=null;}
+ else if(res=='lose'){G.money-=Math.floor(G.money/10);healAll();const c=G.f.center?['center',12,5]:['world',10,51];if(G.f.center)G.f.back=G.f.cback||[9,16,'world'];else await needGround('world',G.season);G.map=c[0];G.x=c[1];G.y=c[2];G.dir=c[0]=='center'?1:0;fol=null;}
  else for(const m of ev)await evoCheck(m);
  AU.stop();mapMusic();await fadeTo(0,320);if(res=='lose'&&!o.safe)await say(G.map=='center'?'Sestra: Tvoji Milmoni už jsou v pořádku. Příště to vyjde!':VR('Máma: Odpočiň si, zlato. Tvoji Milmoni už jsou zase fit.','Máma: Odpočiň si, zlato. Donesli tě domů. Za nohu, ale opatrně.'));save();return res;}
 let WIPE=0;
