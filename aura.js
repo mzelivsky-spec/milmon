@@ -1,7 +1,7 @@
 'use strict';
 /* MILMON 4.3: stínová a hvězdná podoba (živá aura), Šatník, úplněk a souboj se stínem, padající hvězdy, stopy ve tmě */
 const SH=m=>m?(m.sk?m.sk+1:m.sh?1:0):0;            // 0 běžný, 1 třpytivý, 2 stínový, 3 hvězdný
-const AW=276,AH=192,AOX=20,AOY=44;                 // plátno aury; tvor (CW×CH) v něm leží na AOX, AOY
+const AW=276,AH=216,AOX=20,AOY=44;                 // plátno aury; tvor (CW×CH) v něm leží na AOX, AOY
 const rgba32=(r_,g_,b_,a)=>((a<<24)|(b_<<16)|(g_<<8)|r_)>>>0;
 /* šum, který se opakuje v obou směrech (0–255) */
 function perN(seed,h,w,sy,sx){const rn=rngOf('sum'+seed);let a=new Float32Array(h*w);for(let i=0;i<a.length;i++)a[i]=rn();const bl=(q,n,st,cn,cs,sg)=>{const R0=Math.ceil(sg*2.6),K=[];let s=0;for(let i=-R0;i<=R0;i++){const v=Math.exp(-i*i/(2*sg*sg));K.push(v);s+=v;}const o=new Float32Array(q.length);for(let c=0;c<cn;c++)for(let i=0;i<n;i++){let v=0;for(let k=-R0;k<=R0;k++)v+=K[k+R0]*q[c*cs+((i+k+n*4)%n)*st];o[c*cs+i*st]=v/s;}return o;};a=bl(a,w,1,h,w,sx);a=bl(a,h,w,w,1,sy);let lo=9,hi=-9;for(const v of a){if(v<lo)lo=v;if(v>hi)hi=v;}return Uint8Array.from(a,v=>(v-lo)/(hi-lo)*255);}
@@ -41,7 +41,7 @@ function skinS(id,back,k){const key=id*4+(back?2:0)+(k-2);let S=SKS.get(key);if(
  S.R=clamp(S.w/2+12,40,104);SKS.set(key,S);if(SKS.size>7)SKS.delete(SKS.keys().next().value);return S;}
 /* jeden krok animace (asi 12× za vteřinu) */
 function skinUp(S,force){if(!S.a32||(!force&&tick-S.t<(KS>2?5:7)&&tick>=S.t))return S;S.t=tick;const N=sumy(),t=tick/60,A=S.a32,b=S.b32;A.fill(0);
- if(S.k==2){const U=S.U,s1=t*22|0,s2=t*44|0,p=.5+.5*Math.sin(t*4.3);for(let y=1;y<AH;y++){const wv=clamp((AOY+130-y)/90,0,1)*(Math.sin(y/9+t*4.3)*2.2+Math.sin(y/5-t*6.5)*1.2),o=Math.round(wv),ra=((y+s1)&63)<<8,rb=((y+s2)&127)<<8,Y=y*AW;for(let X=4;X<AW-4;X++){const u=U[Y+X+o];if(u<=.03)continue;const F=u+((N.a[ra|(X&255)]*.55+N.b[rb|(X&255)]*.45)/255-.5)*1.25-.06;if(F>.30)A[Y+X]=F<.335?SF1:F<.40?SF2:F>.62&&F<.74?SF4:SF3;}}
+ if(S.k==2){const U=S.U,s1=t*22|0,s2=t*44|0,p=.5+.5*Math.sin(t*4.3);for(let y=1;y<AH;y++){const wv=clamp((AOY+CH-10-y)/90,0,1)*(Math.sin(y/9+t*4.3)*2.2+Math.sin(y/5-t*6.5)*1.2),o=Math.round(wv),ra=((y+s1)&63)<<8,rb=((y+s2)&127)<<8,Y=y*AW;for(let X=4;X<AW-4;X++){const u=U[Y+X+o];if(u<=.03)continue;const F=u+((N.a[ra|(X&255)]*.55+N.b[rb|(X&255)]*.45)/255-.5)*1.25-.06;if(F>.30)A[Y+X]=F<.335?SF1:F<.40?SF2:F>.62&&F<.74?SF4:SF3;}}
   const s3=t*46|0;for(let y=0;y<26;y++){const Y=(y+AH-26)*AW,rb=((y+40)&127)<<8;for(let X=2;X<AW-2;X++){const v=S.G[y*AW+X];if(v<.18)continue;const f=v+(N.b[rb|((X+s3)&255)]/255-.5)*.9;if(f>.62)A[Y+X]=f<.68?SG2:SG1;}}
   const fl=(tick%170)<8,k=1-.35*p,w=255*.35*p;for(let i=0;i<S.gi.length;i++)b[S.gi[i]]=rgba32(S.gc[i*3]*k+w,S.gc[i*3+1]*k+w,S.gc[i*3+2]*k+w,255);const ec=fl?rgba32(200,255,240,255):rgba32(28+20*p,150+58*p,128+48*p,255);for(const i of S.E)b[i]=ec;}
  else{const ph=(t*88|0)&255,pl=1+.18*Math.sin(t*2.2),d1=64*pl,d2=128*pl,d3=200*pl,q=[...GLB];for(let j=0;j<S.ri.length;j++){const d=S.rd[j];if(d>=d3)continue;const i=S.ri[j],a=(S.ra[j]+ph)&255;if(d<d1)A[i]=q[0][a];else if(d<d2)A[i]=q[1][a];else if(((i%AW)+(i/AW|0))&1)A[i]=q[2][a];}

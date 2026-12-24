@@ -6,6 +6,9 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
+- **Každé místo má svou partu (5.3):** 32 míst a na každém jen tři až pět druhů. Další Milmoni přibývají cestou a s odznaky. Když vejdeš na louku, vyjede cedule se siluetami těch, které ještě nemáš, a v nabídce START je stránka Kdo kde žije
+- **Mia už nerozdává všechno (5.3):** za začátek a za každý odznak si vybereš jednoho ze tří, legendy až po šestém
+- **Velikosti dávají smysl (5.3):** 56 druhů je znovu převedených ve správné velikosti, čtvrté podoby jsou opravdu největší v souboji, na mapě i v Milmodexu
 - **Každý útok vypadá podle svého jména (5.2):** všech 205 útoků má vlastní efekt. Letí tousty, lžičky i domácí pantofle, ze země rostou kořeny a varhany, padá opona a Modrá obrazovka je opravdu modrá
 - **Šest nových rodin, 23 Milmonů (5.1):** bouřkové králíče, svítící cibulka, plamínek v kleci, spáč se lžičkami, kamenný hádek a housenka z lázní. Pět rodin má čtyři podoby, všechny končí božskou formou s vlastním filmem
 - **Přefocení bohové (5.1):** Noctisol, Genesilith, Tiamaris a dalších 15 Milmonů má novou podobu zepředu i zezadu. Nové živé efekty: runy, ohýbající se lžičky, lucerničky, sluneční koróna a gejzíry
@@ -98,7 +101,8 @@ Oba potřebují internet a stejnou verzi hry. Telefony seznámí veřejný serve
 
 - `index.html` – konzole a tlačítka
 - `core.js`, `battle.js`, `game.js` – jádro, souboje a svět
-- `story.js` – kraje, výskyt Milmonů, trenéři, příběh a úkoly (tady se upravují texty a týmy)
+- `mista.js` – kdo kde žije, kolik je na to potřeba odznaků, cedule luk a koho nabízí Mia (tady se upravuje výskyt)
+- `story.js` – kraje, trenéři, příběh a úkoly (tady se upravují texty a týmy)
 - `extras.js` – pouto, výpravy, deník, rybaření, mapa, obchod a závěr
 - `data.js` – Milmoni, útoky, předměty
 - `plus.js` – chytání, vlohy, typy, trofeje, denní dárek, průvodce, zálohy a instalace
@@ -108,7 +112,7 @@ Oba potřebují internet a stejnou verzi hry. Telefony seznámí veřejný serve
 - `fun.js` – Taya a Kimi, pantofle, zprávy od bratránka, psí kousky a hlášky na titulce (tady se přidávají vtipy)
 - `mega.js` – Přenosomat, Polštář snů, Titán dne, Věž snů, vejce, randomizer, box, nastavení
 - `utoky.js` – efekty útoků: nakreslené předměty (UTV), pohyby a tabulka, který útok má co (UTK)
-- `lost.js` – Říše ztracených věcí: postavy, texty, legendy a kde žijí noví Milmoni
+- `lost.js` – Říše ztracených věcí: postavy, texty a legendy
 - `title4.js` – filmové intro, titulní obrazovka, pozice a režimy hry
 - `aura.js` – stínové a hvězdné podoby, úplněk, padající hvězdy
 - `krajina.js` – živá krajina na mapě a pohyb na bojištích

@@ -13,16 +13,9 @@ function visit(z){if(TOWNZ.includes(z)&&!G.vis[z])G.vis[z]=1;}
 const GATES=[{m:'world',t:(x,y)=>x>=57&&y>=17&&y<=20,ok:()=>G.badge>=1,s:'Strážce: Dál na východ jsou silní Milmoni. Pustím jen toho, kdo má Odznak sezón z Hvozdína.'},
  {m:'w2',t:(x,y)=>y<=7&&x>=29&&x<=32,ok:()=>G.badge>=3,s:'Strážkyně: Na Vrchol šampionů smí jen držitelé všech tří odznaků.'}];
 /* ---------- divocí ---------- */
-const LEGW=v=>({Solkit:v,Runite:v,Tideling:v,Cosmite:v,Chroni:v});
-const WT={plain:[{Voltasp:1.4,Thornbeetle:1.4,Nebulap:1,Milbud:.5,Milscorch:.5,Milfin:.5,Puffolt:1.1,Pebblit:1.1,Lunik:.9,Orbitron:1.1,Ticklet:1.1,Claymite:1,Fumeling:.8,Nimbo:.8,Mantikid:.6,Sporelet:.5,...LEGW(.13)},12,17],
- r1:[{Plumfinch:2.4,Capybo:2.4,Sproutlet:.6,Embit:.6,Finlet:.6,Milbud:.7,Milscorch:.7,Milfin:.7,Sporelet:.8,Sloppy:.9,Mantikid:.8,Claymite:.5,Shibble:.35},2,4],
- r2:[{Plumfinch:1.4,Capybo:1.4,Nebulap:.7,Sproutlet:.4,Embit:.4,Finlet:.4,Milbud:.5,Milscorch:.5,Milfin:.5,Puffolt:.7,Pebblit:.7,Lunik:.7,Polypup:.9,Tentapop:.9,Fumeling:.8,Nimbo:.8,Sloppy:.6,Ticklet:.6,...LEGW(.08)},5,8],
- r3:[{Shishling:.8,Nigirin:.4,Plumfinch:.8,Thornbeetle:1,Polypup:1.2,Sloppy:1.1,Mantikid:1.2,Sporelet:1.1,Nimbo:1.3,Puffolt:1,Voltasp:.8,Milbud:.6,Milscorch:.6,Milfin:.6,Sproutlet:.4,Embit:.4,Finlet:.4,Fumeling:.5,Shibble:.4,...LEGW(.08)},17,21],
- r4:[{Nordlit:.35,Maskling:.6,Lunik:1.3,Nimbo:1.1,Orbitron:1.2,Mantikid:1,Puffolt:.9,Claymite:1,Ticklet:1.3,Nebulap:.8,Voltasp:.7,Pebblit:1,Sporelet:.7,Sproutlet:.4,Embit:.4,Finlet:.4,Shibble:.35,Cosmite:.3,Chroni:.25,Solkit:.12,Runite:.12,Tideling:.12},27,32],
- cave:[{Maskling:.5,Pebblit:1.6,Claymite:1.6,Orbitron:1.1,Lunik:1,Fumeling:1.3,Nebulap:1,Ticklet:1,Runite:.14,Cosmite:.14,Chroni:.1},22,26],
- f0:[{Nigirin:.5,Finlet:1.2,Milfin:1.2,Polypup:1.2,Tentapop:1.2,Tideling:.05},7,13],f1:[{Nigirin:1.5,Finlet:.8,Milfin:1,Polypup:1.5,Tentapop:1.7,Tideling:.12},17,24],f2:[{Finlet:.8,Milfin:1.4,Polypup:1,Tentapop:1.4,Tideling:.18},26,32],fc:[{Tentapop:1.4,Polypup:1,Lunik:.8,Sloppy:.8,Tideling:.14},22,27]};
-function wildK(k){const[q,a,b]=WT[k],p={...q},hh=dev('hejno');if(hh&&hh.w==k)p[SP[hh.mon].n]=Math.max(6,(p[SP[hh.mon].n]||0)*7);for(const n in p)if(SP[ID[n]].s==G.season)p[n]*=3;let id=ID[pickW(p)];const lv=ri(a,b);while(SP[id].ev&&lv>=SP[id].ev[0]&&R()<.72)id=SP[id].ev[1];const ev=evNow(),hj=dev('hejno');if(k[0]!='f'&&ev&&ev.mon!=86&&R()<.11)id=ev.mon;if(dev('meteor')&&R()<.12)id=ID[R()<.7?'Cosmite':'Chroni'];if(k[0]!='f'&&dev('divy')&&R()<.4)id=evoTo(baseOf(ri(108,144)),lv);if(k[0]!='f'&&tma()&&!G.rz&&R()<(moonNoc()?.16:.05))id=evoTo(ID.Fogling,lv);const m=mk(id,lv);let q0=G.lure>0?1/25:1/100;if(dev('trpyt')||(hj&&hj.mon==id))q0*=3;if(R()<q0)m.sh=1;return m;}
-function wild(){if(G.map=='cave')return wildK('cave');const z=zone(G.x,G.y);if(G.map=='krater')return wildK('krater');return wildK(G.map=='w3'?wild3():G.map=='w1'?'r3':G.map=='w2'?'r4':z=='plain'?'plain':G.y>=37?'r1':'r2');}
+const WT={};   // kdo kde žije: mista.js
+function wildK(k){const[q,a,b]=WT[k],p={...q},hh=dev('hejno');if(hh&&hh.w==k)p[SP[hh.mon].n]=Math.max(6,(p[SP[hh.mon].n]||0)*7);for(const n in p)if(SP[ID[n]].s==G.season)p[n]*=3;let id=ID[pickW(p)];const lv=ri(a,b);while(SP[id].ev&&lv>=SP[id].ev[0]&&R()<.72)id=SP[id].ev[1];const ev=evNow(),hj=dev('hejno');if(k[0]!='f'&&ev&&ev.mon!=86&&R()<.11)id=ev.mon;if(dev('meteor')&&R()<.12)id=ID[(G.badge||0)<2?'Nebulap':R()<.7?'Cosmite':'Chroni'];if(k[0]!='f'&&dev('divy')&&R()<.2){const D=divni();if(D.length)id=evoTo(D[ri(0,D.length-1)],lv);};if(k[0]!='f'&&k!='r1'&&tma()&&!G.rz&&R()<(moonNoc()?.16:.05))id=evoTo(ID.Fogling,lv);const m=mk(id,lv);let q0=G.lure>0?1/25:1/100;if(dev('trpyt')||(hj&&hj.mon==id))q0*=3;if(R()<q0)m.sh=1;return m;}
+function wild(){return wildK(misto()||'r1');}
 /* ---------- pomocníci příběhu ---------- */
 const PI=(n,l,it)=>({id:ID[n],lv:l,it});
 const starS=k=>({3:3,6:6,0:0}[starterPlus()]||0)+k;

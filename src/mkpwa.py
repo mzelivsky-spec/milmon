@@ -9,7 +9,7 @@ def ico(n,mask=False):
     for i,(x,y) in enumerate(((14,20),(30,9),(98,14),(114,30),(108,84),(16,78),(64,8),(120,58),(8,48))): d.point([(x,y),(x+1,y),(x,y+1),(x-1,y),(x,y-1)] if i%2 else [(x,y)],fill=(255,240,180,255))
     A=Image.open(G+'assets/mons.png'); pass
     b=Image.open('src/ballbig.png'); q=Image.new('RGBA',(S,S)); q.paste(b,((S-b.width)//2,16),b)
-    im.paste(q,(0,0),q); f=A.crop((6*236,8*140,7*236,9*140)); bb=f.getbbox(); f=f.crop(bb)   # Tayapup
+    im.paste(q,(0,0),q); f=A.crop((6*236,8*164,7*236,9*164)); bb=f.getbbox(); f=f.crop(bb)   # Tayapup
     im.paste(f,((S-f.width)//2,S-f.height-(16 if mask else 8)),f)
     if not mask:
         m=Image.new('L',(S*4,S*4),0); ImageDraw.Draw(m).rounded_rectangle((0,0,S*4-1,S*4-1),112,fill=255); im.putalpha(m.resize((S,S),Image.LANCZOS))
