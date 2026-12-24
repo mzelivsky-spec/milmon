@@ -6,6 +6,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
+- **Nová města a bojiště (6.6):** domky, laboratoř, hvězdárna a síň velmistryně mají nové budovy i vnitřky, nábytek něco řekne. Dvanáct nových pozadí soubojů s vlastním životem (déšť v elektrárně, láva, ohně v síni). Vůdci mají portrét u řeči a postavičku podle něj.
 - **Šest nových arén (6.5):** každá aréna má vlastní budovu, velký vnitřek a přestavěnou hádanku. Aurelia: velké pečeti a sochy sezón. Marína: ledová hala s kameny a mušlemi, které drží. Orion: devět komnat mezi hvězdami a po výhře hvězdný most. Liána: bludiště s trním dvou barev. Ignáta: balvany do lávopádů. Bořivoj: plošiny nad elektrárnou, tři páky a blesková bariéra.
 - **Milmoncenter (6.4):** v každém městě stojí místo Léčebny nový Milmoncenter se zvonicí a zlatou tlapkou. Uvnitř je léčení, obchod, Koloseum, truhla s boxem a polepšovna, kde si Milmoni připomenou zapomenuté útoky a jednou denně trénují u pytle. Odznaky mají novou podobu.
 - **Celá hra v pixelech (6.3):** filmy, evoluce, úvod i scény se kreslí v pixelové mřížce místo hladkých tvarů. Každá aréna, Léčebna, laboratoř i síň velmistrů má vlastní budovu, sedm jeskyní a arén je uvnitř nově namalovaných, odznaky jsou broušené drahokamy v novém pouzdře, titulní obrazovka má nové hory, kopce a vesničky. Nové kulisy má fitko, restaurace, večer na gauči i plavba a kapr Karel je konečně fešák.

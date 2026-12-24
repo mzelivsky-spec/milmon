@@ -7,7 +7,7 @@ const RN={cave:'KŘIŠŤÁLOVÁ JESKYNĚ',temple:'STARÝ CHRÁM',obs:'HVĚZDÁRN
 const ZM={plain:'route',route:'route',town:'town',hvo:'town',r3:'route',plaz:'sea',perlov:'sea',pristav:'sea',ostrov:'cave',r4:'snow',hvezdov:'snow',vrchol:'title',soutes:'evil'};
 function mapMusic(){if(!G.mus)return;AU.play({center:'center',lab:'center',obs:'snow',cave:'cave',temple:G.f.temple?'cave':'evil',gym:'town',gym2:'sea',gym3:'snow',gym4:'isle',gym5:'lava',gym6:'storm',krater:'lava',kolo:'champ',sen:'sen',tron:'evil'}[G.map]||(G.map=='world'&&zone(G.x,G.y)=='town'&&(evNow()||{}).k=='vanoce'?'xmas':null)||(W()?ZM[zone(G.x,G.y)]:ZM[zoneB()])||'town');}
 const zoneB=()=>{const b=G.f.back||[10,51],m=G.map;G.map=b[2]||'world';const z=zone(b[0],b[1]);G.map=m;return z;};
-const bgOf=()=>G.map=='cave'?5:G.map=='temple'?7:G.map=='gym4'?10:G.map=='gym5'||G.map=='krater'?9:G.map=='gym6'?11:G.map=='kolo'?12:G.map=='sen'||G.map=='tron'?13:G.map[0]=='g'?4:!W()?G.season:{plaz:6,pristav:6,ostrov:6,vrchol:8,soutes:G.season,koralov:6,lianov:10,popelov:9,hromov:11}[zone(G.x,G.y)]||G.season;
+const bgOf=()=>G.map=='cave'?5:G.map=='temple'?7:G.map=='gym4'?10:G.map=='gym5'||G.map=='krater'?9:G.map=='gym6'?11:G.map=='kolo'?18:G.map=='gym3'?17:G.map=='sen'||G.map=='tron'?13:G.map[0]=='g'?4:!W()?G.season:{plaz:6,pristav:6,ostrov:6,vrchol:8,soutes:G.season,koralov:6,lianov:10,popelov:9,hromov:11}[zone(G.x,G.y)]||G.season;
 const TOWNZ=['town','hvo','perlov','hvezdov'];
 function visit(z){if(TOWNZ.includes(z)&&!G.vis[z])G.vis[z]=1;}
 const GATES=[{m:'world',t:(x,y)=>x>=57&&y>=17&&y<=20,ok:()=>G.badge>=1,s:'Strážce: Dál na východ jsou silní Milmoni. Pustím jen toho, kdo má Odznak sezón z Hvozdína.'},
