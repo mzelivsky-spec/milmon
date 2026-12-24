@@ -6,6 +6,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
+- **Stín se nedává zadarmo (6.7.3):** stínovou podobu jde získat až od tří odznaků a levelu 30, stín má o třetinu víc HP a neměkne, na noc jsou tři pokusy a za úplněk jde přemoct jediný stín. Měsíční střep je vzácnější. Kdo podobu už má, tomu zůstává.
 - **Levely podle postupu (6.7.2):** žádný obyčejný Milmon se neobjeví vyvinutý dřív, než na to má level (ani v Randomizeru a v Koloseu), a u Hvozdína jsou divocí o něco silnější, takže levely před první arénou rostou plynule.
 - **Oprava směrů (6.7.1):** na titulní obrazovce jdou všichni tam, kam se koukají, a v čele jsou Milan s Tayou a DomiDick s Kimi. Deset Milmonů, kteří v souboji stáli zády k soupeři, je otočených správně.
 - **Každý odznak otevře další cestu (6.7):** Milmoni se s odznaky učí Kácení, Plavbu, Světlo, Sílu, Chůzi po lávě a Proud. Překážky stojí i na hlavní cestě: trní, potok v jeskyni, temná Hvězdná štola pod Vrcholem šampionů, balvany, láva a rozvaděč u Zlaté síně. Po moři i jezerech se dá jezdit na Milmonovi, v kráteru i po lávě. Ve všech krajích je 25 tajných míst s odměnami. Ve hře ve dvou je kamarád vidět ve své skutečné postavičce, i když zrovna pluje.
