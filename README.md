@@ -53,7 +53,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 - 8 měst a vesnic, 5 krajů, jeskyně, chrám, sopečný kráter a **6 arén** s vlastní hádankou i odznakem, 65 trenérů, zlý Tým Zatmění, titul šampiona a po něm velmistryně Zora
 - **Hra s kamarádem:** jeden založí místnost, druhý zadá čtyřpísmenný kód. Uvidíte se na mapě, můžete spolu bojovat a měnit si Milmony. Bez spojení jde vyzvat kamarádův tým přes kód týmu
-- **202 Milmonů**, 18 typů, legendy, které se ukážou jen v jedné sezóně
+- **203 Milmonů**, 18 typů, legendy, které se ukážou jen v jedné sezóně
 - **Animace útoků** pro všech 18 typů, 231 útoků a **Záře**: nabije se během souboje a pustí jeden obrovský úder
 - **Události:** každý den něco jiného (hejna, zlatý den, padající hvězdy…) a svátky podle kalendáře. O Vánocích svítí v Kvítkově stromeček a v trávě běhá Snowmil
 - **Koloseum:** série soubojů za žetony a odměny
