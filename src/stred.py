@@ -4,7 +4,7 @@ from PIL import Image
 from scipy import ndimage as nd
 CW,CH=236,164
 def posun(a):
-    m=a[...,3]>0
+    m=a[...,3]>127
     if m.sum()<50: return 0,0,0
     xs=np.where(m)[1]; mid=(xs.min()+xs.max()+1)/2
     lb,n=nd.label(m,np.ones((3,3))); sz=nd.sum(m,lb,range(1,n+1)); t=lb==1+int(np.argmax(sz))          # hlavní tělo bez poletujících věcí

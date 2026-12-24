@@ -37,7 +37,7 @@ function hudBox(x,y,w,h,side){r(x+(side?-14:10),y+h-4,w+4,8,'#50585c');for(let i
 function arrow(x,y,c){for(let i=0;i<5;i++)r(x+i*2,y+i,2,10-i*2,c||'#303848');}
 function hpBar(x,y,w,f,num){rr(x,y,w+26,10,'#485860');small('HP',x+4,y-3,'#f8b040');r(x+20,y+2,w+4,6,'#ffffff');r(x+22,y+3,w,4,'#485058');const c=f>.5?'#58d080':f>.2?'#f8c830':'#f05838',c2=f>.5?'#38a860':f>.2?'#d09818':'#b83820';const p=f<=0?0:Math.max(1,Math.round(w*clamp(f,0,1)));r(x+22,y+3,p,4,c);r(x+22,y+6,p,1,c2);}
 function badge(t,x,y,w){w=w||48;rr(x,y,w,14,'#38405a');rr(x+1,y+1,w-2,12,TYPES[t].c);r(x+3,y+2,w-6,2,'rgba(255,255,255,.35)');small(TYPES[t].n,x+w/2,y-1,'#ffffff',{al:'center',sh:'#38405a'});}
-function stBadge(s,x,y){if(!s)return;rr(x,y,28,12,STN[s][1]);small(STN[s][0],x+14,y-2,'#fff',{al:'center'});}
+function stBadge(s,x,y){if(!STN[s])return;rr(x,y,28,12,STN[s][1]);small(STN[s][0],x+14,y-2,'#fff',{al:'center'});}
 /* ---------- vstup ---------- */
 const keys={},pressed={},hold={},DK=['down','up','left','right'],DX=[0,0,-1,1],DY=[1,-1,0,0];
 function press(k){AU.init();AU.resume();if(!keys[k]){pressed[k]=true;hold[k]=0;}keys[k]=true;}

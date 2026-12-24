@@ -5,7 +5,7 @@ const EFF={F:{L:2,I:2,W:.5,G:.5,F:.5,D:.5,K:2,B:2},W:{F:2,G:2,W:.5,L:.5,D:.5},L:
 const SEASONS=[{n:'JARO',c:'#f48fb1',b:'LHAB',d:'Vše kvete. Sílí List, Světlo, Vítr a Hmyz.'},{n:'LÉTO',c:'#f5b301',b:'FEC',d:'Slunce pálí. Sílí Oheň, Blesk a Boj.'},{n:'PODZIM',c:'#e07a28',b:'GSNP',d:'Padá listí. Sílí Země, Stín, Zvěř a Jed.'},{n:'ZIMA',c:'#6fc3ee',b:'IWOK',d:'Voda zamrzla, dá se po ní chodit! Sílí Led, Voda, Ocel a Kosmos.'}];
 // n,typ,síla,přesnost,PP,k(p/s/x),efekt
 const MV={
- ledkopi:['Ledové kopí','I',80,95,12,'p',{crit:1}],koulovka:['Koulovačka','I',60,100,18,'p',{foe:'spd',by:-1,ch:.3}],kalamita:['Sněhová kalamita','I',120,85,5,'s',{st:'frz',ch:.15}],
+ ledkopi:['Ledové kopí','I',80,95,12,'p',{crit:1}],koulovka:['Koulovačka','I',60,100,18,'p',{foe:'spd',by:-1,ch:.3}],kalamita:['Sněhová kalamita','I',120,85,5,'s',{foe:'spd',by:-1,ch:.3}],
  lumparna:['Sladkost, nebo lumpárna','S',65,100,16,'s',{foe:'def',by:-1,ch:.4}],kosa:['Ohnivá kosa','S',85,95,12,'p',{st:'brn',ch:.25}],sklizen:['Půlnoční sklizeň','S',120,85,5,'s',{st:'brn',ch:.3}],
  pomlazka:['Šleh pomlázkou','N',65,100,18,'p',{crit:1}],kvetkopi:['Kvetoucí kopí','H',85,95,12,'p',{heal:.25}],zlatvej:['Zlaté vejce','H',120,85,5,'s',{foe:'atk',by:-1,ch:.3}],
  lucduse:['Lucerna duší','S',65,100,16,'s',{heal:.2}],zendusi:['Žeň duší','S',85,95,12,'p',{crit:1}],kridsoum:['Křídla soumraku','S',120,85,5,'s',{foe:'mag',by:-1,ch:.3}],
