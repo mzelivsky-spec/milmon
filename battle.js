@@ -1,23 +1,27 @@
 'use strict';
 const FXT={I:[0],H:[1],A:[1,'hue-rotate(190deg) saturate(.7)'],W:[2],F:[3],L:[5],E:[6,'hue-rotate(15deg) saturate(1.4) brightness(1.15)'],N:[6,'grayscale(1) brightness(1.5)'],G:[4,'sepia(1) brightness(.8)'],S:[6,'hue-rotate(230deg) saturate(1.2)'],D:[4,'hue-rotate(210deg)'],P:[6,'hue-rotate(260deg) saturate(1.3)'],K:[6,'grayscale(1) brightness(1.25)'],M:[1,'hue-rotate(280deg) saturate(1.6)'],B:[6,'hue-rotate(60deg) saturate(1.3)'],C:[4],O:[1,'hue-rotate(220deg) saturate(1.8)'],T:[1,'hue-rotate(110deg) saturate(1.1)']};
 const PC={F:['#ff7a1a','#ffd84a','#e8481a'],W:['#6cc8f8','#d8f4ff','#3890e0'],L:['#6cc84c','#b8e868','#3c8c38'],E:['#ffe860','#fffbd0','#f0b820'],I:['#b8ecfc','#ffffff','#78c8e8'],G:['#c89858','#8a5c34','#e8c890'],A:['#d8e0ff','#ffffff','#a8b4f0'],S:['#8858c8','#4a2c80','#d088f0'],H:['#fff0a8','#ffffff','#ffc8dc'],N:['#ffffff','#f0e0c8','#d0c0a8'],D:['#7080ff','#c0a0ff','#4048c0'],P:['#b860d0','#70d850','#6c2890'],K:['#c8d4e0','#ffffff','#8090a8'],M:['#ff70a8','#ffd0f0','#c83880'],B:['#b0d038','#e8f890','#6c8820'],C:['#f07048','#ffd0a0','#b03020'],O:['#8868f0','#ffe8a0','#4838a0'],T:['#60d0b8','#f0e0a0','#309080']};
-const FX0=[360,136],MX0=[112,234];
-const AX0=[190,216],DX0=[86,236],krB=(m,b)=>m&&META.mons[m.id]?META.mons[m.id][b?2:0]/2+3:0,krL=()=>EX?240/BZ:240,
+/* střed kola soupeře a kola hráče; na výšku je bojiště o BGY níž, ať mají vysocí místo a stojí uprostřed */
+let BGY=0;const FX0=[364,137],MX0=[113,234];
+/* na výšku je vidět celé spodní kolo, tak do něj hráčův Milmon popojde dopředu */
+const meY=()=>19*EX/88,AX0=[190,216],DX0=[86,236],mof=(id,b)=>typeof MOF!='undefined'&&MOF[id]?MOF[id][b?1:0]:0,
+/* kolik místa potřebuje tělo ke kraji obrazu (soupeř doprava, hráč doleva), počítá se od středu těla */
+krB=(m,b)=>m&&META.mons[m.id]?META.mons[m.id][b?2:0]/2+3+(b?mof(m.id,1):-mof(m.id,0)):0,krL=()=>EX?240/BZ:240,
 /* vysocí soupeři (čtvrté podoby) stojí o kousek blíž, ať mají místo na hlavu */
-foY=()=>B&&B.foe&&!B.dv&&!B.foe.tt&&META.mons[B.foe.id]?clamp(META.mons[B.foe.id][1]-137,0,22):0,
+foY=()=>B&&B.foe&&!B.dv&&!B.foe.tt&&META.mons[B.foe.id]?clamp(META.mons[B.foe.id][1]-138-BGY,0,22-BGY):0,
 /* široká těla se odsunou od kraje, ať jim hlava nebo křídlo nekončí mimo obraz */
-pos=s=>s=='al'?AX0:B&&B.dv?(s=='foe'?FX0:DX0):!B?(s=='foe'?FX0:MX0):s=='foe'?[Math.max(322,Math.min(FX0[0],240+krL()-krB(B.foe))),FX0[1]+foY()]:[Math.min(150,Math.max(MX0[0],240-krL()+krB(B.me,1))),MX0[1]];
+pos=s=>s=='al'?[AX0[0],AX0[1]+meY()*.7]:B&&B.dv?(s=='foe'?FX0:[DX0[0],DX0[1]+meY()*.7]):!B?(s=='foe'?FX0:[MX0[0],MX0[1]+meY()]):s=='foe'?[Math.max(330,Math.min(FX0[0],240+krL()-krB(B.foe))),FX0[1]+foY()]:[Math.min(150,Math.max(MX0[0],240-krL()+krB(B.me,1))),MX0[1]+meY()];
 /* na vyšším obrazu je scéna posunutá nahoru a o kousek přiblížená */
 const batT=()=>{if(EX){g.translate(0,OY+7);g.scale(BZ,BZ);g.translate(240/BZ-240,0);}};
-function drawBattle(){const b=B,sh=shake?Math.round(Math.sin(tick*2.1)*shake):0,cz=b.cz||1,cf=b.cf||[240,116],ox=Math.sin(tick*.009)*3.4,oy=Math.cos(tick*.007)*1.2;g.save();g.beginPath();g.rect(0,OY,480,VE);g.clip();batT();g.translate(cf[0]+sh,cf[1]);g.scale(cz,cz);g.translate(-cf[0]+ox*.45,-cf[1]+oy*.5);g.imageSmoothingEnabled=false;bgB(b.bg);bgLive(b);
+function drawBattle(){BGY=9*EX/88;FX0[1]=137+BGY;const b=B,sh=shake?Math.round(Math.sin(tick*2.1)*shake):0,cz=b.cz||1,cf=b.cf||[240,116],ox=Math.sin(tick*.009)*3.4,oy=Math.cos(tick*.007)*1.2;g.save();g.beginPath();g.rect(0,OY,480,VE);g.clip();batT();g.translate(cf[0]+sh,cf[1]);g.scale(cz,cz);g.translate(-cf[0]+ox*.45,-cf[1]+oy*.5);g.imageSmoothingEnabled=false;g.save();g.translate(0,BGY);bgB(b.bg);bgLive(b);g.restore();
  const fo=b.fx.foe,me=b.fx.me,sl=Math.round(b.in*300);
  if(b.tint>0)r(-10,0,500,330,`rgba(8,4,28,${b.tint})`);
  if(b.weather)for(let i=0;i<18;i++){const x=(i*71+tick*(.4+i%3*.25))%500-10,y=(i*47+tick*(.5+i%4*.2))%(236+EX*.7);r(x,y,2,2,['#ffc0dc','#fff0a0','#e0702a','#ffffff'][G.season]);}
- if(b.tr&&b.trX<300){g.drawImage(IMG.chars,b.tr.ch*256,0,64,64,Math.round(300+b.trX)-sl*0,20,128,128);}
- if(!fo.hide&&b.foe.tt)for(let k=3;k--;)glow(FX0[0]+fo.x-sl,FX0[1]-60,130-k*28+Math.sin(tick*.06)*6,'255,90,120',.13*fo.a);if(!fo.hide)drawMon(b.foe.id,FX0[0]+fo.x-sl-(b.dv?14:0),FX0[1]+fo.y+(b.dv?20:b.foe.tt?12:foY()),{a:fo.a,s:fo.s*(b.dv?Math.min(1.4,136/META.mons[b.foe.id][1],230/META.mons[b.foe.id][0]):b.foe.tt?Math.min(1.45,180/META.mons[b.foe.id][1]):1),w:fo.w,dark:b.dark,sh:SH(b.foe)});
-;g.save();g.translate(ox*.9,oy*1.2);if(b.pl<260){g.drawImage(IMG.chars,(G.look||0)*256+(b.pl>10?64*((tick>>3)%2?1:3):0),b.pl>10?128:192,64,64,Math.round(48-b.pl)+sl,112,128,128);}
- if(b.dv&&!b.fx.al.hide){const q=b.fx.al,p=pos('al');drawMon(b.al.id,p[0]+q.x,p[1]+q.y,{back:1,a:q.a,s:q.s*dvZ(b.al,1),w:q.w,sh:SH(b.al)});}
- if(!me.hide)drawMon(b.me.id,pos('me')[0]+me.x,pos('me')[1]+me.y,{back:1,a:me.a,s:me.s*(b.dv?dvZ(b.me):1),w:me.w,sh:SH(b.me)});g.restore();
+ if(b.tr&&b.trX<300){g.drawImage(IMG.chars,b.tr.ch*256,0,64,64,Math.round(300+b.trX)-sl*0,20+BGY,128,128);}
+ if(!fo.hide&&b.foe.tt)for(let k=3;k--;)glow(FX0[0]+fo.x-sl,FX0[1]-60,130-k*28+Math.sin(tick*.06)*6,'255,90,120',.13*fo.a);if(!fo.hide)drawMon(b.foe.id,(b.dv||b.foe.tt?FX0[0]:pos('foe')[0])-mof(b.foe.id,0)*(b.dv||b.foe.tt?1.3:1)*fo.s+fo.x-sl-(b.dv?14:0),FX0[1]+fo.y+(b.dv?20:b.foe.tt?12:foY()),{a:fo.a,s:fo.s*(b.dv?Math.min(1.4,136/META.mons[b.foe.id][1],230/META.mons[b.foe.id][0]):b.foe.tt?Math.min(1.45,166/META.mons[b.foe.id][1]):1),w:fo.w,dark:b.dark,sh:SH(b.foe)});
+;g.save();g.translate(ox*.9,oy*1.2);if(b.pl<260){g.drawImage(IMG.chars,(G.look||0)*256+(b.pl>10?64*((tick>>3)%2?1:3):0),b.pl>10?128:192,64,64,Math.round(48-b.pl)+sl,112+Math.round(meY()),128,128);}
+ if(b.dv&&!b.fx.al.hide){const q=b.fx.al,p=pos('al');drawMon(b.al.id,p[0]-mof(b.al.id,1)*q.s*dvZ(b.al,1)+q.x,p[1]+q.y,{back:1,a:q.a,s:q.s*dvZ(b.al,1),w:q.w,sh:SH(b.al)});}
+ if(!me.hide)drawMon(b.me.id,pos('me')[0]-mof(b.me.id,1)*me.s*(b.dv?dvZ(b.me):1)+me.x,pos('me')[1]+me.y,{back:1,a:me.a,s:me.s*(b.dv?dvZ(b.me):1),w:me.w,sh:SH(b.me)});g.restore();
  for(const q of b.lay)q();drawParts();if(b.bg>8)wxB(b);
  if(b.hit){const q=FXT[b.hit.t],p=b.hit.me?[104,170]:[FX0[0],92],f=Math.min(3,Math.floor(b.hit.f*4));g.save();if(q[1]&&'filter'in g)g.filter=q[1];g.drawImage(IMG.fx,f*192,q[0]*192,192,192,p[0]-96,p[1]-96,192,192);g.restore();}
  if(b.ber)drawItem('jahoda',b.ber[0]-13,b.ber[1]-13,3);
@@ -71,7 +75,7 @@ async function useMove(side,q){const o=side=='me'?'foe':'me',a=B[side],d=B[o],fa
   const jolt=anim(n>1?200:380,t=>{fd.x=Math.sin(t*26)*(h.cr?9:5)*(1-t);fd.w=t<.18?.8:0;fd.a=t>.3&&Math.floor(t*12)%2?.2:1;});await tween(d,d.hp-h.d);await jolt;fd.a=1;fd.x=0;fd.w=0;
   enAdd(side,(9+(h.e>1?8:0)+(h.cr?6:0))/n+2);enAdd(o,(7+48*real/stats(d).hp)/(n>1?1.6:1));}
  if(crits)await say(crits>1?`Kritický zásah, hned ${crits}×!`:'Kritický zásah!');if(n>1)await say(`Zásahů: ${hits}!`);if(h.e>1)await say(h.e>2?VR('Je to extra účinné!','Je to extra účinné! To bude bolet i zítra.'):VR('Je to super účinné!','Je to super účinné!','Je to super účinné! Au, to bolí i od pohledu.'));else if(h.e<1)await say(VR('Není to moc účinné…','Není to moc účinné…','Není to moc účinné. Ale snaha se cení.','Není to moc účinné. Trochu to šimralo.'));
- if(sv=='g')await say(`${who(o)} stojí pevně jako skála!`);if(sv=='s')await say(`${who(o)} to ustál díky Pevnému šátku!`);if(sv=='b'){for(let i=0;i<8;i++)part({x:MX0[0]-40+R()*80,y:MX0[1]-30-R()*50,vy:-1.2,l:40,c:'#ff7898',star:1,s:6});AU.sfx('heal');await say(`${nm(d)} vydržel, aby tě nezklamal!`);}
+ if(sv=='g')await say(`${who(o)} stojí pevně jako skála!`);if(sv=='s')await say(`${who(o)} to ustál díky Pevnému šátku!`);if(sv=='b'){for(let i=0;i<8;i++)part({x:pos("me")[0]-40+R()*80,y:pos("me")[1]-30-R()*50,vy:-1.2,l:40,c:'#ff7898',star:1,s:6});AU.sfx('heal');await say(`${nm(d)} vydržel, aby tě nezklamal!`);}
  if(m.k=='p'&&tot>0&&a.it!='kridlo')await touchFx(side,o);
  if(m.fx.rec&&tot>0&&a.hp>0){await tween(a,a.hp-Math.max(1,tot*m.fx.rec));await say(`${who(side)} se zranil vlastní silou.`);}
  if(m.fx.drain&&a.hp>0&&a.hp<stats(a).hp){await anim(420,()=>part({x:p1[0]+R()*40-20,y:p1[1]-50+R()*30,vx:(p0[0]-p1[0])/26,vy:(p0[1]-p1[1])/26,l:26,c:'#b8f090',s:3}));await tween(a,a.hp+tot*m.fx.drain);await say(`${nm(a)} vysál energii.`);}
@@ -177,7 +181,7 @@ async function evolve(m,to,sea){const pm=mode,ps=SCR,from=m.id,on=SP[from].n,nn=
   const o=stats(m);m.id=to;N1('evo');const n=stats(m);m.hp=Math.min(n.hp,m.hp+n.hp-o.hp);got(to);S.panel={o,n};AU.sfx('evo');await wait(300);await say(god?`Zrodilo se božstvo! ${on} se proměnil v ${nn}!`:`Gratulujeme! ${on} se vyvinul v ${nn}!`);S.panel=null;if(sea!=null){const nw=SP[to].ls.filter(([l,k])=>l<=m.lv&&!m.mv.some(q=>q.id==k)&&!SP[from].ls.some(q=>q[1]==k)).slice(-2);for(const[,k]of nw)await learn(m,k);}else for(const[l,k]of SP[to].ls)if(l==m.lv)await learn(m,k);}
  await fadeTo(1,300);parts=[];mode=pm;SCR=ps;}
 /* ---------- předměty ---------- */
-async function applyItem(k,m,inB){const it=ITEMS[k];if(it.zar){AU.sfx('stat');for(let i=0;i<14;i++)part({x:MX0[0]-50+R()*100,y:MX0[1]-R()*70,vy:-1.4,l:34,c:'#ffe890',star:1,s:6});B.en.me=Math.min(100,B.en.me+it.zar);if(B.en.me>=100)B.enN={s:'me',n:80};await say(`${nm(m)} cítí, jak v něm roste záře!`);return;}if(it.team){AU.sfx('heal');for(const q of G.party)if(q.hp>0){q.hp=Math.min(stats(q).hp,q.hp+it.team);addBo(q,6);}await say('Celý tým si pochutnal. Každý si doplnil 60 HP!');return;}
+async function applyItem(k,m,inB){const it=ITEMS[k];if(it.zar){AU.sfx('stat');for(let i=0;i<14;i++)part({x:pos("me")[0]-50+R()*100,y:pos("me")[1]-R()*70,vy:-1.4,l:34,c:'#ffe890',star:1,s:6});B.en.me=Math.min(100,B.en.me+it.zar);if(B.en.me>=100)B.enN={s:'me',n:80};await say(`${nm(m)} cítí, jak v něm roste záře!`);return;}if(it.team){AU.sfx('heal');for(const q of G.party)if(q.hp>0){q.hp=Math.min(stats(q).hp,q.hp+it.team);addBo(q,6);}await say('Celý tým si pochutnal. Každý si doplnil 60 HP!');return;}
  if(it.vit!=null){m.iv=m.iv||[8,8,8,8,8];m.iv[it.vit]=Math.min(31,m.iv[it.vit]+6);AU.sfx('stat');await say(`${nm(m)} spolkl ${it.n}. ${['Nejvyšší HP','Útok','Obrana','Magie','Rychlost'][it.vit]} natrvalo zesílí!`);return;}
  if(it.hp){AU.sfx('heal');const o=m.hp;await tween(m,m.hp+it.hp);if(it.cure2)m.st=null;if(it.bo)addBo(m,it.bo);await say(`${nm(m)} si doplnil ${m.hp-o} HP.`);}
  if(it.pp){m.mv.forEach(q=>q.pp=MV[q.id].pp);AU.sfx('heal');await say(`${nm(m)} má zase plno PP.`);}if(it.bst)for(const s of it.bst)await chg('me',s,it.b1?1:2);

@@ -85,7 +85,7 @@ function kraTop(cx,cy,px,py){if(!W()||!KRA())return;const n=noc(),z=zlata(),wx=w
  const t=tick%2600;if(!n&&t<430&&wx!=1){const X=520-t*1.5,Y=60+HB(Math.floor(tick/2600))*120+t*.12;for(let i=0;i<7;i++){const k=i%2?1:-1,m=Math.ceil(i/2),x=X+m*13,y=Y+k*m*7,f=Math.sin(tick*.26+i)*3.4;ln(x-5,y-f,x,y,'#2c3048',1.5);ln(x,y,x+5,y-f,'#2c3048',1.5);g.fillStyle='rgba(20,30,50,.16)';g.beginPath();g.ellipse(x+16,y+74,4,1.6,0,0,7);g.fill();}}}
 /* ---------- pozadí soubojů: 480×320 v atlasu 4×5 ---------- */
 function bgI(i,x,y,w,h,sx,sy,sw,sh){sx=sx||0;sy=sy||0;g.drawImage(IMG.battle,(i%4)*480+sx,(i>>2)*320+sy,sw||480,sh||320,x,y,w,h);}
-function bgB(i){bgI(i,0,0,480,320);bgI(i,-14,0,14,320,0,0,1,320);bgI(i,480,0,14,320,479,0,1,320);bgI(i,-14,-14,508,14,0,0,480,1);}
+function bgB(i){bgI(i,0,0,480,320);bgI(i,-14,0,14,320,0,0,1,320);bgI(i,480,0,14,320,479,0,1,320);g.save();g.scale(1,-1);bgI(i,-14,0,508,30,0,0,480,30);g.restore();}
 const mig=(x,y,q,c,p)=>{const k=Math.sin(tick*.05+p);if(k>.2)hvez(x,y,q*k,c||'#ffffff');};
 const lesk=(x0,x1,y0,y1,n,c,w,p)=>{for(let i=0;i<n;i++){const k=Math.sin(tick*.06+i*2.7+(p||0));if(k<0)continue;const y=y0+HB(i*3+(p||0))*(y1-y0),x=x0+HB(i+(p||0))*(x1-x0)+Math.sin(tick*.02+i)*4;r(x,y,w*k*(.4+(y-y0)/(y1-y0)),1.3,c);}};
 const letka=(y,p)=>{const t=(tick+p)%520;if(t<56){const x=430-t*7,Y=y+t*1.5;for(let i=0;i<12;i++)r(x+i*4,Y-i*.86,3,1.6,`rgba(255,250,220,${(1-i/12)*Math.sin(t/56*Math.PI)})`);}};

@@ -5,6 +5,9 @@ const EFF={F:{L:2,I:2,W:.5,G:.5,F:.5,D:.5,K:2,B:2},W:{F:2,G:2,W:.5,L:.5,D:.5},L:
 const SEASONS=[{n:'JARO',c:'#f48fb1',b:'LHAB',d:'Vše kvete. Sílí List, Světlo, Vítr a Hmyz.'},{n:'LÉTO',c:'#f5b301',b:'FEC',d:'Slunce pálí. Sílí Oheň, Blesk a Boj.'},{n:'PODZIM',c:'#e07a28',b:'GSNP',d:'Padá listí. Sílí Země, Stín, Zvěř a Jed.'},{n:'ZIMA',c:'#6fc3ee',b:'IWOK',d:'Voda zamrzla, dá se po ní chodit! Sílí Led, Voda, Ocel a Kosmos.'}];
 // n,typ,síla,přesnost,PP,k(p/s/x),efekt
 const MV={
+ ledkopi:['Ledové kopí','I',80,95,12,'p',{crit:1}],koulovka:['Koulovačka','I',60,100,18,'p',{foe:'spd',by:-1,ch:.3}],kalamita:['Sněhová kalamita','I',120,85,5,'s',{st:'frz',ch:.15}],
+ lumparna:['Sladkost, nebo lumpárna','S',65,100,16,'s',{foe:'def',by:-1,ch:.4}],kosa:['Ohnivá kosa','S',85,95,12,'p',{st:'brn',ch:.25}],sklizen:['Půlnoční sklizeň','S',120,85,5,'s',{st:'brn',ch:.3}],
+ pomlazka:['Šleh pomlázkou','N',65,100,18,'p',{crit:1}],kvetkopi:['Kvetoucí kopí','H',85,95,12,'p',{heal:.25}],zlatvej:['Zlaté vejce','H',120,85,5,'s',{foe:'atk',by:-1,ch:.3}],
  nalev:['Kyselý nálev','P',50,100,20,'s',{foe:'def',by:-1,ch:.3}],cibulka:['Nakrájená cibule','P',65,100,16,'s',{foe:'atk',by:-1,ch:.3}],utopenec:['Letící utopenec','P',80,95,12,'p',{st:'brn',ch:.2}],feferdech:['Feferonkový dech','F',90,95,10,'s',{st:'brn',ch:.3}],poslrun:['Poslední runda','P',120,85,5,'s',{st:'slp',ch:.2}],
  lopata:['Lopatou do pece','F',55,100,20,'p',{foe:'def',by:-1,ch:.2}],kopyto:['Čertí kopyto','N',70,100,15,'p',{crit:1}],bochnik:['Žhavý bochník','F',80,95,12,'p',{st:'brn',ch:.25}],certipec:['Čertí pec','F',120,85,5,'p',{st:'brn',ch:.3}],
  duchkolo:['Přízračné kolo','S',55,100,18,'p',{foe:'def',by:-1,ch:.2}],kovadlo:['Rána na kovadlině','K',85,95,10,'p',{st:'brn',ch:.2}],kovarna:['Poslední kovárna','K',130,90,5,'p',{god:2}],skloprach:['Skleněné střepy','W',60,100,18,'s',{crit:1}],duhasklo:['Duha přes sklo','O',85,95,10,'s',{foe:'atk',by:-1,ch:.3}],sklomor:['Skleněný příliv','W',130,90,5,'s',{god:2}],
@@ -69,7 +72,7 @@ const LS={hospoda:'naraz nalev 6osvih 11cibulka 16jiskra 22utopenec 28zotav 34ky
  shiba:'naraz stek 5rychly 10preclik 15zoomies 20kousnuti 25kost 30rev 38drtiv',shjaro:'naraz stek 5trn 10zablesk 15zoomies 20list 26sakura 31kost 36svato 42kvet',shleto:'naraz stek 5jiskra 10pest 15zoomies 20kolo 26slunkolo 31kop 36uder 42plamen',shpodzim:'naraz stek 5blato 10ozubi 15pancir 20ocel 26amonit 31kost 36zemetres 42rev',shzima:'naraz stek 5ledh 10hvezda 15zoomies 20mlhov 26polar 31kost 36vanice 42rev',
  taya:'naraz stek 5hvezda 9zablesk 14zoomies 19srpek 24prani 30mlhov 36galaxie 42svato 46nebesa 50brana',kimi:'naraz vrceni 5jiskra 9kousnuti 14zoomies 19kolo 24zar 30rafani 36runahn 42temna 46plamen 50zkaza',
  bear:'naraz vrceni 5pest 9skrab 13rychly 18smrst 24kop 30ozubi 36medpest 42ocel 46uder 52perlik',moth:'naraz hedvabi 6hryz 12pancir 16mysl 22muriprach 30snovlna 36motvir 42psych 48oko 54hvezda',drake:'naraz vrceni 6jiskradr 11jiskra 16kousnuti 24drak 30ohntan 36spar 44plamen 50drbou 56vyhen',cact:'naraz vrceni 5trn 10pest 15jehlici 20rust 26objeti 32kop 38slunpap 44uder 50zotav',
- snow:'naraz osvih 5snehkoule 11zablesk 17zrcadlo 23ledh 29hojzar 35vanice 42svato 50krystbou',pump:'skrab vrceni 5jiskra 11drap 17posmech 23kolo 29temna 35zar 42nocmura 50vyhen',bunny:'naraz osvih 5rychly 11zablesk 17zoomies 23prekvap 29hojzar 35celist 42svato 50stit'};
+ snow:'naraz osvih 5snehkoule 11zablesk 17koulovka 22zrcadlo 27ledkopi 33hojzar 38vanice 44svato 52kalamita',pump:'skrab vrceni 5jiskra 11drap 17posmech 22lumparna 27kolo 33temna 38kosa 44zar 52sklizen',bunny:'naraz osvih 5rychly 11zablesk 17pomlazka 22zoomies 27prekvap 33hojzar 38kvetkopi 44svato 52zlatvej'};
 for(const k in LS)LS[k]=LS[k].split(' ').map(q=>{const m=q.match(/^(\d*)(\w+)$/);return[+m[1]||1,m[2]];});
 // jméno, typy, [hp,atk,def,mag,spd], evoluce[level,id], xp, chytatelnost, sezóna, learnset, popis, kategorie
 const SPD=[
@@ -178,9 +181,9 @@ const SPD=[
  ['Volcadrake','D','F',[98,120,94,116,90],0,244,12,1,LS.drake,'Vládce Ohnivého souostroví. Když roztáhne křídla, rybáři na moři vědí, že bude teplo.','Vulkanický'],
  ['Cactini','L','C',[60,58,66,44,38],[26,104],74,75,1,LS.cact,'Každého zve do náruče a nikdo nechce. Usmívá se dál. Květ mu rozkvete, když se někdo odváží.','Objímavý'],
  ['Cactorro','L','C',[92,104,102,70,56],0,194,35,1,LS.cact,'Tančí celou noc a v klobouku nosí vodu pro žíznivé. Kdo s ním tančí, má druhý den bodlinky.','Taneční'],
- ['Snowmil','I','H',[78,58,74,86,50],0,122,70,3,LS.snow,'Objevuje se jen o Vánocích. Každý rok ho někdo postaví ze sněhu a on každý rok ožije.','Vánoční'],
- ['Pumpkeer','S','F',[70,66,66,92,72],0,126,70,2,LS.pump,'Přilétá, když se na podzim rozsvítí dýně. Straší jen ty, kdo se bojí rádi.','Dýňový'],
- ['Bunnegg','N','H',[74,60,64,76,96],0,120,70,0,LS.bunny,'Každé jaro si maluje nové vajíčko. To předchozí věnuje prvnímu, koho potká.','Velikonoční'],
+ ['Snowmil','I','H',[78,58,74,86,50],[24,233],122,70,3,LS.snow,'Objevuje se jen o Vánocích. Každý rok ho někdo postaví ze sněhu a on každý rok ožije.','Vánoční'],
+ ['Pumpkeer','S','F',[70,66,66,92,72],[24,235],126,70,2,LS.pump,'Přilétá, když se na podzim rozsvítí dýně. Straší jen ty, kdo se bojí rádi.','Dýňový'],
+ ['Bunnegg','N','H',[74,60,64,76,96],[24,237],120,70,0,LS.bunny,'Každé jaro si maluje nové vajíčko. To předchozí věnuje prvnímu, koho potká.','Velikonoční'],
  ['Cuppin','W','F',[54,40,56,62,48],[18,109],62,190,null,LS.cup,'Dva kousky cukru a je tvůj. Když se rozčílí, vyčká, až vychladne. On i čaj.','Šálkový'],
  ['Teapotle','W','F',[72,52,74,86,60],[36,110],142,90,null,LS.cup,'Píská, když se mu něco nelíbí. Sousedi si podle něj řídí hodinky na pátou.','Konvicový'],
  ['Samovarn','W','F',[98,74,102,124,66],0,236,45,null,LS.cup,'Rozpálený hostitel, který ještě nikoho nenechal odejít bez třetího šálku. Ani soupeře.','Samovarový'],
@@ -305,7 +308,13 @@ const SPD=[
  ['Tavernail','P','F',[136,84,116,140,42],0,250,35,2,LS.hospoda,'Hospoda, která přijede za tebou. Objednávej s předstihem, dorazí nejdřív ve čtvrtek.','Hospodský'],
  ['Cauldrimp','F','N',[50,62,50,58,54],[20,231],68,140,3,LS.pekar,'Čertík, který se narodil v kotli. Je v něm teplo, a tak odmítá vylézt i na procházku.','Kotlíkový'],
  ['Stovimp','F','N',[72,96,72,78,80],[42,232],156,70,3,LS.pekar,'Kamna na zádech topí i v létě. Do pytle ještě nikoho nedal, do trouby zatím jen chleba.','Kamnový'],
- ['Bakemoth','F','N',[116,140,112,88,68],0,250,35,3,LS.pekar,'Na zádech nese celou pekárnu i se dvěma učni. Kdo zlobí, dostane patku. Kdo je hodný, dostane ji taky.','Pekařský']];
+ ['Bakemoth','F','N',[116,140,112,88,68],0,250,35,3,LS.pekar,'Na zádech nese celou pekárnu i se dvěma učni. Kdo zlobí, dostane patku. Kdo je hodný, dostane ji taky.','Pekařský'],
+ ['Frostvale','I','H',[90,92,92,88,68],[44,234],182,55,3,LS.snow,'Sněhulák, který letos odmítl roztát. Mrkev si nechal, rampouch si přibral a na sáňkování už s nikým nečeká.','Mrazivý'],
+ ['Blizzagon','I','H',[116,124,112,104,74],0,262,30,3,LS.snow,'Kde dupne, tam zítra nejezdí vlaky. V hrudi mu ale pořád svítí to vánoční světýlko z prvního sněhu.','Kalamitní'],
+ ['Jack-O-Ghoul','S','F',[80,88,78,106,82],[44,236],184,55,2,LS.pump,'Kosu si půjčil na plevel. Zatím ji nevrátil a na plevel se nikdo radši neptá.','Strašidelný'],
+ ['Harvesthorn','S','F',[102,108,92,136,94],0,264,30,2,LS.pump,'O půlnoci obchází pole a počítá dýně. Když mu jedna chybí, vezme si místo ní první hlavu, která jde kolem.','Sklizňový'],
+ ['Leporivort','N','H',[82,96,76,78,106],[44,238],184,55,0,LS.bunny,'Rytíř řádu Velikého pátku. Kopí má kvetoucí, zbroj ze skořápky a trénuje na čokoládových soupeřích.','Rytířský'],
+ ['Ostarares','N','H',[108,110,98,108,108],0,264,30,0,LS.bunny,'Sedí na zlatém vejci a nikdo neví, co je uvnitř. Ona to ví, ale prozradí to až po koledě.','Jarní']];
 const SP=SPD.map((d,i)=>({id:i,n:d[0],t:d[2]?[d[1],d[2]]:[d[1]],b:{hp:d[3][0],atk:d[3][1],def:d[3][2],mag:d[3][3],spd:d[3][4]},ev:d[4]||null,xp:d[5],cr:d[6],s:d[7],ls:d[8],d:d[9],k:d[10],lg:d[11]||0}));
 const SPR=SP,SPN=SP.length;
 const ID={};SP.forEach(s=>ID[s.n]=s.id);

@@ -160,4 +160,10 @@ const FACT=[
 'Zavírá v deset. Domů ale dorazí až kolem čtvrté.',
 'Žalud na klacku peče tak dlouho, až je z něj uhlík. A pak si pochutná.',
 'Jeden roh mu pořád hoří. Aspoň nemusí hledat sirky.',
-'Otevřeno má od čtyř ráno. Pro rohlíky sem jezdí z Plzně i z Chebu.'];
+'Otevřeno má od čtyř ráno. Pro rohlíky sem jezdí z Plzně i z Chebu.',
+'Knoflíky na kabátě jsou uhlí. V zimě topí, v létě se tváří důležitě.',
+'Meteorologové mu posílají přání k narozeninám. Pro jistotu každý rok.',
+'Lucernu nosí, aby lidi viděli, že jde. Prý je to slušnost.',
+'Dýně kolem něj zpívají ve sboru. Repertoár má jednu písničku.',
+'Uši používá jako kormidlo. V zatáčkách je slyšet, jak pískají.',
+'Zlaté vejce pod ní je teplé. A občas se samo pootočí.'];

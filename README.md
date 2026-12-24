@@ -6,6 +6,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
+- **Sváteční evoluce a střed kola (5.8):** Snowmil → Frostvale → Blizzagon, Pumpkeer → Jack-O-Ghoul → Harvesthorn, Bunnegg → Leporivort → Ostarares (level 24 a 44). Devět nových útoků, tři filmy (Kalamitní stav, Sladkosti došly, Hody, hody), vlastní třpytivé barvy a živé efekty: sníh, dýně s fialovým plamenem a skákající kraslice. Všichni Milmoni stojí v souboji uprostřed kola podle těla, ne podle kraje obrázku
 - **Šnek s utopenci a čertík z kotle (5.7):** Utopling, Slimapeno, Tavernail (Jed/Oheň) a Cauldrimp, Stovimp, Bakemoth (Oheň/Zvěř), evoluce na levelu 20 a 42. Devět nových útoků od nakrájené cibule po čertí pec a dva filmy: Čtrnáct dní v nálevu a Upečeno do zlatova
 - **Šest nových rodin, 24 Milmonů (5.6):** plamínek s převodovkou (Cogwisp až Aeonforge), skleněný šnek (Glimshell až Celestiathan), opálová vážka (Nymphlit až Seraphex), hlubinná svítící rodina (Krilling až Nyxiarch), papírový drak (Foldeye až Myriafold) a robot z kostek (Polybit až Prismagnon). Každá má čtyři podoby, zadní pohled, 3 nové útoky a na konci vlastní film. Živé efekty: ozubená kola, papíroví jeřábi a hologram
 - **Kamenná rodina (5.5):** Cragling, Cragshell, Gemwyrm a Orogon mají novou podobu a konečně jsou čtyři. Cragling dostane na levelu 18 kamenné brnění a teprve z něj vyroste Gemwyrm
@@ -29,7 +30,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 - **Záda, která sedí (4.6):** přes 50 Milmonů má zezadu znovu udělané tělo, hlavu nebo ruce – dlaně jsou otočené od nás, hlava kouká na soupeře a pláště opravdu zakrývají záda
 - **Prohlídka všech 168 Milmonů (4.5):** 55 druhů má v souboji nová záda (38 z nich předtím ukazovalo otočený obličej), Fogling, Daggit, Excalibrand, Grimoirex a Globelisk mají čitelný obličej a z kreseb zmizely dírky a osamocené pixely
 - **Hádanka v každé aréně (4.5):** Aurelia pečeti sezón, Liána květy a liány, Ignáta balvany do lávy. K tomu dřívější klouzavý led u Maríny a teleporty u Oriona a Bořivoje. U vchodu tří nových hádanek stojí cedule s nápovědou
-- **Filmové Záře (4.4):** poslední podoby mají místo obyčejného úderu krátký film ve 2D/3D s létající kamerou. 49 Milmonů má film i útok úplně vlastní. B ho zkrátí, v Nastavení jde omezit
+- **Filmové Záře (4.4):** poslední podoby mají místo obyčejného úderu krátký film ve 2D/3D s létající kamerou. 52 Milmonů má film i útok úplně vlastní. B ho zkrátí, v Nastavení jde omezit
 - **Titán ve dvou (4.4):** s kamarádem naživo (nebo s bratránkem, kterého hraje hra) proti jednomu obrovi. Tři váhy se stropem levelu: Obr do 30, Kolos do 60, Prastarý do 100, takže to nikdo za druhého neodtáhne. Společný úder SPOLU a za deset srdíček legenda Duorion
 - **Živá krajina (4.4):** odrazy ve vodě a na ledu, stopy ve sněhu a písku, louže a duha po dešti, měsíc v jezeře, světlušky, motýli, vír listí, polární záře a paprsky při východu slunce
 - **Všech patnáct starších bojišť překreslených** ve dvojnásobném rozlišení a rozhýbaných: vodopád, láva, bouře, diváci, noční obloha podle hodin (4.4)
@@ -55,8 +56,8 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 - 8 měst a vesnic, 5 krajů, jeskyně, chrám, sopečný kráter a **6 arén** s vlastní hádankou i odznakem, 65 trenérů, zlý Tým Zatmění, titul šampiona a po něm velmistryně Zora
 - **Hra s kamarádem:** jeden založí místnost, druhý zadá čtyřpísmenný kód. Uvidíte se na mapě, můžete spolu bojovat a měnit si Milmony. Bez spojení jde vyzvat kamarádův tým přes kód týmu
-- **233 Milmonů**, 18 typů, legendy, které se ukážou jen v jedné sezóně
-- **Animace útoků** pro všech 18 typů, 258 útoků a **Záře**: nabije se během souboje a pustí jeden obrovský úder
+- **239 Milmonů**, 18 typů, legendy, které se ukážou jen v jedné sezóně
+- **Animace útoků** pro všech 18 typů, 267 útoků a **Záře**: nabije se během souboje a pustí jeden obrovský úder
 - **Události:** každý den něco jiného (hejna, zlatý den, padající hvězdy…) a svátky podle kalendáře. O Vánocích svítí v Kvítkově stromeček a v trávě běhá Snowmil
 - **Koloseum:** série soubojů za žetony a odměny
 - Den, noc a počasí podle skutečného času
