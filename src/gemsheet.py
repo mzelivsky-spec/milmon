@@ -24,7 +24,7 @@ def hra(c,b):
     e=ed&(L[...,0]<.42); z=ed&tel&~e; nb,ok=U.nearmean(L,m&~ed,m,1); nb=np.where(ok[...,None],nb,L); L[z]=U.ink(nb)[z]; e|=z
     PF=np.concatenate([PD,P4()]); r,_=U.quant(L,m,e,PF,np.concatenate([PO,PF[PF[:,0]<.45]]),50); r[~m]=0; return r
 if __name__=='__main__':
-    O=[np.array(Image.open(f'game_v491/assets/mons{b}.png').convert('RGBA')) for b in('','b')]; O=[np.concatenate([a,np.zeros((280,a.shape[1],4),np.uint8)]) for a in O]; z,c=int(sys.argv[2]),int(sys.argv[3]); ks=[int(a) for a in sys.argv[4:]]; w=190
+    O=[np.array(Image.open(f'game_v50/assets/mons{b}.png').convert('RGBA')) for b in('','b')]; O=[np.concatenate([a,np.zeros((560,a.shape[1],4),np.uint8)]) for a in O]; z,c=int(sys.argv[2]),int(sys.argv[3]); ks=[int(a) for a in sys.argv[4:]]; w=190
     f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',18); W,H=2*w*z,2*140*z+8; S=Image.new('RGB',(W*c,H*((len(ks)+c-1)//c)),(150,182,150)); d=ImageDraw.Draw(S)
     for i,k in enumerate(ks):
         x,y=i%c*W,i//c*H
