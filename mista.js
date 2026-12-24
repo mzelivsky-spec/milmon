@@ -12,32 +12,32 @@ Object.assign(WT,{
  pl3:[{Nimbo:2,Thornbeetle:1.8,Toastik:1,Milbud:.6},14,17],
  /* Cesta 2 a pobřeží */
  r3:[{Silkit:1.8,Fumeling:1.6,Jinglet:1.4,Claymite:1.1},17,19],
- r32:[{Lunik:2,Larvapour:1.5,Thornbeetle:1,Pantofel:.6},18,20],
+ r32:[{Lunik:2,Larvapour:1.5,Nymphlit:1.1,Thornbeetle:1,Pantofel:.6},18,20],
  r33:[{Cactini:1.8,Shishling:1.8,Balloonie:1.4,Nigirin:.7,Shibble:.25},19,22],
- f1:[{Tentapop:2,Shishling:1.2,Nigirin:1.2,Milfin:.8},17,24],
+ f1:[{Tentapop:2,Shishling:1.2,Nigirin:1.2,Krilling:.9,Milfin:.8},17,24],
  cave:[{Cragling:2,Orbitron:1.6,Claymite:1.4,Wickling:1,Truhlin:.35},22,26],
- fc:[{Sloppy:1.4,Tentapop:1.2,Polypup:1},22,27],
+ fc:[{Sloppy:1.4,Krilling:1.2,Tentapop:1.1,Polypup:1},22,27],
  /* Cesta 3 a Hvězdov */
- r4:[{Nappling:1.7,Maskling:1.4,Orbitron:1.2,Muffink:.5},27,29],
- r42:[{Flurriball:1.8,Foldle:1.3,Daggit:1.2,Ticklet:1},28,31],
+ r4:[{Nappling:1.7,Maskling:1.4,Cogwisp:1.3,Orbitron:1.1,Muffink:.5},27,29],
+ r42:[{Flurriball:1.8,Foldle:1.3,Daggit:1.2,Ticklet:1,Polybit:.6},28,31],
  r43:[{Glacub:1.8,Pagelet:1.3,Lunik:1.1,Nordlit:.7},28,31],
- hv:[{Beamlet:1.7,Nebulap:1.6,Maskling:1,Cosmite:.45},30,33],
+ hv:[{Beamlet:1.7,Nebulap:1.6,Foldeye:1.2,Maskling:1,Cosmite:.45},30,33],
  so:[{Wickling:1.7,Claymite:1.4,Fumeling:1,Chroni:.35,Runite:.12},31,34],
- f2:[{Tentapop:1.4,Milfin:1.2,Polypup:1,Tideling:.1},26,32],
+ f2:[{Tentapop:1.4,Milfin:1.2,Glimshell:1.05,Polypup:1,Tideling:.1},26,32],
  /* ostrovy */
  k1:[{Cactini:1.8,Balloonie:1.3,Cubrawl:1.2,Shishling:1},36,40],
  k2:[{Larvini:2,Milbud:1.4,Snaplet:1.2,Sproutlet:.6,Sheetle:.5},38,42],
- k22:[{Mantikid:1.6,Bulblit:1.5,Silkit:1.4,Finlet:.5},39,43],
- f3:[{Milfin:1.4,Tentapop:1.2,Finlet:.8,Tideling:.22},38,48],
+ k22:[{Mantikid:1.6,Bulblit:1.5,Silkit:1.4,Nymphlit:1.2,Finlet:.5},39,43],
+ f3:[{Milfin:1.4,Tentapop:1.2,Glimshell:1,Finlet:.8,Tideling:.22},38,48],
  k3:[{Cratlet:1.8,Milscorch:1.5,Toastik:1,Embit:.5},43,46],
  k32:[{Larvapour:1.6,Pebblit:1.5,Cragling:1.2,Cindrake:.8,Solkit:.1},44,48],
  krater:[{Cindrake:1.6,Cratlet:1.5,Embit:.7,Solkit:.22,Runite:.18},46,51],
- k4:[{Zaplet:1.6,Puffolt:1.6,Voltasp:1.3,Cosmite:.3},48,52],
- k42:[{Jinglet:1.6,Nimbo:1.5,Gramolin:1.3,Chroni:.3},50,54],
+ k4:[{Zaplet:1.6,Puffolt:1.6,Voltasp:1.3,Polybit:1.2,Cosmite:.3},48,52],
+ k42:[{Jinglet:1.6,Nimbo:1.5,Gramolin:1.3,Cogwisp:1,Chroni:.3},50,54],
  /* Říše ztracených věcí: level podle týmu */
  s1:[{Pantofel:2.2,Sheetle:1.7,Wickling:1},14,18],
  s2:[{Cuppin:1.8,Toastik:1.7,Muffink:1.7},14,18],
- s3:[{Pagelet:2,Foldle:1.8,Nappling:1},14,18],
+ s3:[{Pagelet:2,Foldle:1.8,Foldeye:1.2,Nappling:1},14,18],
  s4:[{Rollin:2,Daggit:1.3,Jinglet:1,Truhlin:.8},14,18]});
 Object.assign(HAB,{r1:'jih Cesty 1',r2:'střed Cesty 1',r2b:'palouk u Hvozdína',f0:'voda v údolí',plain:'západ Hromové pláně',pl2:'sever Hromové pláně',pl3:'jezírko na Hromové pláni',r3:'západ Cesty 2',r32:'střed Cesty 2',r33:'Cesta 2 u moře',f1:'moře u Perlova',cave:'Křišťálová jeskyně',fc:'jeskynní jezírko',r4:'jih Cesty 3',r42:'východ Cesty 3',r43:'horské louky',hv:'louky u Hvězdova',so:'Chrámová soutěska',f2:'horská jezera',k1:'Korálov',k2:'hlubina Lianova',k22:'Lianov u vody',f3:'moře u ostrovů',k3:'úpatí sopky',k32:'svah sopky',krater:'kráter sopky',k4:'sever Hromova',k42:'jih Hromova'});
 /* kolik odznaků je potřeba, než se tam dá dojít */
@@ -50,7 +50,7 @@ function misto(){if(G.map=='cave'||G.map=='krater')return G.map;if(G.map=='sen')
 /* ---------- kdo už se dá potkat ---------- */
 const DOMA=(()=>{const o={};for(const k in WT)for(const n in WT[k][0]){const i=ID[n];o[i]=Math.min(o[i]==null?9:o[i],TIER[k]);}return o;})(),tierOf=id=>{const t=DOMA[baseOf(id)];return t==null?9:t;},znamy=(id,o)=>tierOf(id)<=(G.badge||0)+(o||0);
 const MKEYS=k=>Object.keys(WT[k][0]).sort((a,b)=>WT[k][0][b]-WT[k][0][a]).map(n=>ID[n]),rodina=id=>{while(id!=null){if(G.got[id])return true;const e=SPR[id].ev;id=e?e[1]:null;}return false;},mistoN=k=>MKEYS(k).filter(rodina).length;
-SWM.push(['Shibble','r1'],['Zaplet','plain'],['Cubrawl','r2b'],['Lunik','r32'],['Ticklet','pl2'],['Nebulap','r2b'],['Orbitron','cave'],['Bulblit','r2'],['Mantikid','r2b'],['Fumeling','r3'],['Cosmite','hv'],['Glacub','r43'],['Silkit','r3'],['Jinglet','r3'],['Puffolt','plain'],['Larvini','r1'],['Wickling','cave'],['Nappling','r4'],['Cragling','cave'],['Larvapour','r32'],['Voltasp','plain'],['Cindrake','k32'],['Tentapop','f1'],['Pebblit','pl2'],['Cactini','r33'],['Sporelet','r2'],['Sproutlet','k2'],['Embit','k3'],['Finlet','f3']);
+SWM.push(['Nymphlit','r32'],['Cogwisp','r4'],['Foldeye','hv'],['Polybit','k4'],['Shibble','r1'],['Zaplet','plain'],['Cubrawl','r2b'],['Lunik','r32'],['Ticklet','pl2'],['Nebulap','r2b'],['Orbitron','cave'],['Bulblit','r2'],['Mantikid','r2b'],['Fumeling','r3'],['Cosmite','hv'],['Glacub','r43'],['Silkit','r3'],['Jinglet','r3'],['Puffolt','plain'],['Larvini','r1'],['Wickling','cave'],['Nappling','r4'],['Cragling','cave'],['Larvapour','r32'],['Voltasp','plain'],['Cindrake','k32'],['Tentapop','f1'],['Pebblit','pl2'],['Cactini','r33'],['Sporelet','r2'],['Sproutlet','k2'],['Embit','k3'],['Finlet','f3']);
 /* Den divností: jen tři uprchlíci na den, pro oba hráče stejní, když jsou stejně daleko */
 function divni(d){d=d||today();const L=[],o=[],rn=rngOf('div'+d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate());for(let i=108;i<145;i++)if(!evoFrom(i)&&znamy(i,1))L.push(i);while(L.length&&o.length<3)o.push(L.splice(Math.floor(rn()*L.length),1)[0]);return o;}
 /* ---------- cedule louky: siluety těch, které ještě nemáš ---------- */
@@ -77,6 +77,8 @@ async function gift(){if(!G.party.length){await say('Mia: Ahoj! Nejdřív si vyb
   await say(`Získal jsi Milmona ${SP[id].n} a k němu 1× Hvězdný bonbon!`);if(!vt)await say('Tým je plný, čeká na tebe v boxu v Léčebně.');await say('Mia: A ty zbylé dva jednou potkáš venku. Kde, to na tebe nepovím!');save();return;}}
 /* uvítání verze 5.5: kdo viděl 5.4, ví o Cragshellovi z geody */
 async function gift55(){const v=G.f.p54;G.f.p54=G.f.p55=1;AU.sfx('see');if(v)await say('Jasana: Cragshell už v geodě nebydlí, prý tam měl vysoký nájem. Místo ní si pořídil kamenné brnění. Sluší mu to!');else await say('Jasana: Konečně vím, kam Craglingové mizí! Na levelu 18 jim naroste kamenné brnění a říkají si Cragshell. Z něj je pak na levelu 36 Gemwyrm.');await say('Jasana: Celá rodina se nechala nově vyfotit. Žijí v Křišťálové jeskyni a na svahu sopky.');save();}
+/* uvítání verze 5.6: šest nových rodin */
+async function gift56(){G.f.p56=1;AU.sfx('see');await say('Jasana: Šest nových rodin! Přišly přes noc a všechny naráz. Papír do tiskárny mi došel u čtvrté.');await say('Jasana: Cogwisp je plamínek s převodovkou, z Nymphlita jednou bude opálová vážka a Krilling si svítí na cestu sám. Hned na Cestu 2 a k moři u Perlova!');await say('Jasana: Foldeye se složí z papíru, Polybit z kostek a Glimshell ze skla. Na toho posledního prosím nesahej mastnýma rukama.');await say('Jasana: Kdo z nich kde bydlí, najdeš na stránce Kdo kde žije. A na levelu 52 si vezmi sluneční brýle!');save();}
 /* uvítání verze 5.3 */
 async function gift53(){G.f.p53=1;AU.sfx('see');await say('Jasana: Milmoni se konečně usadili! Už neběhají všude všichni. Každá louka má jen pár druhů a na některé si musíš dojít.');await say('Jasana: Když vejdeš do trávy, vyjede cedule. Koho ještě nemáš, ten je na ní jen jako stín. A v nabídce START je nová stránka Kdo kde žije.');await say('Jasana: Kdo už je tvůj, ten samozřejmě zůstává. A změřila jsem je všechny znovu! Poslední podoby jsou teď opravdu největší. Dveře do laboratoře to nepřežily.');await rew([['uball',10],['vune',2]],'Na cestu dostáváš: ');save();}
 IKO['Kdo kde žije']=(x,y)=>{rr(x,y+1,16,14,'#3c6c34');rr(x+1,y+2,14,12,'#8cc868');for(const[a,b]of[[3,12],[6,13],[11,13],[13,11]]){r(x+a,y+b-4,1,4,'#3c8038');r(x+a+1,y+b-3,1,3,'#58a848');}dsk(x+8.5,y+6.5,3.4,'#c03040');dsk(x+8.5,y+6.5,1.4,'#ffffff');};
