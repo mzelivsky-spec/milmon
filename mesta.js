@@ -1,6 +1,6 @@
 'use strict';
 /* MILMON 6.6: domky, laboratoř, hvězdárna a síň velmistrů podle Milanových obrázků z Gemini. Obrázky dělá mesta66.py. */
-FILES.push('domy');
+FILES.push('domy','teren','stola');
 const DOV=150,DOM={house:[0,112,98],house2:[112,112,98],house_b:[224,112,98],house_y:[336,112,98],house_p:[448,112,98],lab:[560,196,141],obs:[756,110,119],kolo:[866,224,150]};
 for(const k in DOM)ATLAS[k]=[0,0,DOM[k][1],DOM[k][2]];
 const domX=b=>b.img=='obs'?Math.round((b.cx||b.x+1.5)*28-55):Math.round(b.x*28+b.w*14-DOM[b.img][1]/2);
