@@ -44,13 +44,13 @@ const haLoad65=haLoad;haLoad=function(){haLoad65();if(!G||WORLDS[G.map]||!ROOMS[
 /* svátečně: kudy vede girlanda a kde se kouří */
 Object.assign(GIRD,{house:10,house2:10,house_b:10,house_y:10,house_p:10,lab:11,kolo:12});Object.assign(GIRP,{10:[[4,56,56,56],[56,56,108,56]],11:[[4,86,40,86],[42,80,98,80],[98,80,154,80],[156,86,192,86]],12:[[4,65,60,65],[62,73,112,73],[112,73,162,73],[164,65,220,65]]});
 /* ---------- portréty vůdců: před soubojem i při řeči ---------- */
-FILES.push('portrety');
 const PORJ=['Aurelia','Marína','Orion','Liána','Ignáta','Bořivoj','Šampion Viktor','Zora'];
 /* obličeje na VS obrazovce až budou i pro hráče (Milan, DomiDick, Barča) */
 const VSOBL=0;
 const porOf=t=>{const q=/^(?:Vedoucí |Velmistryně )?(Aurelia|Marína|Orion|Liána|Ignáta|Bořivoj|Zora|Šampion Viktor):/.exec(String(t).replace(/\u0001/g,''));return q?PORJ.indexOf(q[1]):null;};
-function porVelky(i,x,y,z){if(!IMG.portrety)return;g.drawImage(IMG.portrety,i*184,0,184,184,x,y,184*z,184*z);}
 const PORB=[['#7cc46c','#3c7c44'],['#58c4d0','#20607c'],['#6470c0','#242c5c'],['#7cb850','#34602c'],['#f09050','#8c3420'],['#b088e0','#4c3480'],['#e0686c','#7c2434'],['#f0d890','#a87c38']];
+/* u textu je v rámečku hlava té postavičky, která mluví: stejný styl jako všechny postavy */
+const PORCH=[28,29,30,31,32,33,34,35];
 const say66=say;say=function(t,o){const p=say66(t,o);if(ui.msg&&mode=='world'){const i=porOf(t);if(i!=null)ui.msg.por=i;}return p;};
-const drawMsg66=drawMsg;drawMsg=function(){const m=ui.msg;if(m&&m.por!=null&&mode=='world'&&IMG.portrety){const X=14,Y=137,[a,b]=PORB[m.por];rr(X,Y,98,98,'#2c1c34');rr(X+1,Y+1,96,96,'#e8c060');rr(X+3,Y+3,92,92,'#8c5c24');r(X+5,Y+5,88,88,b);for(let i=0;i<6;i++){g.fillStyle=a;g.globalAlpha=.16+.05*i;g.beginPath();g.arc(X+49,Y+45,46-i*7,0,7);g.save();g.clip();g.fillRect(X+5,Y+5,88,88);g.restore();}g.globalAlpha=1;g.drawImage(IMG.portrety,m.por*88,184,88,88,X+5,Y+5,88,88);r(X+5,Y+93,88,2,'#8c5c24');}drawMsg66();};
+const drawMsg66=drawMsg;drawMsg=function(){const m=ui.msg;if(m&&m.por!=null&&mode=='world'){const X=14,Y=137,[a,b]=PORB[m.por];rr(X,Y,98,98,'#2c1c34');rr(X+1,Y+1,96,96,'#e8c060');rr(X+3,Y+3,92,92,'#8c5c24');r(X+5,Y+5,88,88,b);for(let i=0;i<5;i++)for(let j=0;j<5;j++)if((i+j)%2)r(X+5+i*17.6,Y+5+j*17.6,17.6,17.6,a+'30');g.save();g.beginPath();g.rect(X+5,Y+5,88,88);g.clip();const mz=m.n<9999&&m.p[m.i]&&m.n<m.p[m.i].join('').length&&(tick>>3)&1?1:0;g.drawImage(IMG.chars,PORCH[m.por]*256+14,0,36,38,X+49-48,Y+5-mz,96,96*38/36);g.restore();}drawMsg66();};
 {const C={boss:28,mar0:29,mar:29,ori0:30,ori:30,lia:31,ign0:32,ign:32,bor:33,r1:34,r2:34,r3:34,champ:34,zora:35},BG={gym3:17,gym4:10,gym5:9,gym6:11};for(const n of NPC){if(C[n.id]!=null)n.ch=C[n.id];if(BG[n.map]&&n.team)n.bg=BG[n.map];}}

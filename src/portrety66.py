@@ -14,7 +14,7 @@ def main():
     im=np.zeros((184+88,8*184,4),np.uint8)
     for i,(q,a) in enumerate(B):
         for H,y0 in((184,0),(88,184)): s=mc.kvant(male(q,a,H),72 if H>100 else 48); x=i*184+(184-s.shape[1])//2 if H>100 else i*88+(88-s.shape[1])//2; x0=max(0,x); im[y0:y0+H,x0:x0+s.shape[1]]=s[:, :im.shape[1]-x0]
-    Image.fromarray(im).save(f'{D}/assets/portrety.png'); v=Image.new('RGB',(im.shape[1],im.shape[0]),(168,48,72)); t=Image.fromarray(im); v.paste(t,(0,0),t); v.save('t/port.png')
+     v=Image.new('RGB',(im.shape[1],im.shape[0]),(168,48,72)); t=Image.fromarray(im); v.paste(t,(0,0),t); v.save('t/port.png')
     # postavičky
     c=np.array(Image.open('game_v65/assets/chars.png').convert('RGBA')); N=c.shape[1]//256; out=np.zeros((256,(N+8)*256,4),np.uint8); out[:,:c.shape[1]]=c
     vlas=['be6149','a54f39','6f2c1c','eb8e77']; R={
