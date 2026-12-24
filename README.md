@@ -6,6 +6,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
+- **Každý útok vypadá podle svého jména (5.2):** všech 205 útoků má vlastní efekt. Letí tousty, lžičky i domácí pantofle, ze země rostou kořeny a varhany, padá opona a Modrá obrazovka je opravdu modrá
 - **Šest nových rodin, 23 Milmonů (5.1):** bouřkové králíče, svítící cibulka, plamínek v kleci, spáč se lžičkami, kamenný hádek a housenka z lázní. Pět rodin má čtyři podoby, všechny končí božskou formou s vlastním filmem
 - **Přefocení bohové (5.1):** Noctisol, Genesilith, Tiamaris a dalších 15 Milmonů má novou podobu zepředu i zezadu. Nové živé efekty: runy, ohýbající se lžičky, lucerničky, sluneční koróna a gejzíry
 - **Nová podoba dalších 53 Milmonů (5.0):** startéři, šiby, masky, severní draci, dýmkaři, čajová rodinka, kapybara, dýňák, kobra a další, zepředu i zezadu
@@ -106,6 +107,7 @@ Oba potřebují internet a stejnou verzi hry. Telefony seznámí veřejný serve
 - `net.js`, `peerjs.min.js` – hra s kamarádem
 - `fun.js` – Taya a Kimi, pantofle, zprávy od bratránka, psí kousky a hlášky na titulce (tady se přidávají vtipy)
 - `mega.js` – Přenosomat, Polštář snů, Titán dne, Věž snů, vejce, randomizer, box, nastavení
+- `utoky.js` – efekty útoků: nakreslené předměty (UTV), pohyby a tabulka, který útok má co (UTK)
 - `lost.js` – Říše ztracených věcí: postavy, texty, legendy a kde žijí noví Milmoni
 - `title4.js` – filmové intro, titulní obrazovka, pozice a režimy hry
 - `aura.js` – stínové a hvězdné podoby, úplněk, padající hvězdy
