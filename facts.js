@@ -130,4 +130,4 @@ const FACT=[
 'Prádlo kolem něj uschne a hned zase zmokne.',
 'V neděli mu z komína voní kafe.',
 'Čaj uvaří jednou rukou. Druhou ho rovnou chladí.',
-'Kdo se u něj nezuje, do obýváku nesmí.'];
+'Když se svléká, nepadá z něj kůže, ale dlažba.'];

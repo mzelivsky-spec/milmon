@@ -6,7 +6,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
-- **Cragshell (5.4):** kamenná řada má konečně čtyři podoby. Cragling se na levelu 18 nastěhuje do geody a teprve z ní vyroste Gemwyrm
+- **Kamenná rodina (5.5):** Cragling, Cragshell, Gemwyrm a Orogon mají novou podobu a konečně jsou čtyři. Cragling dostane na levelu 18 kamenné brnění a teprve z něj vyroste Gemwyrm
 - **Každé místo má svou partu (5.3):** 32 míst a na každém jen tři až pět druhů. Další Milmoni přibývají cestou a s odznaky. Když vejdeš na louku, vyjede cedule se siluetami těch, které ještě nemáš, a v nabídce START je stránka Kdo kde žije
 - **Mia už nerozdává všechno (5.3):** za začátek a za každý odznak si vybereš jednoho ze tří, legendy až ke konci
 - **Velikosti dávají smysl (5.3):** 56 druhů je znovu převedených ve správné velikosti, čtvrté podoby jsou opravdu největší v souboji, na mapě i v Milmodexu

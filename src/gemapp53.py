@@ -14,10 +14,10 @@ for f in sorted(glob.glob('src/gem53_*.npz')):
     g=np.load(f)
     for s in g.files:
         k,b=map(int,s.rstrip('h').split('_')); o=g[s] if s[-1]=='h' else hra(g[s],b); y,x=k//10*164,k%10*236; At[b][y:y+164,x:x+236]=o; ys,xs=np.where(o[...,3]>0); M[k][2*b:2*b+2]=[int(xs.max()-xs.min()+1),int(164-ys.min())]; n+=1
-# 202 Cragshell: vlastní model sculpt/crag.py
-c=np.load('src/crag.npz'); M.append([0]*4)
-for b,s in enumerate('fb'):
-    r=c[s]; h,w=r.shape[:2]; o=np.zeros((164,236,4),np.uint8); x=(236-w)//2; o[163-h:163,x:x+w]=r; o=hra(o,b); At[b][20*164:21*164,2*236:3*236]=o; ys,xs=np.where(o[...,3]>0); M[202][2*b:2*b+2]=[int(xs.max()-xs.min()+1),int(164-ys.min())]
+# kamenná rodina podle obrázku z 24. 12. odpoledne (gem54.py); dřívější vlastní model Cragshella je v sculpt/crag.py
+M.append([0]*4); g=np.load('src/gem54.npz')
+for s in g.files:
+    k,b=map(int,s.split('_')); o=hra(g[s],b); y,x=k//10*164,k%10*236; At[b][y:y+164,x:x+236]=o; ys,xs=np.where(o[...,3]>0); M[k][2*b:2*b+2]=[int(xs.max()-xs.min()+1),int(164-ys.min())]
 assert T.count(M0)==1; open(D+'/meta.js','w').write(T.replace(M0,json.dumps(M,separators=(',',':'))))
 for b in(0,1): Image.fromarray(At[b]).save(f"{D}/assets/mons{'b' if b else ''}.png")
 print('vloženo',n,At[0].shape)

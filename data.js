@@ -268,7 +268,7 @@ const SPD=[
  ['Mothermal','F','W',[68,66,62,92,86],[36,200],150,70,1,LS.para,'Nahoře hoří, dole kape. Sám nad sebou drží vlastní počasí, většinou mlhu.','Termální'],
  ['Scaldknight','F','W',[88,104,88,106,94],[52,201],215,40,1,LS.para,'Rytíř s komínem na zádech. Do souboje jde, až když se mu uvaří voda na čaj.','Vroucí'],
  ['Pyraquon','F','W',[106,120,104,144,118],0,270,15,1,LS.para,'Oheň a voda se v něm konečně domluvily. Trvalo to tisíc let a pár vytopených kuchyní.','Božský',2],
- ['Cragshell','G','D',[74,78,106,62,44],[36,196],150,70,2,LS.skala,'Cragling, který se nastěhoval do geody jako rak poustevník. Nájem platí krystaly a návštěvám ukazuje obývák.','Geodový']];
+ ['Cragshell','G','D',[74,78,106,62,44],[36,196],150,70,2,LS.skala,'Dospívající had v kamenném brnění. Jantarový hřeben si leští o skálu, aby vypadal starší.','Pancéřový']];
 const SP=SPD.map((d,i)=>({id:i,n:d[0],t:d[2]?[d[1],d[2]]:[d[1]],b:{hp:d[3][0],atk:d[3][1],def:d[3][2],mag:d[3][3],spd:d[3][4]},ev:d[4]||null,xp:d[5],cr:d[6],s:d[7],ls:d[8],d:d[9],k:d[10],lg:d[11]||0}));
 const SPR=SP,SPN=SP.length;
 const ID={};SP.forEach(s=>ID[s.n]=s.id);
