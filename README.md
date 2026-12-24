@@ -6,6 +6,9 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
+- **Nová podoba dalších 53 Milmonů (5.0):** startéři, šiby, masky, severní draci, dýmkaři, čajová rodinka, kapybara, dýňák, kobra a další, zepředu i zezadu
+- **Devět úplně nových Milmonů (5.0):** ledoví vlci s uhlíkem v hrudi (Glacub, Rimane, Cryofernus), hvězdní pavouci (Silkit, Silkassin, Moirachne) a hudební stroje (Jinglet, Phonodrake, Orchestron). Tři nové filmy: Absolutní nula, Přestřižená nit osudu a Osudová symfonie
+- **Efekty na míru (5.0):** poslední podoby mají vlastní bouřkové mráčky, sopečné bomby, stuhy, rostoucí krystaly, souhvězdí, pavučinu, notovou osnovu nebo padající kód
 - **Větší obraz (4.9):** na mobilu drženém na výšku je obraz o čtvrtinu vyšší. V krajině je vidět dál, v souboji celé bojiště a malé pokoje jsou zvětšené. Od 4.9.1 jsou větší i křížek a tlačítka, velikost se řídí šířkou telefonu
 - **Foldle, Originor a Terrorix (4.9):** papíroví ptáci mají novou podobu a Errorix se na levelu 50 vyvine v čtyřrukého Terrorixe, jubilejní 170. druh
 - **Nová podoba 94 Milmonů (4.8):** osmdesát z nich je překreslených úplně, zepředu i zezadu, pejsci a startéři mají nová záda. Předlohy vznikly v generátoru obrázků, do pixelů a barev hry jsou převedené ručně laděnými skripty
@@ -17,7 +20,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 - **Záda, která sedí (4.6):** přes 50 Milmonů má zezadu znovu udělané tělo, hlavu nebo ruce – dlaně jsou otočené od nás, hlava kouká na soupeře a pláště opravdu zakrývají záda
 - **Prohlídka všech 168 Milmonů (4.5):** 55 druhů má v souboji nová záda (38 z nich předtím ukazovalo otočený obličej), Fogling, Daggit, Excalibrand, Grimoirex a Globelisk mají čitelný obličej a z kreseb zmizely dírky a osamocené pixely
 - **Hádanka v každé aréně (4.5):** Aurelia pečeti sezón, Liána květy a liány, Ignáta balvany do lávy. K tomu dřívější klouzavý led u Maríny a teleporty u Oriona a Bořivoje. U vchodu tří nových hádanek stojí cedule s nápovědou
-- **Filmové Záře (4.4):** poslední podoby mají místo obyčejného úderu krátký film ve 2D/3D s létající kamerou. 32 Milmonů má film i útok úplně vlastní. B ho zkrátí, v Nastavení jde omezit
+- **Filmové Záře (4.4):** poslední podoby mají místo obyčejného úderu krátký film ve 2D/3D s létající kamerou. 35 Milmonů má film i útok úplně vlastní. B ho zkrátí, v Nastavení jde omezit
 - **Titán ve dvou (4.4):** s kamarádem naživo (nebo s bratránkem, kterého hraje hra) proti jednomu obrovi. Tři váhy se stropem levelu: Obr do 30, Kolos do 60, Prastarý do 100, takže to nikdo za druhého neodtáhne. Společný úder SPOLU a za deset srdíček legenda Duorion
 - **Živá krajina (4.4):** odrazy ve vodě a na ledu, stopy ve sněhu a písku, louže a duha po dešti, měsíc v jezeře, světlušky, motýli, vír listí, polární záře a paprsky při východu slunce
 - **Všech patnáct starších bojišť překreslených** ve dvojnásobném rozlišení a rozhýbaných: vodopád, láva, bouře, diváci, noční obloha podle hodin (4.4)
@@ -43,7 +46,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 - 8 měst a vesnic, 5 krajů, jeskyně, chrám, sopečný kráter a **6 arén** s vlastní hádankou i odznakem, 65 trenérů, zlý Tým Zatmění, titul šampiona a po něm velmistryně Zora
 - **Hra s kamarádem:** jeden založí místnost, druhý zadá čtyřpísmenný kód. Uvidíte se na mapě, můžete spolu bojovat a měnit si Milmony. Bez spojení jde vyzvat kamarádův tým přes kód týmu
-- **170 Milmonů**, 18 typů, legendy, které se ukážou jen v jedné sezóně
+- **179 Milmonů**, 18 typů, legendy, které se ukážou jen v jedné sezóně
 - **Animace útoků** pro všech 18 typů, 231 útoků a **Záře**: nabije se během souboje a pustí jeden obrovský úder
 - **Události:** každý den něco jiného (hejna, zlatý den, padající hvězdy…) a svátky podle kalendáře. O Vánocích svítí v Kvítkově stromeček a v trávě běhá Snowmil
 - **Koloseum:** série soubojů za žetony a odměny

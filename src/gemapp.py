@@ -2,7 +2,7 @@
 import numpy as np, json, sys
 from PIL import Image
 from gemsheet import hra
-D=sys.argv[1]; At=[np.array(Image.open(f'game_v471/assets/mons{b}.png').convert('RGBA')) for b in('','b')]; T=open('game_v471/meta.js').read(); M=json.load(open('src/mons_meta.json')); M0=json.dumps(M,separators=(',',':')); M+=[[1,1,1,1],[1,1,1,1]];   # 168 = Symphoniel, 169 = Terrorix, jen z Gemini
+D=sys.argv[1]; At=[np.array(Image.open(f'game_v471/assets/mons{b}.png').convert('RGBA')) for b in('','b')]; T=open('game_v471/meta.js').read(); M=json.load(open('src/mons_meta.json')); M0=json.dumps(M,separators=(',',':')); M+=[[1,1,1,1] for _ in range(11)]; At=[np.concatenate([a,np.zeros((140,a.shape[1],4),np.uint8)]) for a in At]   # 168 Symphoniel, 169 Terrorix, 170 až 178 vlci, pavouci a muzikanti: jen z Gemini
 n=0
 for f in('src/gem.npz','src/gem2.npz','src/gem3.npz'):
     g=np.load(f)
