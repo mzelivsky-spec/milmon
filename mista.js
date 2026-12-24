@@ -3,8 +3,8 @@
 Object.assign(WT,{
  /* údolí */
  r1:[{Plumfinch:3,Capybo:3,Larvini:1.6,Snaplet:1.2,Shibble:.22},2,4],
- r2:[{Sloppy:2.4,Sporelet:2.2,Cuppin:1.4,Bulblit:1},5,7],
- r2b:[{Mantikid:2,Nebulap:2,Cubrawl:1.4,Beamlet:.8},6,9],
+ r2:[{Sloppy:2.4,Sporelet:2.2,Cuppin:1.4,Bulblit:1},5,8],
+ r2b:[{Mantikid:2,Nebulap:2,Cubrawl:1.4,Beamlet:.8},9,12],
  f0:[{Polypup:2.4,Tentapop:1.2,Milfin:.5},7,13],
  /* Hromová pláň */
  plain:[{Voltasp:2,Puffolt:1.8,Voltpup:1.4,Zaplet:1.3,Gramolin:.9},12,15],

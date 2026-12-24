@@ -13,9 +13,12 @@ function place(m){got(m.id);if(G.party.length<6){G.party.push(m);return true;}G.
 /* ---------- randomizer ---------- */
 let RZC=null;function rzMap(){const k=G.rz.s;if(RZC&&RZC.k==k)return RZC.m;const rnd=rngOf('rz'+k),L=[...Array(SPN).keys()].filter(i=>!UNIQ(i)&&(i<151||(G.rz.v||0)>=43)&&(i<155||(G.rz.v||0)>=44)).sort((a,b)=>sumB(a)-sumB(b)),m={};for(let i=0;i<L.length;i+=24){const g0=L.slice(i,i+24),s=g0.slice();for(let j=s.length-1;j>0;j--){const q=Math.floor(rnd()*(j+1));[s[j],s[q]]=[s[q],s[j]];}g0.forEach((x,j)=>m[x]=s[j]);}RZC={k,m};return m;}
 const sumB=id=>{const b=SPR[id].b;return b.hp+b.atk+b.def+b.mag+b.spd;};
+/* od jakého levelu může daná podoba existovat; vekOk vrátí nejvyšší podobu rodiny, která na ten level už smí */
+let MINL=null;function minLv(id){if(!MINL){MINL={};for(let z=1;z;){z=0;for(const s of SPR)if(s.ev&&s.ev[1]!=null){const v=Math.max(s.ev[0],MINL[s.id]||1);if((MINL[s.ev[1]]||1)<v){MINL[s.ev[1]]=v;z=1;}}}}return MINL[id]||1;}
+function vekOk(id,lv){for(let p;lv<minLv(id)&&(p=SPR.find(s=>s.ev&&s.ev[1]==id));)id=p.id;return id;}
 function rzId(id){if(!G||!G.rz||G.rz.m!=1)return id;const m=rzMap();return m[id]==null?id:m[id];}
 const rzSt=i=>{if(!G.rz||G.rz.m!=1)return i*3;const rnd=rngOf('st'+G.rz.s),L=SPR.filter(s=>s.ev&&!UNIQ(s.id)&&baseOf(s.id)==s.id&&SPR[s.ev[1]].ev).map(s=>s.id),o=[];while(o.length<3){const q=L[Math.floor(rnd()*L.length)];if(!o.includes(q))o.push(q);}return o[i];};
-function reMk(m,id){const q=mk(id,m.lv);if(m.sh)q.sh=1;if(m.it)q.it=m.it;return q;}
+function reMk(m,id){const q=mk(vekOk(id,m.lv),m.lv);if(m.sh)q.sh=1;if(m.it)q.it=m.it;return q;}
 /* volá se na začátku každého souboje: randomizer a režim Tvrďák */
 function foesIn(foes,o){if(o.net||o.fix||!G.rz)return foes;const lg=o.intro&&!/^Ze tmy/.test(o.intro);if(G.rz.m==3)return lg?foes:foes.map(m=>{const q=mk(m.id,Math.min(100,m.lv+1+Math.ceil(m.lv*(o.boss?.16:.1))));if(m.sh)q.sh=1;if(m.it)q.it=m.it;return q;});return lg?foes:foes.map(m=>UNIQ(m.id)?m:reMk(m,rzId(m.id)));}
 /* ---------- Přenosomat doktora Lepiče: typ, vloha nebo útok z jednoho Milmona na druhého ---------- */
