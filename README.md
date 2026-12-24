@@ -6,6 +6,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
+- **Fitko Desáté koleno (5.9.1):** jednou denně si s bratrancem zacvičíš. Osm opakování na přesnost, biceps, ramena nebo nohy, a tabule, která počítá dny bez nohou
 - **Bratranci a Barča (5.9):** tři nové postavičky (Milan, DomiDick a Barča), na výběr v Jméno a vzhled. Barča doma v Kvítkově rozhoduje spory, vyzývá na souboj a posílá zprávy. S bratrancem se dá jednou denně zajít na jídlo a hra počítá, kdo komu kolik večeří dluží
 - **Sváteční evoluce a střed kola (5.8):** Snowmil → Frostvale → Blizzagon, Pumpkeer → Jack-O-Ghoul → Harvesthorn, Bunnegg → Leporivort → Ostarares (level 24 a 44). Devět nových útoků, tři filmy (Kalamitní stav, Sladkosti došly, Hody, hody), vlastní třpytivé barvy a živé efekty: sníh, dýně s fialovým plamenem a skákající kraslice. Všichni Milmoni stojí v souboji uprostřed kola podle těla, ne podle kraje obrázku
 - **Šnek s utopenci a čertík z kotle (5.7):** Utopling, Slimapeno, Tavernail (Jed/Oheň) a Cauldrimp, Stovimp, Bakemoth (Oheň/Zvěř), evoluce na levelu 20 a 42. Devět nových útoků od nakrájené cibule po čertí pec a dva filmy: Čtrnáct dní v nálevu a Upečeno do zlatova
