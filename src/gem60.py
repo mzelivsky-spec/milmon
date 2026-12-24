@@ -97,17 +97,7 @@ def prevod(I,k,n=84):
     p,z,H,pr=FA[k]; T=[telo(I,k,b,*bx,pr) for b,bx in enumerate((p,z))]; hs=[np.ptp(np.where(t[1])[0])+1 for t in T]; c=hs[0]/(H-2); R=[]; SW=np.array([1,2.6,2.6])
     for b,t in enumerate(T):
         h=min(159,round(hs[b]/c)); C,m,Cg,a=zmensi(*t,h); L=obrys(ostre(C,m),m); R.append((L,m,Cg,a))
-    v=np.concatenate([L[m] for L,m,_,_ in R])*SW; K,_=kmeans2(v[np.random.RandomState(2).choice(len(v),min(26000,len(v)),replace=False)],n,iter=40,minit='++',seed=7); out=[]
-    for L,m,Cg,a in R:
-        d=np.full(m.shape,-1); vv=L[m]*SW; d[m]=((vv[:,None]-K[None])**2).sum(2).argmin(1)
-        # osamocené skoro stejné tečky splynou s okolím, výrazné detaily zůstanou
-        for _ in range(2):
-            Q=np.stack([np.roll(np.roll(d,dy,0),dx,1) for dy,dx in((0,1),(0,-1),(1,0),(-1,0))],-1); sam=m&~(Q==d[...,None]).any(-1); ys,xs=np.where(sam)
-            for y,x in zip(ys,xs):
-                q=[i for i in Q[y,x] if i>=0]
-                if q: j=min(q,key=lambda i:((K[i]-K[d[y,x]])**2).sum()); d[y,x]=j if ((K[j]-K[d[y,x]])**2).sum()<.0042 else d[y,x]
-        o=np.zeros(m.shape+(4,),np.uint8); al=np.array([0,60,105,150,195])[np.digitize(a,[.10,.24,.42,.62])]; al[m]=0; o[...,:3]=np.clip(np.round(Cg/10)*10,0,255); o[...,3]=al; o[al==0]=0; o[m,:3]=np.clip(G3.rgb(K[d[m]]/SW),0,255); o[m,3]=255; out.append(o)
-    return out
+    import prevod2; return prevod2.dokonci(R,n,k)[0]   # sytost dorovnaná na starší várky, společné barvy předku a zad
 if __name__=='__main__':
     jen=[int(a) for a in sys.argv[1:]] or list(FA); I=uprav(np.array(Image.open(f'src/gem_predlohy/{F}-image.jpg').convert('RGB')).astype(np.float32))
     try: R=dict(np.load('src/gem60.npz')) if len(jen)<9 else {}

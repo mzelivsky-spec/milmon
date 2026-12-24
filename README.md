@@ -6,6 +6,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
+- **Živější barvy (6.1):** 78 Milmonů z posledních várek je znovu převedených z předloh s vlastními barvami a sytostí sladěnou se zbytkem hry
 - **Tři nové rodiny (6.0):** Mornie, Reaperaph a Mortangel (Stín/Světlo), Miralet, Phantoma a Illusior (List/Mysl), Voltpup, Sparkblitz a Voltastrike (Blesk/Boj). Devět nových útoků, tři filmy a druhý atlas, takže je zase místo na další
 - **Fitko Desáté koleno (5.9.1):** jednou denně si s bratrancem zacvičíš. Osm opakování na přesnost, biceps, ramena nebo nohy, a tabule, která počítá dny bez nohou
 - **Bratranci a Barča (5.9):** tři nové postavičky (Milan, DomiDick a Barča), na výběr v Jméno a vzhled. Barča doma v Kvítkově rozhoduje spory, vyzývá na souboj a posílá zprávy. S bratrancem se dá jednou denně zajít na jídlo a hra počítá, kdo komu kolik večeří dluží
