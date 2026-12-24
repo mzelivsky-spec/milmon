@@ -90,6 +90,12 @@ def oprav(k,b,a):
         pryc(a,(box(66,77,132,144)|box(78,84,132,141)|box(66,96,154,163)|box(136,170,160,163)|box(40,55,62,82)|box(182,192,60,72))&(tan|sv) if not b else box(164,175,142,163)&(tan|sv))
     # osamocené zbytky do čtyř bodů pryč, dírky do dvou bodů zacelit
     v=a[...,3]>0; lb,n=nd.label(v,np.ones((3,3))); s=nd.sum(v,lb,range(1,n+1)); pryc(a,np.isin(lb,[i+1 for i in range(n) if s[i]<4])); v=a[...,3]>0; lb,n=nd.label(~v); s=nd.sum(~v,lb,range(1,n+1)); zalij(a,np.isin(lb,[i+1 for i in range(n) if s[i]<=2])); return a
+# zrcadlově otočená záda: v souboji má hráčův Milmon stát čelem k soupeři, tedy doprava
+ZRC=(22,31,32,35,41,124,232,245,246)
+def fjord(a):
+    """Fjordrake zezadu: tělo stálo doleva a hlava koukala doprava; tělo otočit, hlavu s parohy nechat"""
+    y,x=np.mgrid[:a.shape[0],:a.shape[1]]; h=(a[...,3]>0)&(x<=139)&(((y<65)&(x>=85))|((y>=65)&(y<85)&(x>=96))|((y>=85)&(y<=95)&(x>=100)))
+    t=a.copy(); t[h]=0; o=t[:,::-1].copy(); yy,xx=np.where(h); lb,n=nd.label(o[...,3]>0,np.ones((3,3))); sz=nd.sum(o[...,3]>0,lb,range(1,n+1)); o[np.isin(lb,[i+1 for i in range(n) if sz[i]<12])]=0; o[yy,xx+7]=a[yy,xx]; return o
 def vse(R):
     """R: slovník 'druh_strana' → políčko; upraví na místě"""
     o={}
@@ -98,5 +104,9 @@ def vse(R):
         if 86<=k<=93 or f'{k}_1' not in R: continue
         q=zesvetli([R[f'{k}_{b}'] for b in(0,1)])
         if q: o[k]=round(q,2)
-    print('zesvětlení',o); return R
+    print('zesvětlení',o)
+    for k in ZRC:   # záda, která koukala od soupeře (6.7.1)
+        R[f'{k}_1']=R[f'{k}_1'][:,::-1].copy()
+    R['159_1']=fjord(R['159_1'])
+    return R
 if __name__=='__main__': np.savez_compressed(sys.argv[2],**vse(dict(np.load(sys.argv[1]))))

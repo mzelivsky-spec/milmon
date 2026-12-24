@@ -6,6 +6,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
+- **Oprava směrů (6.7.1):** na titulní obrazovce jdou všichni tam, kam se koukají, a v čele jsou Milan s Tayou a DomiDick s Kimi. Deset Milmonů, kteří v souboji stáli zády k soupeři, je otočených správně.
 - **Každý odznak otevře další cestu (6.7):** Milmoni se s odznaky učí Kácení, Plavbu, Světlo, Sílu, Chůzi po lávě a Proud. Překážky stojí i na hlavní cestě: trní, potok v jeskyni, temná Hvězdná štola pod Vrcholem šampionů, balvany, láva a rozvaděč u Zlaté síně. Po moři i jezerech se dá jezdit na Milmonovi, v kráteru i po lávě. Ve všech krajích je 25 tajných míst s odměnami. Ve hře ve dvou je kamarád vidět ve své skutečné postavičce, i když zrovna pluje.
 - **Nová města a bojiště (6.6):** domky, laboratoř, hvězdárna a síň velmistryně mají nové budovy i vnitřky, nábytek něco řekne. Dvanáct nových pozadí soubojů s vlastním životem (déšť v elektrárně, láva, ohně v síni). Vůdci arén mají nové postavičky ve stejném stylu jako hráč.
 - **Šest nových arén (6.5):** každá aréna má vlastní budovu, velký vnitřek a přestavěnou hádanku. Aurelia: velké pečeti a sochy sezón. Marína: ledová hala s kameny a mušlemi, které drží. Orion: devět komnat mezi hvězdami a po výhře hvězdný most. Liána: bludiště s trním dvou barev. Ignáta: balvany do lávopádů. Bořivoj: plošiny nad elektrárnou, tři páky a blesková bariéra.
