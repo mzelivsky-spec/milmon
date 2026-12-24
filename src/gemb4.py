@@ -35,7 +35,7 @@ def maska(I,bg,k,b=0):
         return I.copy(),m
     I=I.copy(); r,g,b_=I[...,0].copy(),I[...,1].copy(),I[...,2].copy()
     if bg=='m':
-        q=np.minimum(r,b_)-g; m=(q<62)|((q<135)&(g>92)&(r>190)&(k not in(11,63))); kr=nd.distance_transform_edt(m)<4; z=m&(q>26)&kr&(g<92); I[z,0]=g[z]*.8+14; I[z,2]=g[z]*.7+14
+        q=np.minimum(r,b_)-g; m=(q<(112 if k==50 else 62))|((q<135)&(g>92)&(r>190)&(k not in(11,63)))|((k==63)&(q<118)&(r<222));  kr=nd.distance_transform_edt(m)<4; z=m&(q>26)&kr&(g<92); I[z,0]=g[z]*.8+14; I[z,2]=g[z]*.7+14
     else:
         q=g-np.maximum(r,b_); t=b_>=.62*g; m=(q<34)|(t&(q<(110 if k in(78,80) else 92))); I[...,1]=np.where(q>0,np.maximum(r,b_)+np.where(t,q*.3,0),g)
     dal=nd.distance_transform_edt(q<170)>7; m|=dal&(q<140)&(True if bg=='m' else b_>=.62*g)   # barva podobná pozadí uvnitř těla (fialový klobouk, světélka)

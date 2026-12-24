@@ -3,13 +3,13 @@ Předem srovná záda s předkem (ocasy, hůl, plamen) a odstraní zem pod noham
 import numpy as np, sys, cv2
 from PIL import Image
 from scipy import ndimage as nd
-import gemb3 as G3
+import gemb3 as G3, zadky
 from gemvel import bunka
 F='05303abd'; POZ=np.array([149,160,171],np.float32)
 # druh: (předek x0,x1,y0,y1), (záda …), výška, práh pozadí
 FA={239:((66,190,112,236),(258,380,112,236),96,.045),240:((28,222,298,460),(230,420,298,460),138,.05),241:((12,226,518,724),(227,434,518,724),160,.05),
-    242:((505,650,116,236),(700,840,116,236),96,.06),243:((486,660,298,460),(694,858,298,460),134,.055),244:((474,670,516,722),(676,872,516,722),160,.05),
-    245:((960,1086,118,236),(1160,1292,118,236),94,.06),246:((950,1104,298,460),(1140,1302,298,460),134,.06),247:((912,1118,522,722),(1124,1320,522,722),160,.055)}
+    242:((505,650,116,236),(700,840,116,236),96,.06),243:((486,660,298,460),(694,858,298,460),134,.055),244:((468,670,516,722),(676,872,516,722),160,.05),
+    245:((960,1086,118,236),(1160,1292,118,236),94,.06),246:((941,1104,298,460),(1140,1302,298,460),134,.06),247:((912,1121,522,722),(1124,1320,522,722),160,.055)}
 def pl(P,z,o,sh): m=np.zeros(sh,np.uint8); cv2.fillPoly(m,[np.round(np.array(P,float)/z+np.array(o)).astype(np.int32)],1); return m>0
 def lab_d(I): L=G3.lab(I); B=G3.lab(np.array([[[149,160,171]]],np.float32))[0,0]; return L,np.sqrt((((L-B)*np.array([1,1.6,1.6]))**2).sum(2))
 def uprav(I):
@@ -46,7 +46,7 @@ ZARE=[(66,80,176,236,.15),(80,98,222,236,.15),(97,104,206,236,.13),(338,380,176,
       (478,526,520,592,.17),(816,872,520,592,.13,.58),(1136,1192,640,684,.12),(1268,1314,640,684,.12),(613,645,558,592,.13),(626,653,618,666,.14),(482,522,634,670,.12),(498,534,320,364,.085),(600,648,322,372,.14),(805,856,326,372,.085),(505,552,176,212,.12)]
 # lucerny jsou světlé skoro jako pozadí, proto napevno; PLNE = záda bez děr
 LUC={(239,0):[(79,194),(84,187),(92,187),(97,194),(96,218),(92,222),(84,222),(79,218)],(240,0):[(158,393),(163,389),(168,389),(174,393),(173,412),(170,415),(161,415),(158,412)],(240,1):[(277,391),(282,386),(289,386),(294,391),(293,410),(290,414),(281,414),(278,410)]}
-PLNE={(239,0):60,(244,1):150,(242,0):60,(242,1):60,(243,1):60,(239,1):60,(240,0):26,(240,1):30}
+PLNE={(239,0):60,(244,1):150,(242,0):60,(242,1):60,(243,1):60,(239,1):60,(240,0):26,(240,1):30,(241,1):220}
 def telo(I,k,b,x0,x1,y0,y1,pr):
     """maska těla a záře ve čtyřnásobném rozlišení"""
     J=I[y0:y1,x0:x1]; H,W=J.shape[:2]; J4=np.clip(cv2.resize(J,(W*S4,H*S4),interpolation=cv2.INTER_LANCZOS4),0,255); L4=G3.lab(J4); D=np.sqrt((((L4-BGL)*np.array([1,1.6,1.6]))**2).sum(2)); D=cv2.GaussianBlur(D,(0,0),1.1)
@@ -96,7 +96,7 @@ def prevod(I,k,n=84):
     from scipy.cluster.vq import kmeans2
     p,z,H,pr=FA[k]; T=[telo(I,k,b,*bx,pr) for b,bx in enumerate((p,z))]; hs=[np.ptp(np.where(t[1])[0])+1 for t in T]; c=hs[0]/(H-2); R=[]; SW=np.array([1,2.6,2.6])
     for b,t in enumerate(T):
-        h=min(159,round(hs[b]/c)); C,m,Cg,a=zmensi(*t,h); L=obrys(ostre(C,m),m); R.append((L,m,Cg,a))
+        h=zadky.h(k,b,min(159,round(hs[b]/c))); C,m,Cg,a=zmensi(*t,h); L=obrys(ostre(C,m),m); R.append((L,m,Cg,a))
     import prevod2; return prevod2.dokonci(R,n,k)[0]   # sytost dorovnaná na starší várky, společné barvy předku a zad
 if __name__=='__main__':
     jen=[int(a) for a in sys.argv[1:]] or list(FA); I=uprav(np.array(Image.open(f'src/gem_predlohy/{F}-image.jpg').convert('RGB')).astype(np.float32))

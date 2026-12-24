@@ -27,7 +27,7 @@ def maska(k,b,d,I):
 def cells():
     I,d=hlavni()
     for k,(x0,x1) in zip(KS,X):
-        for b,(y0,y1) in enumerate(Y): J=I[y0:y1,x0:x1]; yield k,b,J.astype(float),maska(k,b,d[y0:y1,x0:x1],J)
+        for b,(y0,y1) in enumerate(Y if k!=197 else ((0,255),(316,560))): J=I[y0:y1,x0:x1]; yield k,b,J.astype(float),maska(k,b,d[y0:y1,x0:x1],J)
 if __name__=='__main__':
     R={}
     for k,b,I,m in cells():

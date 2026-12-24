@@ -39,6 +39,12 @@ for f in('src/gem61b.npz','src/gem61.npz'):
     g=np.load(f)
     for s in g.files:
         k,b=map(int,s.split('_')); o=g[s]; y,x=k//10*164,k%10*236; At[b][y:y+164,x:x+236]=o; ys,xs=np.where(o[...,3]>127); M[k][2*b:2*b+2]=[int(xs.max()-xs.min()+1),int(164-ys.min())]
+# starší várky 1 až 169 stejným převodem (6.2, prevod4.py) a ruční dočištění výřezů u všech (opravy62.py)
+R={}
+for f in('src/gem60.npz','src/gem61b.npz','src/gem61.npz','src/gem62.npz'): R.update(np.load(f))
+import opravy62; opravy62.vse(R)
+for s,o in R.items():
+    k,b=map(int,s.split('_')); Z,j=(At[b],k) if k<240 else (A2[b],k-240); y,x=j//10*164,j%10*236; Z[y:y+164,x:x+236]=o; ys,xs=np.where(o[...,3]>127); M[k][2*b:2*b+2]=[int(xs.max()-xs.min()+1),int(164-ys.min())]
 import stred
 MOF=stred.tabulka(At,240)+stred.tabulka(A2,len(M)-240)   # o kolik je tělo mimo střed obrázku (předek, záda), podle toho se staví na bojiště
 assert T.count(M0)==1; open(D+'/meta.js','w').write(T.replace(M0,json.dumps(M,separators=(',',':')))+'\nconst MOF='+json.dumps(MOF,separators=(',',':'))+';\n')

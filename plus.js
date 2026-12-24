@@ -1,6 +1,6 @@
 'use strict';
 /* MILMON 2.7: míčky, vlohy, typy, trofeje, třpytivá místa, denní dárek, průvodce, zálohy a appka */
-const VER='6.1',N1=(k,n)=>{G.n=G.n||{};G.n[k]=(G.n[k]||0)+(n==null?1:n);},NC=k=>(G.n&&G.n[k])||0;
+const VER='6.2',N1=(k,n)=>{G.n=G.n||{};G.n[k]=(G.n[k]||0)+(n==null?1:n);},NC=k=>(G.n&&G.n[k])||0;
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
 async function rew(L,pre){for(const[k,n]of L)give(k,n);AU.sfx('item');await say((pre||'Dostal jsi: ')+L.map(([k,n])=>`${n}× ${ITEMS[k].n}`).join(', ')+'!');}
 /* ---------- chytání ---------- */
