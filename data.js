@@ -261,13 +261,14 @@ const SPD=[
  ['Telekarat','M','K',[70,48,72,106,70],[36,193],150,70,1,LS.lzic,'Ohne lžičku pohledem. Narovnat ji zpátky neumí, takže má v kuchyni zákaz.','Lžičkový'],
  ['Spoonarch','M','K',[88,64,92,138,86],[52,194],215,40,1,LS.lzic,'Mistr příboru a všech klíčů. Do jídelny chodí zásadně první a polévku míchá na dálku.','Příborový'],
  ['Aurumind','M','K',[108,82,112,166,116],0,270,15,1,LS.lzic,'Zlatá mysl vesmíru. Ohýbá prostor, čas i vidličky, ale ty jen z recese.','Božský',2],
- ['Cragling','G','D',[54,56,70,40,40],[22,196],70,120,2,LS.skala,'Kamenný hádek, kterému roste krystal. Schovává se mezi oblázky, ale mrká, takže ho každý najde.','Oblázkový'],
- ['Gemwyrm','G','D',[92,106,118,70,54],[48,197],165,55,2,LS.skala,'Sní kus hory a za týden mu z ní na hřbetě vyrazí drahokamy. Klenotníci mu nosí šutry k svačině.','Drahokamový'],
+ ['Cragling','G','D',[54,56,70,40,40],[18,202],66,130,2,LS.skala,'Kamenný hádek, kterému roste krystal. Schovává se mezi oblázky, ale mrká, takže ho každý najde.','Oblázkový'],
+ ['Gemwyrm','G','D',[98,118,128,76,60],[52,197],215,40,2,LS.skala,'Sní kus hory a za týden mu z ní na hřbetě vyrazí drahokamy. Klenotníci mu nosí šutry k svačině.','Drahokamový'],
  ['Orogon','G','D',[122,146,152,98,70],0,265,18,2,LS.skala,'Když se převalí, vznikne pohoří. Ocasem provrtal tolik tunelů, že mu metro posílá vánoční přání.','Božský',2],
  ['Larvapour','F','W',[50,46,46,60,62],[18,199],66,130,1,LS.para,'Housenka z lázní. Kudy letí, tam se orosí okna a všem se zkroutí vlasy.','Lázeňský'],
  ['Mothermal','F','W',[68,66,62,92,86],[36,200],150,70,1,LS.para,'Nahoře hoří, dole kape. Sám nad sebou drží vlastní počasí, většinou mlhu.','Termální'],
  ['Scaldknight','F','W',[88,104,88,106,94],[52,201],215,40,1,LS.para,'Rytíř s komínem na zádech. Do souboje jde, až když se mu uvaří voda na čaj.','Vroucí'],
- ['Pyraquon','F','W',[106,120,104,144,118],0,270,15,1,LS.para,'Oheň a voda se v něm konečně domluvily. Trvalo to tisíc let a pár vytopených kuchyní.','Božský',2]];
+ ['Pyraquon','F','W',[106,120,104,144,118],0,270,15,1,LS.para,'Oheň a voda se v něm konečně domluvily. Trvalo to tisíc let a pár vytopených kuchyní.','Božský',2],
+ ['Cragshell','G','D',[74,78,106,62,44],[36,196],150,70,2,LS.skala,'Cragling, který se nastěhoval do geody jako rak poustevník. Nájem platí krystaly a návštěvám ukazuje obývák.','Geodový']];
 const SP=SPD.map((d,i)=>({id:i,n:d[0],t:d[2]?[d[1],d[2]]:[d[1]],b:{hp:d[3][0],atk:d[3][1],def:d[3][2],mag:d[3][3],spd:d[3][4]},ev:d[4]||null,xp:d[5],cr:d[6],s:d[7],ls:d[8],d:d[9],k:d[10],lg:d[11]||0}));
 const SPR=SP,SPN=SP.length;
 const ID={};SP.forEach(s=>ID[s.n]=s.id);

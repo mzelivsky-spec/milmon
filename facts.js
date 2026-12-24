@@ -129,4 +129,5 @@ const FACT=[
 'V sauně by vydržel pořád. Vlastně je sauna.',
 'Prádlo kolem něj uschne a hned zase zmokne.',
 'V neděli mu z komína voní kafe.',
-'Čaj uvaří jednou rukou. Druhou ho rovnou chladí.'];
+'Čaj uvaří jednou rukou. Druhou ho rovnou chladí.',
+'Kdo se u něj nezuje, do obýváku nesmí.'];
