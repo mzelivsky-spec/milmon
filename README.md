@@ -6,6 +6,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
+- **Celá hra v pixelech (6.3):** filmy, evoluce, úvod i scény se kreslí v pixelové mřížce místo hladkých tvarů. Každá aréna, Léčebna, laboratoř i síň velmistrů má vlastní budovu, sedm jeskyní a arén je uvnitř nově namalovaných, odznaky jsou broušené drahokamy v novém pouzdře, titulní obrazovka má nové hory, kopce a vesničky. Nové kulisy má fitko, restaurace, večer na gauči i plavba a kapr Karel je konečně fešák.
 - **Jeden styl pro všechny (6.2):** i starší Milmoni jsou převedení z předloh stejně jako ti noví, takže mají čistší kresbu. 34 mláďat a druhých podob je zezadu větší, tmaví jsou světlejší a u všech 248 jsou zkontrolované a dočištěné výřezy. V týmu poskakují malé pixelové ikony, i ve třpytivých, stínových a hvězdných barvách
 - **Živější barvy (6.1):** 78 Milmonů z posledních várek je znovu převedených z předloh s vlastními barvami a sytostí sladěnou se zbytkem hry
 - **Tři nové rodiny (6.0):** Mornie, Reaperaph a Mortangel (Stín/Světlo), Miralet, Phantoma a Illusior (List/Mysl), Voltpup, Sparkblitz a Voltastrike (Blesk/Boj). Devět nových útoků, tři filmy a druhý atlas, takže je zase místo na další

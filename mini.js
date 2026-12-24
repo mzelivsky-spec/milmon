@@ -12,3 +12,6 @@ function drawMik(m,cx,by,sel,z){z=z||4/3;const hp=m.hp/stats(m).hp,sp=hp<=0?0:hp
  if(sh>1&&hp>0){g.globalAlpha=.45+.35*Math.sin(tick*.09);g.drawImage(miniGlow(m.id,sh),x-z,y-z+(f&&!sel?z:0),(MNW+2)*z,(MNH+2)*z);}g.globalAlpha=A;
  if(!f||sel)g.drawImage(im,x,y,MNW*z,MNH*z);else{const c=24;g.drawImage(im,0,0,MNW,c,x,y+z,MNW*z,c*z);g.drawImage(im,0,c+1,MNW,MNH-c-1,x,y+(c+1)*z,MNW*z,(MNH-c-1)*z);}
  if(sh==3&&hp>0)for(let i=0;i<4;i++){const t=(tick*.03+i*.77+m.id)%1,X=x+((i*17+m.id*7)%38+4)*z,Y=y+((i*11+m.id*5)%26+5)*z;if(t<.35){g.globalAlpha=1-t/.35;r(X,Y,z,z,'#ffffff');}}g.restore();}
+
+/* malá ikona 1:1 pro box a seznamy */
+function mikro(id,sh,cx,by){const im=miniCv(id,sh);if(!im)return;const k=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;g.drawImage(im,Math.round(cx-MNW/2),Math.round(by-MNH),MNW,MNH);g.imageSmoothingEnabled=k;}

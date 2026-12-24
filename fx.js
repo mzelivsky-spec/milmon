@@ -2,15 +2,15 @@
 /* MILMON 3.0: animace útoků podle typu, záře, VS obrazovka, čísla poškození, počasí a světlo */
 const TAU=Math.PI*2,lerp=(a,b,t)=>a+(b-a)*t,eOut=t=>1-(1-t)*(1-t),eIn=t=>t*t,HB=(n)=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s);};
 function lay(ms,fn){const q={t:0},f=()=>fn(q.t);if(!B)return Promise.resolve();B.lay.push(f);return anim(ms,t=>{q.t=t;}).then(()=>{if(B){const i=B.lay.indexOf(f);if(i>=0)B.lay.splice(i,1);}});}
-function pg(P,c,a){g.fillStyle=c;if(a!=null)g.globalAlpha=a;g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();g.globalAlpha=1;}
+function pg(P,c,a){if(PXD&&(a==null||a==1)&&c.length==7&&c[0]=='#'&&g.globalAlpha==1&&pxPg(P,c))return;g.fillStyle=c;if(a!=null)g.globalAlpha=a;g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();g.globalAlpha=1;}
 function ln(x0,y0,x1,y1,c,w,a){g.strokeStyle=c;g.lineWidth=w;if(a!=null)g.globalAlpha=a;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.globalAlpha=1;}
 function rg(x,y,rx,ry,c,w,a){if(rx<=0||ry<=0)return;g.strokeStyle=c;g.lineWidth=w;if(a!=null)g.globalAlpha=a;g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);g.stroke();g.globalAlpha=1;}
-function dsk(x,y,q,c,a){if(q<=0)return;g.fillStyle=c;if(a!=null)g.globalAlpha=a;g.beginPath();g.arc(x,y,q,0,TAU);g.fill();g.globalAlpha=1;}
-function glow(x,y,q,c,a){const h=g.createRadialGradient(x,y,0,x,y,q);h.addColorStop(0,`rgba(${c},${a})`);h.addColorStop(1,`rgba(${c},0)`);g.fillStyle=h;g.fillRect(x-q,y-q,q*2,q*2);}
+function dsk(x,y,q,c,a){if(q<=0)return;if(PXD&&q>=5&&q<170&&(a==null||a==1)&&c.length==7&&c[0]=='#')return pxBall(x,y,q,c);if(PXD&&q>=7&&q<150&&(a!=null&&a<1||c[0]=='r'))return pxMrak(x,y,q,c,a);g.fillStyle=c;if(a!=null)g.globalAlpha=a;g.beginPath();g.arc(x,y,q,0,TAU);g.fill();g.globalAlpha=1;}
+function glow(x,y,q,c,a){if(PXD)return pxGlow(x,y,q,c,a);const h=g.createRadialGradient(x,y,0,x,y,q);h.addColorStop(0,`rgba(${c},${a})`);h.addColorStop(1,`rgba(${c},0)`);g.fillStyle=h;g.fillRect(x-q,y-q,q*2,q*2);}
 function moonS(x,y,R0,an,k,c,a){g.save();g.translate(x,y);g.rotate(an);g.fillStyle=c;g.globalAlpha=a==null?1:a;g.beginPath();g.arc(0,0,R0,-1.25,1.25);g.arc(-R0*k,0,R0*1.02,1.05,-1.05,true);g.closePath();g.fill();g.restore();}
 function zig(x0,y0,x1,y1,c,w,s,n){n=n||8;const P=[[x0,y0]];for(let i=1;i<n;i++){const t=i/n;P.push([lerp(x0,x1,t)+(HB(s+i*3.1)-.5)*34*(1-Math.abs(t-.5)),lerp(y0,y1,t)+(HB(s+i*7.7)-.5)*10]);}P.push([x1,y1]);for(const[q,z]of[[c,w+4],['#ffffff',w]]){g.strokeStyle=q;g.lineWidth=z;g.lineJoin='miter';g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();}return P;}
 function shardS(x,y,an,L,w,c1,c2){const c=Math.cos(an),s=Math.sin(an),p=(a,b)=>[x+a*c-b*s,y+a*s+b*c];pg([p(L*.6,0),p(0,w),p(-L*.4,0),p(0,-w)],c1);pg([p(L*.6,0),p(0,-w),p(-L*.4,0)],c2);}
-function flameS(x,y,s,ph,C){const w=Math.sin(ph)*3*s;for(const[k,c]of[[1,C[2]],[.72,C[0]],[.42,C[1]]]){g.fillStyle=c;g.beginPath();g.moveTo(x-9*s*k,y);g.quadraticCurveTo(x-11*s*k,y-13*s*k,x-2*s*k+w*.4,y-20*s*k);g.quadraticCurveTo(x+w,y-26*s*k,x+1*s*k+w,y-32*s*k);g.quadraticCurveTo(x+10*s*k,y-17*s*k,x+9*s*k,y);g.quadraticCurveTo(x,y+5*s*k,x-9*s*k,y);g.fill();}}
+function flameS(x,y,s,ph,C){if(PXD)return pxFlame(x,y,s,ph,C);const w=Math.sin(ph)*3*s;for(const[k,c]of[[1,C[2]],[.72,C[0]],[.42,C[1]]]){g.fillStyle=c;g.beginPath();g.moveTo(x-9*s*k,y);g.quadraticCurveTo(x-11*s*k,y-13*s*k,x-2*s*k+w*.4,y-20*s*k);g.quadraticCurveTo(x+w,y-26*s*k,x+1*s*k+w,y-32*s*k);g.quadraticCurveTo(x+10*s*k,y-17*s*k,x+9*s*k,y);g.quadraticCurveTo(x,y+5*s*k,x-9*s*k,y);g.fill();}}
 function burst(x,y,q,n,c,an){const P=[];for(let i=0;i<n*2;i++){const a=(an||0)+i*Math.PI/n,z=i%2?q*.45:q*(i%4?.86:1.1);P.push([x+Math.cos(a)*z,y+Math.sin(a)*z]);}pg(P,c);}
 const tintTo=(v,ms)=>{const a=B.tint||0;return anim(ms||160,t=>{if(B)B.tint=lerp(a,v,t);});};
 const shk=(v,ms)=>anim(ms||260,t=>{shake=v*(1-t);}).then(()=>{shake=0;});

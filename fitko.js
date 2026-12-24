@@ -2,7 +2,7 @@
 /* MILMON 5.9.1: společné fitko. Biceps, ramena a den nohou, kterému se někdo vyhýbá. */
 /* ---------- panenka: postavička z chars.png rozdělená na nohy, trup, ruce a hlavu ----------
    sq = hloubka dřepu 0 až 1, a = rameno (0 dolů, 1.57 do strany, 3.1 nahoru), b = loket, L a R jde zadat zvlášť */
-function panak(ch,x,y,s,o){o=o||{};const sx=ch*256,X=c=>x+(c-32)*s,Y=c=>y+(c-59)*s,dn=(o.sq||0)*8*s,im=IMG.chars,P=(a,b,w,h,dx,dy,dw,dh)=>g.drawImage(im,sx+a,b,w,h,dx,dy,dw==null?w*s:dw,dh==null?h*s:dh);
+function panak(ch,x,y,s,o){o=o||{};const sx=ch*256,X=c=>x+(c-32)*s,Y=c=>y+(c-59)*s,dn=(o.sq||0)*8*s,im=IMG.chars,q2=PXD&&s==2?px2(im,sx,0,64,64,'ch'):null,P=(a,b,w,h,dx,dy,dw,dh)=>q2?g.drawImage(q2,a*2,b*2,w*2,h*2,dx,dy,dw==null?w*s:dw,dh==null?h*s:dh):g.drawImage(im,sx+a,b,w,h,dx,dy,dw==null?w*s:dw,dh==null?h*s:dh);
  const ex=(o.sq||0)*2.5*s;P(16,54,32,9,X(16),Y(54));const lh=(14*s-dn)/14;for(const[v,h,a,w]of[[46,6,23.5,8.5],[52,8,20,12]]){const e=v>50?1:.6;P(a,v,w,h,X(a)-ex*e,Y(46)+dn+(v-46)*lh,w*s+ex*(e-.35),h*lh+.3);const c=64-a-w;P(c,v,w,h,X(c)+ex*.35,Y(46)+dn+(v-46)*lh,w*s+ex*(e-.35),h*lh+.3);}
  P(23,31,18,17,X(23),Y(31)+dn);const hh=ch==CHB?35:32;
  const HL=()=>P(14,0,36,hh,X(14),Y(0)+dn);if(o.af)HL();for(const L of[1,0]){const a=(L?o.aL:o.aR)??o.a??0,b=(L?o.bL:o.bR)??o.b??0,m=L?1:-1,u=L?15:41;g.save();g.translate(X(L?22.5:41.5),Y(35)+dn);g.rotate(a*m);if(o.st)g.scale(1,o.st);
@@ -14,27 +14,6 @@ function cinkaS(x,y,k,c){r(x-7*k,y-1*k,14*k,2.4*k,'#d8dce8');for(const d of[-1,1
 function cinkaV(x,y,w,n,s){r(x-w,y-2.2,w*2,4.4,'#1c1c28');r(x-w,y-1.4,w*2,2.8,'#c8ccd8');r(x-w,y-1.4,w*2,1,'#ffffff');const C=['#d84048','#3878c8','#f0b838','#38a058'];for(const d of[-1,1])for(let i=0;i<n;i++){const h=(21-i*2.4)*s,q=x+d*(w-8-i*6.6);r(q-3.2,y-h-1,6.4,h*2+2,'#1c1c28');r(q-2.2,y-h,4.4,h*2,C[(n-i)%4]);r(q-2.2,y-h,1.4,h*2,'rgba(255,255,255,.35)');}}
 /* ---------- posilovna ---------- */
 const dnD=k=>{const q=String(k).split('-');return new Date(+q[0],q[1]-1,+q[2]);},nohD=()=>myDog()!='t'||!G.f.nohd?'∞':String(clamp(Math.round((dnD(dayKey())-dnD(G.f.nohd))/864e5),0,999));
-function kresFit(S){const t=tick;r(0,OY,480,206-OY,'#2c3854');for(let i=0;i<9;i++)r(i*56,OY,2,206-OY,'#263048');r(0,100,480,3,'#e84858');r(0,105,480,1.6,'#f0b838');
- /* zářivky */for(const x of[80,240,400]){const y=OY+(OY<-50?16:3);rr(x-46,y,92,8,'#e8f4ff');glow(x,y+6,90,'200,226,255',.3);}
- /* neon: vejde se jen na vysoký obraz */if(OY<-50){const y=OY/2-2,fl=(t%240)<5||((t%240)>9&&(t%240)<12)?.35:1;glow(240,y+8,120,'255,80,150',.3*fl);g.save();g.translate(240,y-14);g.scale(1.9,1.9);g.globalAlpha=fl;txt('DESÁTÉ KOLENO',0,0,'#ffd0e4',{al:'center',sh:'#ff4890'});g.restore();g.globalAlpha=fl;r(120,y+22,240,2,'#50e0ff');g.globalAlpha=1;small('fitko pro bratrance a přátele',240,y+27,'#a8e8ff',{al:'center'});}
- /* zrcadlo */rr(292,24,176,112,'#a8b4c8');r(296,28,168,104,'#5c7898');pg([[306,132],[356,28],[380,28],[330,132]],'#7090b0',.55);pg([[400,132],[450,28],[458,28],[408,132]],'#7090b0',.55);
- /* tabule */rr(14,20,112,66,'#e8c048');rr(18,24,104,58,'#1c2430');small('DNÍ BEZ NOHOU',70,28,'#f8e8b0',{al:'center'});const n=nohD();if(n=='∞'){g.strokeStyle='#ff5058';g.lineWidth=4;g.beginPath();for(let i=0;i<=40;i++){const a=i/40*TAU,k=1+Math.sin(a)**2,x=70+Math.cos(a)*22/k,y=62+Math.sin(a)*Math.cos(a)*26/k;i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();}else{g.save();g.translate(70,48);g.scale(1.6,1.6);txt(n,0,0,'#ff5058',{al:'center',sh:'#50101c'});g.restore();}
- /* plakát */rr(142,18,132,72,'#f4ecd8');r(146,22,124,64,'#f0b048');for(let i=0;i<8;i++)pg([[208,58],[208+Math.cos(i*.785+t*.004)*90,58+Math.sin(i*.785+t*.004)*90],[208+Math.cos(i*.785+.3+t*.004)*90,58+Math.sin(i*.785+.3+t*.004)*90]].map(p=>[clamp(p[0],146,270),clamp(p[1],22,86)]),'#f8c868',.8);drawMon(ID.Grizzlam,186,85,{s:.42});small('NOHY',242,36,'#8c2030',{al:'center'});small('TAKY!',242,54,'#8c2030',{al:'center'});
- /* podlaha */r(0,204,480,VE,'#3c3440');r(0,204,480,3,'#544a58');for(let i=0;i<14;i++)for(let j=0;j<5;j++)if((i+j)%2)r(i*36,208+j*24,36,24,'#423a48');
- /* stojan s činkami */r(18,150,98,5,'#1c1c28');r(18,176,98,5,'#1c1c28');for(const x of[20,110])r(x,146,5,60,'#1c1c28');for(let i=0;i<4;i++){cinkaS(33+i*23,146,1.05,['#d84048','#3878c8','#38a058','#e8b830'][i]);cinkaS(33+i*23,172,1.15,['#505868','#8850b8','#505868','#d87830'][i]);}
- const ma=S.gold;const L=[];const cy=.5-.5*Math.cos(t*.045),B2=barOn();
- /* odraz bratránka v zrcadle */g.save();g.beginPath();g.rect(296,28,168,104);g.clip();g.globalAlpha=.42;panak(CZC(),392,150,1.35,S.po?{a:1.5,b:1.7}:{a:.18,b:cy*2.4,ck:{c:ma}});g.globalAlpha=1;g.restore();
- if(B2){const q=.5-.5*Math.cos(t*.03);if(S.po)panak(CHB,122,222,1.6,{a:1.5,b:1.7});else{const w=q*q;cinkaV(122,222-(59-19+w*7)*1.6,60,4,1);panak(CHB,122,222,1.6,{a:2.55,b:.35,st:1.25+w*.62,af:1});}}
- panak(CZC(),362,222,1.6,S.po?{a:1.5,b:1.7}:{a:.18,b:cy*2.4,ck:{c:ma}});
- drawMon(dogForm(MYD(),20),34,240,{s:.46,flip:1});drawMon(dogForm(HISD(),20),446,240,{s:.46});
- /* hráč uprostřed */const p=S.p,sh=S.sh?Math.sin(t*1.9)*1.4:0,ch=G.look||0,x=240+sh;if(S.po)panak(ch,x,228,2,{a:1.5,b:1.7});
- else if(S.k==2){cinkaV(x,228-(59-33)*2+p*16,82,Math.min(4,1+(S.n>>1)),1.05);panak(ch,x,228,2,{sq:p,a:1.15,b:1.55});}
- else if(S.k==1)panak(ch,x,228,2,{a:.12+p*1.5,b:.05,ck:{c:'#d84048'}});else panak(ch,x,228,2,{a:.2,b:p*2.5,ck:{c:'#d84048'}});
- if(S.k==2&&S.hot){for(let i=0;i<2;i++)if(t%9==i*4)part({x:220+R()*40,y:128+R()*16,vx:R()*2-1,vy:-1,g:.12,l:22,c:'#a8e0ff',s:2.4});}
- drawParts();
- if(S.fl){const q=S.ft;g.save();g.translate(240,82-q*12);g.scale(1.55,1.55);for(const[a,b]of[[-1,0],[1,0],[0,-1],[0,1]])txt(S.fl,a,b,'#101420',{al:'center'});txt(S.fl,0,0,S.fc,{al:'center'});g.restore();}
- if(S.on){rr(70,250,340,30,'#101420');rr(73,253,334,24,'#384058');const w=S.w*326,c=77+S.c*326;r(c-w,255,w*2,20,'#38b058');r(c-w*.36,255,w*.72,20,'#ffe068');const m=77+S.m*326;r(m-2.5,247,5,36,'#101420');r(m-1.5,248,3,34,'#ffffff');for(let i=0;i<8;i++){const v=S.H[i];rr(160+i*20.5,288,16,10,'#101420');rr(162+i*20.5,290,12,6,v==null?'#485068':v==2?'#ffe068':v?'#48c868':'#d84048');}}
- if(S.bl>0)r(0,OY,480,VE,`rgba(255,255,255,${S.bl})`);}
 const MISS=[['To byla záda, ne biceps!','Švihlo to!','Tohle se nepočítá!'],['Ruka šla jinam!','To bylo zamávání!','Tohle se nepočítá!'],['Koleno nesouhlasí!','To byla poklona!','To byl skoro dřep!']],HITS=[['Raz!','A dál!','Jo!'],['Křídla!','A dál!','Jo!'],['Dole! A nahoru!','Drž to!','Jo!']];
 /* osm opakování: A ve chvíli, kdy je čárka v zeleném */
 async function serie(S){S.H=[];S.n=0;S.on=1;let h=0,pf=0;const legs=S.k==2;for(let i=0;i<8;i++){S.n=i;S.c=i?.2+R()*.6:.5;S.w=(legs?.105:.13)-i*.006;S.sh=legs&&i>3;S.hot=i>2;const T=(legs?1500:1650)-i*75;let d=null;await wait(140);
@@ -46,7 +25,7 @@ const dny8=n=>`${n} z 8`;
 async function fitko(){const C=CS,ja=myDog()=='t',bar=(G.look||0)==CHB;if(G.f.fid==dayKey()){await say(C(ja?VR('Dneska už jsme cvičili. Sval roste v klidu. Nejlíp na gauči.','Dneska už ne. Kimi půjčila činku kamarádce. Té činky je mi líto.'):VR('Dneska už jsme cvičili! Já teda hlavně mluvil, ale to taky pálí.','Dneska už ne. Biceps má zavřeno. Nohy taky, ale ty už od jara.')));return;}
  const pm=mode,ps=SCR,S={k:0,p:0,n:0,H:[],bl:0,gold:ja?'#f0c030':'#3878c8'};
  await say(C(ja?VR('Do fitka? Jasně! Permanentku platím já. Nohy cvičíš ty.','Jdeme do gymu! …Ne, ne pro odznak. Do toho druhého.','Beru činky, ručník a Kimi. Ty vezmi nohy. Víš, ty dole.'):VR('Do fitka? Jdu! Dneska dáme prsa a biceps. Jako včera. A jako zítra.','Jdeme! Mám ručník, vodu a omluvenku na nohy.','Jasně! Permanentku máš na obě jména, viď? …Viď?')));
- await fadeTo(1,350);mode='show';ui.msg=null;parts=[];SCR=()=>kresFit(S);AU.play('gym');await fadeTo(0,350);
+ await fadeTo(1,350);await nactiSc('s_fit');mode='show';ui.msg=null;parts=[];SCR=()=>kresFit(S);AU.play('gym');await fadeTo(0,350);
  if(barOn())await say(BA(VR('Počítám vám to. Nahlas a poctivě.','Já se zatím rozcvičím. Jen s tou lehčí.','Zrcadlo je na kontrolu techniky. Ne vlasů.')));
  show(C(ja?'Tak co dneska dáme?':'Co dneska? Říkej biceps. Říkej biceps.'));const it=ja&&!bar?['Biceps','Zase biceps','Ramena','Nohy']:['Biceps','Ramena','Nohy'];const c=await choose(it,{x:292,y:ja&&!bar?106:130,w:180,cancel:false});ui.msg=null;const v=it[c];S.k=v=='Nohy'?2:v=='Ramena'?1:0;
  if(S.k==2&&ja&&!bar){const po=G.n&&NC('nohy');AU.sfx('bump');if(!po){AU.stop();await say('V celé posilovně ztichla hudba. Někomu spadl ručník.');await say(C('Nohy?! Kdo jsi a co jsi udělal s mým bratránkem?'));if(barOn())await say(BA('Potřebuju svědky. A foťák.'));}else await say(C(VR('Zase nohy? Jednou je náhoda, dvakrát je charakter.','Nohy! Kimi si to jde ověřit čichem.')));

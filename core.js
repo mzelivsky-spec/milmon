@@ -6,7 +6,7 @@ let KS=3;function setRes(k){KS=k;cv0.width=VW*k;cv0.height=VE*k;g.setTransform(k
 function setEx(e){if(e==EX)return;EX=e;VE=320+e;BZ=1+.08*e/88;if(typeof WRP!='undefined')WRP=null;setRes(KS);}
 const plno=()=>g.fillRect(0,OY,480,VE);
 const RP=v=>Math.round(v*KS)/KS;
-const IMG={},FILES=['objects','mons','monsb','monsc','monsd','mini','chars','fx','battle','balls','lab','center','home','h3','h4','obs','gym','gym2','gym3','h1','h2','cave','temple','stones','items','deco','gym4','gym5','gym6','krater','kolo','sen','tron','lost','logo','studna'];
+const IMG={},FILES=['objects','mons','monsb','monsc','monsd','mini','chars','fx','battle','balls','lab','center','home','h3','h4','obs','gym','gym2','gym3','h1','h2','cave','temple','stones','items','deco','odznaky','kraj4','gym4','gym5','gym6','krater','kolo','sen','tron','lost','logo','studna'];
 // země regionů se načítají až když jsou potřeba (šetří paměť telefonu)
 const GN={world:'ground',w1:'g1_',w2:'g2_'},GL={};
 function loadImg(f){if(IMG[f])return Promise.resolve();return GL[f]||(GL[f]=new Promise((res,rej)=>{const i=new Image();i.onload=()=>{IMG[f]=i;delete GL[f];res();};i.onerror=()=>{delete GL[f];rej(f);};i.src='assets/'+f+'.png';}));}
@@ -21,11 +21,11 @@ const R=Math.random,ri=(a,b)=>a+Math.floor(R()*(b-a+1)),clamp=(v,a,b)=>Math.max(
 const FNTS={cit:{font:["600 16.8px Baloo",.93,16],fonts:["600 13.6px Baloo",.94,11.9]},retro:{font:["20px Jersey",1,16.1],fonts:["15.5px Jersey",1,11.9]}};let FNT=FNTS.cit;
 const mcx=document.createElement('canvas').getContext('2d'),TWC=new Map();
 function tw(s,f){s=String(s);const q=FNT[f||'font'],k=q[0]+s;let w=TWC.get(k);if(w==null){mcx.font=q[0];w=mcx.measureText(s).width*q[1];if(TWC.size>4000)TWC.clear();TWC.set(k,w);}return w;}
-function txt(s,x,y,c,o){o=o||{};const f=o.f||'font',q=FNT[f];s=String(s);if(o.al=='center')x-=tw(s,f)/2;if(o.al=='right')x-=tw(s,f);g.save();g.font=q[0];g.translate(RP(x),RP(y+q[2]));g.scale(q[1],1);
+function txt(s,x,y,c,o){if(PXD)return pxTxt(()=>txt(s,x,y,c,o));o=o||{};const f=o.f||'font',q=FNT[f];s=String(s);if(o.al=='center')x-=tw(s,f)/2;if(o.al=='right')x-=tw(s,f);g.save();g.font=q[0];g.translate(RP(x),RP(y+q[2]));g.scale(q[1],1);
  if(o.sh){g.fillStyle=o.sh;g.fillText(s,.9/q[1],.9);}g.fillStyle=c||'#303848';g.fillText(s,0,0);g.restore();}
 const small=(s,x,y,c,o)=>txt(s,x,y,c,Object.assign({f:'fonts'},o||{}));
 const bigW=(s,k)=>{mcx.font='20px Jersey';return mcx.measureText(s).width*k;};
-function big(s,x,y,k,c){g.save();g.font=20*k+'px Jersey';g.textAlign='center';g.fillStyle=c;g.fillText(s,x,y+20*k);g.restore();}
+function big(s,x,y,k,c){if(PXD)return pxTxt(()=>big(s,x,y,k,c));g.save();g.font=20*k+'px Jersey';g.textAlign='center';g.fillStyle=c;g.fillText(s,x,y+20*k);g.restore();}
 function wrap(t,w,f){const out=[];for(const p of String(t).split('\n')){let l='';for(const a of p.split(' ')){const n=l?l+' '+a:a;if(tw(n,f)>w&&l){out.push(l);l=a;}else l=n;}out.push(l);}return out;}
 /* ---------- okna ---------- */
 const r=(x,y,w,h,c)=>{if(EX&&y<=0&&y+h>=320){if(OY<0&&w>=480&&c&&c[0]=='#')FSC=1;y+=OY;h+=EX;}g.fillStyle=c;g.fillRect(RP(x),RP(y),RP(w),RP(h));};
