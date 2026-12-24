@@ -21,7 +21,7 @@ const ZVT={2:[['listi','#8cd85c','#c8f088','#5ca848'],['kvet','#ff9cc4','#ffe07c
 200:[['para','232,240,248'],['bubliny','#a8e8ff']],205:[['kola','#c08c48','#f0c880','150,100,255'],['ohen','#c8a0ff']],206:[['paprsky','150,110,255'],['kola','#c08c48','#f0c880','150,100,255'],['duch','#a080ff'],['blesk','#b8a0ff']],
 209:[['bubliny','#c8ecff'],['hvezdy','#e0f0ff']],210:[['paprsky','190,220,255'],['stuha','#d8f0ff','#d8a8f0','2'],['krystal','#b8ecff','#ffffff','#a088e0'],['bubliny','#d8f0ff']],213:[['krystal','#a8f0e8','#ffffff','#d0a0f0'],['svetylka','#ffe8a0']],214:[['paprsky','255,230,180'],['listi','#ffe0a0','#a8f0e8','#d8b0ff'],['hvezdy','#fff4d0'],['krystal','#ffe0a0','#ffffff','#d0a0f0']],
 217:[['bubliny','#8ce8ff'],['mlha','60,50,140']],218:[['mlha','70,50,170'],['lucerny','#ffd890'],['stuha','#8ce8ff','#7c5cd0'],['bubliny','#8ce8ff']],221:[['jerabi','#fffcf0','#d0b884']],222:[['paprsky','255,226,150'],['jerabi','#fffcf0','#d0b884'],['ohen','#ffe8a0'],['hvezdy','#fff4c0']],
-225:[['holo','#6cd8f8','#ff9cc0']],226:[['holo','#6cd8f8','#ff9cc0'],['blesk','#8ce8ff'],['konfety']],201:[['gejz','226,242,255'],['ohen'],['stuha','#ffc868','#e85820'],['bubliny','#a8e8ff']]};
+225:[['holo','#6cd8f8','#ff9cc0']],228:[['para','240,232,214']],229:[['para','240,232,214'],['bubliny','#ffd890']],231:[['para','190,186,196']],232:[['para','176,170,184'],['ohen','#ff9430'],['svetylka','#ffc870']],226:[['holo','#6cd8f8','#ff9cc0'],['blesk','#8ce8ff'],['konfety']],201:[['gejz','226,242,255'],['ohen'],['stuha','#ffc868','#e85820'],['bubliny','#a8e8ff']]};
 const zvU=(a,j,v)=>{const q=a*v+HB(j*3.7+1.3);return q-Math.floor(q);};
 /* kapka světla podél dráhy */
 function zvStar(x,y,k,c,a){g.globalAlpha=a;hvez(x,y,k,c);g.globalAlpha=1;}

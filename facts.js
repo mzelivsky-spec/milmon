@@ -154,4 +154,10 @@ const FACT=[
 'Vypnout a zapnout pomáhá i u něj.',
 'Levá ruka má jinou záruku než pravá.',
 'Na Vánoce dostal náhradní koleno a měl radost.',
-'Heslo má „heslo“. Nikdo na to ještě nepřišel.'];
+'Heslo má „heslo“. Nikdo na to ještě nepřišel.',
+'Víčko mu těsní jen v úterý.',
+'To pod ním nejsou slzy. To je nálev. Prý.',
+'Zavírá v deset. Domů ale dorazí až kolem čtvrté.',
+'Žalud na klacku peče tak dlouho, až je z něj uhlík. A pak si pochutná.',
+'Jeden roh mu pořád hoří. Aspoň nemusí hledat sirky.',
+'Otevřeno má od čtyř ráno. Pro rohlíky sem jezdí z Plzně i z Chebu.'];

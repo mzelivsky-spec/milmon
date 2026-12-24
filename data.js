@@ -5,6 +5,8 @@ const EFF={F:{L:2,I:2,W:.5,G:.5,F:.5,D:.5,K:2,B:2},W:{F:2,G:2,W:.5,L:.5,D:.5},L:
 const SEASONS=[{n:'JARO',c:'#f48fb1',b:'LHAB',d:'Vše kvete. Sílí List, Světlo, Vítr a Hmyz.'},{n:'LÉTO',c:'#f5b301',b:'FEC',d:'Slunce pálí. Sílí Oheň, Blesk a Boj.'},{n:'PODZIM',c:'#e07a28',b:'GSNP',d:'Padá listí. Sílí Země, Stín, Zvěř a Jed.'},{n:'ZIMA',c:'#6fc3ee',b:'IWOK',d:'Voda zamrzla, dá se po ní chodit! Sílí Led, Voda, Ocel a Kosmos.'}];
 // n,typ,síla,přesnost,PP,k(p/s/x),efekt
 const MV={
+ nalev:['Kyselý nálev','P',50,100,20,'s',{foe:'def',by:-1,ch:.3}],cibulka:['Nakrájená cibule','P',65,100,16,'s',{foe:'atk',by:-1,ch:.3}],utopenec:['Letící utopenec','P',80,95,12,'p',{st:'brn',ch:.2}],feferdech:['Feferonkový dech','F',90,95,10,'s',{st:'brn',ch:.3}],poslrun:['Poslední runda','P',120,85,5,'s',{st:'slp',ch:.2}],
+ lopata:['Lopatou do pece','F',55,100,20,'p',{foe:'def',by:-1,ch:.2}],kopyto:['Čertí kopyto','N',70,100,15,'p',{crit:1}],bochnik:['Žhavý bochník','F',80,95,12,'p',{st:'brn',ch:.25}],certipec:['Čertí pec','F',120,85,5,'p',{st:'brn',ch:.3}],
  duchkolo:['Přízračné kolo','S',55,100,18,'p',{foe:'def',by:-1,ch:.2}],kovadlo:['Rána na kovadlině','K',85,95,10,'p',{st:'brn',ch:.2}],kovarna:['Poslední kovárna','K',130,90,5,'p',{god:2}],skloprach:['Skleněné střepy','W',60,100,18,'s',{crit:1}],duhasklo:['Duha přes sklo','O',85,95,10,'s',{foe:'atk',by:-1,ch:.3}],sklomor:['Skleněný příliv','W',130,90,5,'s',{god:2}],
  trpytkr:['Třpyt křídel','B',55,100,18,'s',{foe:'atk',by:-1,ch:.2}],opalkop:['Opálové kopí','H',85,95,10,'p',{crit:1}],tisickr:['Tisíc křídel','B',130,90,5,'s',{god:2}],trnval:['Trnitý valec','W',65,95,14,'p',{fl:.2}],hltma:['Hlubinná tma','S',85,95,10,'s',{foe:'spd',by:-1,ch:.3}],nejhlub:['Nejhlubší noc','S',130,90,5,'s',{god:2}],
  jerabi:['Papíroví jeřábi','M',24,95,14,'s',{multi:1}],svitky:['Svitek plný rad','M',0,0,10,'x',{self:['def','mag'],by:1}],tisicpr:['Tisíc přehybů','D',130,90,5,'s',{god:2}],kostrat:['Kostkový déšť','E',24,95,14,'s',{multi:1}],holopest:['Holografická pěst','C',85,95,10,'p',{crit:1}],sestava:['Úplné sestavení','E',130,90,5,'s',{god:2}],
@@ -59,7 +61,7 @@ const LO=[[1,'skrab'],[1,'vrceni'],[5,'ledh'],[9,'zablesk'],[13,'hypno'],[16,'dr
 const LP=[[1,'skrab'],[1,'osvih'],[5,'jiskra'],[9,'poryv'],[14,'zar'],[20,'kolo'],[26,'drap'],[30,'kridlo'],[38,'temna'],[46,'plamen'],[60,'zatmeni'],[80,'soumrak']];
 const LM=[[1,'naraz'],[1,'vrceni'],[5,'blato'],[9,'zablesk'],[14,'zotav'],[20,'drtiv'],[30,'zemetres'],[40,'svato'],[60,'runy'],[80,'geneze']];
 const LD=[[1,'naraz'],[1,'osvih'],[5,'bublina'],[9,'rychly'],[14,'zotav'],[20,'vodni'],[26,'kousnuti'],[30,'drak'],[38,'priboj'],[46,'tanec'],[60,'maelstrom'],[80,'potopa']];
-const LS={vykov:'drap ozubi 6hypno 11duchkolo 17ocel 24pancir 30kovadlo 38temna 45vyhen 54kovarna',sklen:'bublina hvezda 6osvih 11skloprach 17vodni 24zotav 30duhasklo 38priboj 45supern 54sklomor',
+const LS={hospoda:'naraz nalev 6osvih 11cibulka 16jiskra 22utopenec 28zotav 34kyselina 42feferdech 50poslrun',pekar:'naraz jiskra 6vrceni 11lopata 16kopyto 22zhavuhl 28ohntan 34bochnik 42kolo 50certipec',vykov:'drap ozubi 6hypno 11duchkolo 17ocel 24pancir 30kovadlo 38temna 45vyhen 54kovarna',sklen:'bublina hvezda 6osvih 11skloprach 17vodni 24zotav 30duhasklo 38priboj 45supern 54sklomor',
  kridl:'hryz zablesk 6hedvabi 11trpytkr 17kridlo 24tanec 30opalkop 38motvir 45nebesa 54tisickr',hlub:'bublina drap 6vrceni 11trnval 17vodni 24hypno 30hltma 38priboj 45drbou 54nejhlub',
  slozka:'mysl papir 6skladani 11jerabi 17psych 24svitky 30drak 38spar 45oko 54tisicpr',holo:'vyboj pest 6pancir 11kostrat 17hrom 24nabiti 30holopest 38uder 45bleskoule 54sestava',bourl:'trn vyboj 6rust 11list 17lesvyb 24nabiti 30hrom 38kvet 45bleskoule 54hnevles',koren:'vysati zablesk 6pyl 11trn 17svato 24korensv 30medit 38kvet 45runy 54stromsv',
  lucer:'drap zablesk 6hypno 11lucerna 17temna 24hojzar 30trnklec 38mesicz 45nocmura 54sinzrc',lzic:'mysl ozubi 6medit 11lzicka 17psych 24pancir 30laser 38oko 45prlavina 54ohybsv',
@@ -297,7 +299,13 @@ const SPD=[
  ['Polybit','E','C',[50,56,58,58,42],[18,224],66,130,1,LS.holo,'Zkušební verze. Občas se zasekne, zabliká a tváří se, že to tak mělo být.','Zkušební'],
  ['Holodrone','E','C',[66,82,72,80,74],[36,225],150,70,1,LS.holo,'Nohy ještě nedorazily, tak zatím lítá. Podle návodu mu dva šroubky přebývají.','Rozestavěný'],
  ['Gemecha','E','C',[90,114,102,86,88],[52,226],215,40,1,LS.holo,'Sestavený přesně podle plánku. Kdo ten plánek kreslil, se radši neřeší.','Drahokamový'],
- ['Prismagnon','E','C',[110,138,118,124,102],0,270,15,1,LS.holo,'Poslední verze. Aktualizace trvala tisíc let a restartovat se musela celá obloha.','Božský',2]];
+ ['Prismagnon','E','C',[110,138,118,124,102],0,270,15,1,LS.holo,'Poslední verze. Aktualizace trvala tisíc let a restartovat se musela celá obloha.','Božský',2],
+ ['Utopling','P','F',[64,44,60,64,24],[20,228],68,140,2,LS.hospoda,'Svačinu si nosí na zádech v nálevu. Kdyby cestou dostal hlad, nemusí se otáčet, jen podepřít.','Nakládaný'],
+ ['Slimapeno','P','F',[90,62,84,102,36],[42,229],156,70,2,LS.hospoda,'Když kousne do feferonky, je z něj na tři vteřiny nejrychlejší šnek na světě. Pak tři dny odpočívá.','Pálivý'],
+ ['Tavernail','P','F',[136,84,116,140,42],0,250,35,2,LS.hospoda,'Hospoda, která přijede za tebou. Objednávej s předstihem, dorazí nejdřív ve čtvrtek.','Hospodský'],
+ ['Cauldrimp','F','N',[50,62,50,58,54],[20,231],68,140,3,LS.pekar,'Čertík, který se narodil v kotli. Je v něm teplo, a tak odmítá vylézt i na procházku.','Kotlíkový'],
+ ['Stovimp','F','N',[72,96,72,78,80],[42,232],156,70,3,LS.pekar,'Kamna na zádech topí i v létě. Do pytle ještě nikoho nedal, do trouby zatím jen chleba.','Kamnový'],
+ ['Bakemoth','F','N',[116,140,112,88,68],0,250,35,3,LS.pekar,'Na zádech nese celou pekárnu i se dvěma učni. Kdo zlobí, dostane patku. Kdo je hodný, dostane ji taky.','Pekařský']];
 const SP=SPD.map((d,i)=>({id:i,n:d[0],t:d[2]?[d[1],d[2]]:[d[1]],b:{hp:d[3][0],atk:d[3][1],def:d[3][2],mag:d[3][3],spd:d[3][4]},ev:d[4]||null,xp:d[5],cr:d[6],s:d[7],ls:d[8],d:d[9],k:d[10],lg:d[11]||0}));
 const SPR=SP,SPN=SP.length;
 const ID={};SP.forEach(s=>ID[s.n]=s.id);
