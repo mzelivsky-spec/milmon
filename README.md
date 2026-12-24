@@ -7,7 +7,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 ## Novinky ve verzi 4
 
 - **Každé místo má svou partu (5.3):** 32 míst a na každém jen tři až pět druhů. Další Milmoni přibývají cestou a s odznaky. Když vejdeš na louku, vyjede cedule se siluetami těch, které ještě nemáš, a v nabídce START je stránka Kdo kde žije
-- **Mia už nerozdává všechno (5.3):** za začátek a za každý odznak si vybereš jednoho ze tří, legendy až po šestém
+- **Mia už nerozdává všechno (5.3):** za začátek a za každý odznak si vybereš jednoho ze tří, legendy až ke konci
 - **Velikosti dávají smysl (5.3):** 56 druhů je znovu převedených ve správné velikosti, čtvrté podoby jsou opravdu největší v souboji, na mapě i v Milmodexu
 - **Každý útok vypadá podle svého jména (5.2):** všech 205 útoků má vlastní efekt. Letí tousty, lžičky i domácí pantofle, ze země rostou kořeny a varhany, padá opona a Modrá obrazovka je opravdu modrá
 - **Šest nových rodin, 23 Milmonů (5.1):** bouřkové králíče, svítící cibulka, plamínek v kleci, spáč se lžičkami, kamenný hádek a housenka z lázní. Pět rodin má čtyři podoby, všechny končí božskou formou s vlastním filmem
