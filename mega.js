@@ -3,7 +3,7 @@
 const hashS=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;};
 function rngOf(s){let a=hashS(s);return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 const topLv=()=>Math.max(5,...G.party.map(m=>m.lv)),lv3=()=>{const L=G.party.map(m=>m.lv).sort((a,b)=>b-a).slice(0,3);return Math.max(5,Math.round(L.reduce((a,b)=>a+b,0)/(L.length||1)));};
-const evoTo=(id,lv)=>{while(SPR[id].ev&&lv>=SPR[id].ev[0])id=SPR[id].ev[1];return id;},baseOf=id=>{let p;while((p=SPR.find(s=>s.ev&&s.ev[1]==id)))id=p.id;return id;};
+const evoTo=(id,lv)=>{while(SPR[id].ev&&lv>=SPR[id].ev[0])id=SPR[id].ev[1];return id;},baseOf=id=>{let p;while((p=evoFrom(id)))id=p.id;return id;};
 const UNIQ=id=>(id>=81&&id<=93)||(id>=145&&id<=150)||SPR[id].lg==2;
 /* náhodný druh přiměřený levelu, bez legend a bez Tayi a Kimi */
 function spAtLv(lv,rnd){rnd=rnd||R;let id,n=0;do{id=Math.floor(rnd()*SPN);}while(UNIQ(id)&&++n<200);return evoTo(baseOf(id),lv);}
@@ -14,8 +14,8 @@ function place(m){got(m.id);if(G.party.length<6){G.party.push(m);return true;}G.
 let RZC=null;function rzMap(){const k=G.rz.s;if(RZC&&RZC.k==k)return RZC.m;const rnd=rngOf('rz'+k),L=[...Array(SPN).keys()].filter(i=>!UNIQ(i)&&(i<151||(G.rz.v||0)>=43)&&(i<155||(G.rz.v||0)>=44)).sort((a,b)=>sumB(a)-sumB(b)),m={};for(let i=0;i<L.length;i+=24){const g0=L.slice(i,i+24),s=g0.slice();for(let j=s.length-1;j>0;j--){const q=Math.floor(rnd()*(j+1));[s[j],s[q]]=[s[q],s[j]];}g0.forEach((x,j)=>m[x]=s[j]);}RZC={k,m};return m;}
 const sumB=id=>{const b=SPR[id].b;return b.hp+b.atk+b.def+b.mag+b.spd;};
 /* od jakého levelu může daná podoba existovat; vekOk vrátí nejvyšší podobu rodiny, která na ten level už smí */
-let MINL=null;function minLv(id){if(!MINL){MINL={};for(let z=1;z;){z=0;for(const s of SPR)if(s.ev&&s.ev[1]!=null){const v=Math.max(s.ev[0],MINL[s.id]||1);if((MINL[s.ev[1]]||1)<v){MINL[s.ev[1]]=v;z=1;}}}}return MINL[id]||1;}
-function vekOk(id,lv){for(let p;lv<minLv(id)&&(p=SPR.find(s=>s.ev&&s.ev[1]==id));)id=p.id;return id;}
+let MINL=null;function minLv(id){if(!MINL){MINL={};for(let z=1;z;){z=0;for(const s of SPR)if(s.ev&&s.ev[1]!=null){const v=Math.max(s.ev[0],MINL[s.id]||1);if((MINL[s.ev[1]]||1)<v){MINL[s.ev[1]]=v;z=1;}}}for(const s of SPR)if(s.sv)for(const v of Object.values(s.sv))MINL[v]=Math.max(MINL[v]||1,24);}return MINL[id]||1;}
+function vekOk(id,lv){for(let p;lv<minLv(id)&&(p=evoFrom(id));)id=p.id;return id;}
 function rzId(id){if(!G||!G.rz||G.rz.m!=1)return id;const m=rzMap();return m[id]==null?id:m[id];}
 const rzSt=i=>{if(!G.rz||G.rz.m!=1)return i*3;const rnd=rngOf('st'+G.rz.s),L=SPR.filter(s=>s.ev&&!UNIQ(s.id)&&baseOf(s.id)==s.id&&SPR[s.ev[1]].ev).map(s=>s.id),o=[];while(o.length<3){const q=L[Math.floor(rnd()*L.length)];if(!o.includes(q))o.push(q);}return o[i];};
 function reMk(m,id){const q=mk(vekOk(id,m.lv),m.lv);if(m.sh)q.sh=1;if(m.it)q.it=m.it;return q;}

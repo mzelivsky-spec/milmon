@@ -46,7 +46,7 @@ import opravy62; opravy62.vse(R)
 for s,o in R.items():
     k,b=map(int,s.split('_')); Z,j=(At[b],k) if k<240 else (A2[b],k-240); y,x=j//10*164,j%10*236; Z[y:y+164,x:x+236]=o; ys,xs=np.where(o[...,3]>127); M[k][2*b:2*b+2]=[int(xs.max()-xs.min()+1),int(164-ys.min())]
 # evoluce šutrem (7.0, gem70.py): druhy od 248 v druhém atlasu, jména jsou v data.js ve stejném pořadí
-E70=['Capytide','Capyshroom','Lunapir']; g=np.load('src/gem70.npz'); M+=[[0]*4 for _ in E70]; r70=-(-(len(M)-240)//10); A2=[np.concatenate([a,np.zeros((max(0,r70*164-a.shape[0]),2360,4),np.uint8)]) for a in A2]
+E70=['Capytide','Capyshroom','Lunapir','Pavobloom','Eclipavo','Helianthorn','Nimbasp','Toasterrier','Mantaloon','Crystalibur','Krystruhl','Origrus','Cactorch','Ballerosa','Pharocrab','Yetiklaus','Shroudmare','Midnice']; g=np.load('src/gem70.npz'); M+=[[0]*4 for _ in E70]; r70=-(-(len(M)-240)//10); A2=[np.concatenate([a,np.zeros((max(0,r70*164-a.shape[0]),2360,4),np.uint8)]) for a in A2]
 for i,n_ in enumerate(E70):
     for b in(0,1): o=g[f'{n_}_{b}']; k=248+i; j=k-240; y,x=j//10*164,j%10*236; A2[b][y:y+164,x:x+236]=o; ys,xs=np.where(o[...,3]>127); M[k][2*b:2*b+2]=[int(xs.max()-xs.min()+1),int(164-ys.min())]
 import stred

@@ -1,7 +1,7 @@
 'use strict';
 /* MILMON 6.9: nabídka START jako celá obrazovka. Ikony, rámy a tapety podle Milanových obrázků dělá menu69.py. */
 const mnk=(n,x,y)=>{const a=MNK[n];if(a&&IMG.menu)g.drawImage(IMG.menu,a[0],a[1],a[2],a[3],Math.round(x-a[2]/2),Math.round(y-a[3]/2),a[2],a[3]);};
-const medail=(t,x,y)=>mnk('t_'+t,x,y);
+const medail=(t,x,y)=>znakT(t,x,y,1);
 /* rám podle období: x, y, w, h je dřevěný okraj, květy a rampouchy přesahují o šest bodů ven */
 function ram(x,y,w,h,s,bg){const S=s==null?G?G.season:0:s,a=MNK['r'+S],I=IMG.menu;if(!I)return win(x,y,w,h);r(x+4,y+4,w-8,h-8,bg||'#f8f4e4');const o=6,X=x-o,Y=y-o,W_=w+o*2,H=h+o*2,c=Math.min(36,W_>>1),v=Math.min(36,H>>1),D=(sx,sy,sw,sh,dx,dy)=>g.drawImage(I,a[0]+sx,a[1]+sy,sw,sh,dx,dy,sw,sh),mx=(a[2]>>1)-24,my=(a[3]>>1)-14;
  g.save();g.beginPath();g.rect(X+c,Y,W_-2*c,H);g.clip();for(let i=c;i<W_-c;i+=48){D(mx,0,48,16,X+i,Y);D(mx,a[3]-16,48,16,X+i,Y+H-16);}g.restore();g.save();g.beginPath();g.rect(X,Y+v,W_,H-2*v);g.clip();for(let i=v;i<H-v;i+=28){D(0,my,16,28,X,Y+i);D(a[2]-16,my,16,28,X+W_-16,Y+i);}g.restore();

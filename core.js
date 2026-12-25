@@ -6,7 +6,7 @@ let KS=3;function setRes(k){KS=k;cv0.width=VW*k;cv0.height=VE*k;g.setTransform(k
 function setEx(e){if(e==EX)return;EX=e;VE=320+e;BZ=1+.08*e/88;if(typeof WRP!='undefined')WRP=null;setRes(KS);}
 const plno=()=>g.fillRect(0,OY,480,VE);
 const RP=v=>Math.round(v*KS)/KS;
-const IMG={},FILES=['objects','mons','monsb','monsc','monsd','mini','chars','fx','battle','balls','lab','center','home','h3','h4','obs','gym','gym2','gym3','h1','h2','cave','temple','stones','items','deco','odznaky','kraj4','gym4','gym5','gym6','krater','kolo','sen','tron','lost','logo','studna'];
+const IMG={},FILES=['objects','mons','monsb','monsc','monsd','mini','chars','fx','battle','balls','lab','center','home','h3','h4','obs','gym','gym2','gym3','h1','h2','cave','temple','stones','items','deco','odznaky','kraj4','gym4','gym5','gym6','krater','kolo','sen','tron','lost','logo','logo2','typy','studna'];
 // země regionů se načítají až když jsou potřeba (šetří paměť telefonu)
 const GN={world:'ground',w1:'g1_',w2:'g2_'},GL={};
 function loadImg(f){if(IMG[f])return Promise.resolve();return GL[f]||(GL[f]=new Promise((res,rej)=>{const i=new Image();i.onload=()=>{IMG[f]=i;delete GL[f];res();};i.onerror=()=>{delete GL[f];rej(f);};i.src='assets/'+f+'.png';}));}
@@ -36,7 +36,9 @@ function gold(x,y,w,h){r(x,y,w,h,'#5a4028');r(x+2,y+2,w-4,h-4,'#d8a860');r(x+4,y
 function hudBox(x,y,w,h,side){r(x+(side?-14:10),y+h-4,w+4,8,'#50585c');for(let i=0;i<6;i++)r(side?x-14-i*2:x+w+14+i*2-2,y+h-2+i-2,2,6-i,'#50585c');rr(x,y,w,h,'#2c4020');rr(x+2,y+2,w-4,h-4,'#d8d0a8');rr(x+4,y+4,w-8,h-8,'#f8f4d8');}
 function arrow(x,y,c){for(let i=0;i<5;i++)r(x+i*2,y+i,2,10-i*2,c||'#303848');}
 function hpBar(x,y,w,f,num){rr(x,y,w+26,10,'#485860');small('HP',x+4,y-3,'#f8b040');r(x+20,y+2,w+4,6,'#ffffff');r(x+22,y+3,w,4,'#485058');const c=f>.5?'#58d080':f>.2?'#f8c830':'#f05838',c2=f>.5?'#38a860':f>.2?'#d09818':'#b83820';const p=f<=0?0:Math.max(1,Math.round(w*clamp(f,0,1)));r(x+22,y+3,p,4,c);r(x+22,y+6,p,1,c2);}
-function badge(t,x,y,w){w=w||48;rr(x,y,w,14,'#38405a');rr(x+1,y+1,w-2,12,TYPES[t].c);r(x+3,y+2,w-6,2,'rgba(255,255,255,.35)');small(TYPES[t].n,x+w/2,y-1,'#ffffff',{al:'center',sh:'#38405a'});}
+/* znaky typů: 15 bodů do štítků, 26 bodů samostatně (assets/typy.png) */
+const ZNT='NLFWEIGASHDPKMBCOT';function znakT(t,x,y,v){const i=ZNT.indexOf(t),n=v?26:15;if(i>=0&&IMG.typy)g.drawImage(IMG.typy,i*26,v?17:0,n,n,RP(x-n/2),RP(y-n/2),n,n);}
+function badge(t,x,y,w){w=w||48;rr(x,y,w,14,'#38405a');rr(x+1,y+1,w-2,12,TYPES[t].c);r(x+3,y+2,w-6,2,'rgba(255,255,255,.35)');znakT(t,x+5.5,y+7);const n=TYPES[t].n,W_=w-16,q=Math.min(1,W_/tw(n,'fonts')),X=x+13.5+W_/2;if(q<1){g.save();g.translate(X,0);g.scale(q,1);g.translate(-X,0);}small(n,X,y-1,'#ffffff',{al:'center',sh:'#38405a'});if(q<1)g.restore();}
 function stBadge(s,x,y){if(!STN[s])return;rr(x,y,28,12,STN[s][1]);small(STN[s][0],x+14,y-2,'#fff',{al:'center'});}
 /* ---------- vstup ---------- */
 const keys={},pressed={},hold={},DK=['down','up','left','right'],DX=[0,0,-1,1],DY=[1,-1,0,0];
