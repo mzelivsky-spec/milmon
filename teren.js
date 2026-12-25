@@ -150,7 +150,7 @@ const haLoad66=haLoad;haLoad=function(){haLoad66();if(!G)return;G.sv=0;G.svz=0;i
  /* kdo už za překážkou byl, má ji uklizenou */
  const v=pro();if(!G.f.p67&&!G.f.prk0){G.f.prk0=1;const V=G.vis||{};if(V.perlov||(G.badge||0)>=2)v.g_v=1;if(V.popelov)v.g_m=1;if(V.hromov)v.g_l=1;if(G.beat.zora)G.f.proud=1;}vyprosti();};
 QS.tajna={n:'Tajná místa',w:'Celý svět',d:'Truhly za trním, ostrůvky, kříže v písku, lahve na moři. Najdi je všechny.',p:()=>`${tajN()} z ${TAJ.length} míst`};
-GUIDE.push(['Schopnosti za odznaky',['Každý odznak naučí Milmony schopnost do terénu. Přijď k překážce a zmáčkni A.','1 Kácení: trní a suché stromy. 2 Plavba: u vody zmáčkni A. 3 Světlo: temné štoly.','4 Síla: balvany a skály. 5 Chůze po lávě. 6 Proud: páky, poklopy a rozvaděče.']]);
+GUIDE.push(['Schopnosti',['Každý odznak naučí Milmony schopnost do terénu. Přijď k překážce a zmáčkni A.','1 Kácení: trní a suché stromy. 2 Plavba: u vody zmáčkni A. 3 Světlo: temné štoly.','4 Síla: balvany a skály. 5 Chůze po lávě. 6 Proud: páky, poklopy a rozvaděče.']]);
 /* ---------- Učební batůžek: Milmon, který ho nese, dostane polovinu zkušeností, i když nebojuje ---------- */
 ITEMS.batuz={n:'Učební batůžek',d:'Drží Milmon: z každého souboje dostane polovinu zkušeností, i když nebojuje. Je jen jeden.',p:0,held:1};ITIX.batuz=72;
 async function giftBat(){G.f.bat=1;AU.sfx('see');await say('Jasana: Mám pro tebe Učební batůžek! Šila ho máma, takže má i kapsu na svačinu.');await rew([['batuz',1]]);await say('Jasana: Kdo ho nese, dostane z každého souboje polovinu zkušeností, i když jen kouká. Dáš mu ho přes Milmoni, Dát předmět.');await say('Jasana: Polovinu dostane i každý, koho v souboji vystřídáš. Ostatní už jen pomaličku odkoukávají. V Nastavení se to dá i vypnout.');save();}

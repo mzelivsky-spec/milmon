@@ -1,6 +1,6 @@
 'use strict';
 /* MILMON 2.7: míčky, vlohy, typy, trofeje, třpytivá místa, denní dárek, průvodce, zálohy a appka */
-const VER='6.9',N1=(k,n)=>{G.n=G.n||{};G.n[k]=(G.n[k]||0)+(n==null?1:n);},NC=k=>(G.n&&G.n[k])||0;
+const VER='7.0',N1=(k,n)=>{G.n=G.n||{};G.n[k]=(G.n[k]||0)+(n==null?1:n);},NC=k=>(G.n&&G.n[k])||0;
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
 async function rew(L,pre){for(const[k,n]of L)give(k,n);AU.sfx('item');await say((pre||'Dostal jsi: ')+L.map(([k,n])=>`${n}× ${ITEMS[k].n}`).join(', ')+'!');}
 /* ---------- chytání ---------- */
@@ -80,7 +80,7 @@ const GUIDE=[['Ovládání',['Křížem chodíš, A mluvíš a potvrzuješ, B se
  ['Záře',['Pod jménem Milmona se v souboji plní záře. Přidávají rány, které rozdáš i dostaneš.','Když je plná, najdeš v nabídce BOJ zlaté tlačítko ZÁŘE: jeden obrovský úder podle typu.','Vedoucí arén umí zářit taky. Hlídej si jejich ukazatel a měj po ruce Štít.']],
  ['Události',['Každý den je ve světě něco jiného: hejno, zlatý den nebo padající hvězdy.','O svátcích hledej v Kvítkově sváteční výzdobu, dárky v krajině a vzácné Milmony.','V Milmoncentru tě čeká Koloseum, ve městech Potulný obchodník a Tajemný vyzyvatel.']],
  ['S kamarádem',['Oba otevřete START, S kamarádem. Jeden založí místnost a druhý zadá její kód.','Uvidíte se na mapě. Když se k sobě otočíte a zmáčknete A, můžete bojovat nebo měnit.','Bez spojení to jde taky: pošli kamarádovi kód týmu a vyzve tvůj tým.']],
- ['Evoluce',['Většina se vyvíjí na levelu 16 a 36, vzácní později. Pomůže Bonbon síly.','Šiby potřebují sezónní šutr. Každý z nich udělá jinou podobu.','Občas potkáš třpytivého Milmona v jiné barvě. Šanci zvedne Vábnička.']],
+ ['Evoluce',['Většina se vyvíjí na levelu 16 a 36, vzácní později. Pomůže Bonbon síly.','Šiby, Capyba a Nebulapa vyvine jen šutr. Každý udělá jinou podobu.','Občas potkáš třpytivého Milmona v jiné barvě. Šanci zvedne Vábnička.']],
  ['Doktor Lepič',['V laboratoři umí Přenosomatem přenést typ, vlohu nebo útok z jednoho Milmona na druhého.','Oba ti zůstanou a vypadají pořád stejně. Stojí to jedno Přenosové lepidlo.','Přenesený typ a vlohu ti kdykoliv zdarma vrátí zpátky.']],
  ['Sny',['Po prvním odznaku zajdi domů ke skříni. Najdeš v ní Polštář snů.','Usneš na něm kdekoliv: čeká Říše ztracených věcí, Titán dne, Věž snů a výměna naslepo.','Za knoflíky dostaneš od Starožitníka poklady i vejce. Vejce se líhnou chůzí.']],
  ['Ukládání',['Hra se ukládá sama, pořád. Poznáš to podle diskety v rohu.','V nabídce Záloha si postup zkopíruješ jako kód nebo soubor, třeba do jiného telefonu.','Nejjistější je nainstalovat hru jako appku na plochu.']]];

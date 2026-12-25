@@ -1,6 +1,6 @@
 """zkouška malých ikon: průměr proti nejčastější barvě"""
 import numpy as np, sys, json
-sys.path.insert(0,'.'); sys.argv=['x','game']; sys.path.insert(0,'t')
+sys.path.insert(0,'.'); sys.argv=['x',sys.argv[1] if len(sys.argv)>1 else 'game']; sys.path.insert(0,'t')
 import miry as M; from PIL import Image; from scipy.cluster.vq import kmeans2; from scipy import ndimage as nd; from unify import lab; from gemb3 import rgb
 def ikona(k,T,mod,n=14):
     a=M.bun(k,0); m=a[...,3]>200; lb,c=nd.label(m,np.ones((3,3))); s=nd.sum(m,lb,range(1,c+1)); m=np.isin(lb,[i+1 for i in range(c) if s[i]>=.10*s.max()]); ys,xs=np.where(m); a=a[ys.min():ys.max()+1,xs.min():xs.max()+1]; m=m[ys.min():ys.max()+1,xs.min():xs.max()+1]; h,w=m.shape; sc=min(T/h,40/w); H,W=max(1,round(h*sc)),max(1,round(w*sc))

@@ -6,6 +6,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
+- **Evoluce šutrem (7.0):** sezónní šutry mají novou podobu a přibyl mořský a měsíční. Capybo se vyvine v Capytida, nebo v Capyshrooma, Nebulap v Lunapira. Každý má vlastní útoky, film Záře a třpytivé barvy. Kdo chce jaký šutr, je v Průvodci.
 - **Příroda, nové věci a nový START (6.9):** nabídka START je celá obrazovka s kartou hráče, odznaky a velkými ikonami, rám i pozadí se mění podle ročního období a stejný rám mají i zprávy na mapě. Každý kraj má vlastní stromy, kameny, trávu a drobnosti, na které jde zmáčknout A. Přibylo 12 předmětů s vlastní funkcí (kompas, mapa pokladu, píšťalka, pískací kachna, termoska, budík…) a svitky mají podobu podle typu včetně čtyř nových útoků.
 - **Spolu do trávy, nové Milbally a pořádek v boxu (6.8):** když jeden ve hře ve dvou potká divokého Milmona, druhý se tlačítkem R přidá i uprostřed souboje. Milmon patří tomu, kdo ho potkal, pomocník ho jen zeslabuje, zkušenosti dostanou oba a výpadek spojení nic nepokazí. Všech 14 Milballů má novou podobu, točí se, kývou, otevírají a každý má při chycení vlastní efekt. Milmon vyskakuje z míčku, ve kterém se chytil. V boxu jde řadit podle levelu, typu, jména a čísla a hledat podle typu, jména, třpytu, vzhledu a opakování.
 - **Klidné nabídky (6.7.5):** při přepínání kapes v batohu, v týmu, v boxu ani v souboji už neproblikne mapa a zprávy se píšou přímo přes otevřenou nabídku.

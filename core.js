@@ -120,7 +120,7 @@ async function loadBest(){let a=load();const b=parseG(await idbGet(IK+'main'));i
 /* ---------- třpytivé zbarvení ---------- */
 /* třpytivá barva stejná pro celou sváteční rodinu */
 /* sněhulákům led zesmaragdoví a kabát zčervená, číslo = posun odstínu, funkce = nový odstín */
-const SHV=(h,q,M)=>h>.572&&q>.30&&M<.86?.985:.44,SHO={233:SHV,234:SHV,235:.28,236:.28,237:.72,238:.72,239:.25,240:.25,241:.25,242:.5,243:.5,244:.5,245:.86,246:.86,247:.86};const SHC=new Map();
+const SHV=(h,q,M)=>h>.572&&q>.30&&M<.86?.985:.44,SHO={233:SHV,234:SHV,235:.28,236:.28,237:.72,238:.72,239:.25,240:.25,241:.25,242:.5,243:.5,244:.5,245:.86,246:.86,247:.86,248:h=>h>.3&&h<.75?.90:.24,249:.76,250:h=>h>.5&&h<.90?.975:.13};const SHC=new Map();
 function shinyPix(d,id){const h0=SHO[id]!=null?SHO[id]:[.5,.36,.62,.44,.28,.72][id%6];
   for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const R0=d[i]/255,G0=d[i+1]/255,B0=d[i+2]/255,M=Math.max(R0,G0,B0),m=Math.min(R0,G0,B0),c=M-m;let h=0;if(c>0)h=M==R0?((G0-B0)/c+6)%6:M==G0?(B0-R0)/c+2:(R0-G0)/c+4;h=typeof h0=='function'?h0(h/6,M?c/M:0,M)*6:(h/6+h0)%1*6;const s2=Math.min(c*1.12+(M>.75&&c<.12?.05:0),M),lo=M-s2,X=s2*(1-Math.abs(h%2-1)),t=h<1?[s2,X,0]:h<2?[X,s2,0]:h<3?[0,s2,X]:h<4?[0,X,s2]:h<5?[X,0,s2]:[s2,0,X],y0=.3*R0+.59*G0+.11*B0,y1=.3*(t[0]+lo)+.59*(t[1]+lo)+.11*(t[2]+lo),k2=(y0-y1)*.55;for(let j=0;j<3;j++)d[i+j]=clamp(Math.round((t[j]+lo+k2)*255),0,255);}}
 function shinyCv(id,back){const k=id+(back?'b':'f');if(SHC.has(k))return SHC.get(k);let q=null;try{q=document.createElement('canvas');q.width=CW;q.height=CH;const x=q.getContext('2d',{willReadFrequently:true});x.drawImage(...monA(id,back),CW,CH,0,0,CW,CH);const im=x.getImageData(0,0,CW,CH);shinyPix(im.data,id);

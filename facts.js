@@ -175,4 +175,7 @@ const FACT=[
 'Kdo mu zatleská, tomu zmizí peněženka. Vrátí ji i s vizitkou.',
 'Když kýchne, v celé ulici blikne světlo. A pak se všichni omluví.',
 'Zápasil i se zvonkem u dveří. Prohrál na body.',
-'Za měsíc spotřebuje čtyři deodoranty. Každý na jinou ruku.'];
+'Za měsíc spotřebuje čtyři deodoranty. Každý na jinou ruku.',
+'Vlny za sebou nechává i na suchu. Uklízečky ji v Milmoncentru nemají moc rády.',
+'Prase, které hledá lanýže, by na ní zkolabovalo štěstím.',
+'Souhvězdí na boku mu zůstalo po malém Nebulapovi. Kdo ho zná, pozná ho i ve tmě.'];

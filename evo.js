@@ -30,7 +30,7 @@ function evSloup(C,a,w,yb){if(a<=0||w<2)return;const v=pxCol(C[3]).slice(0,3).jo
 function evVeci(ty,C,a,cy,pul,fr){const n=8;for(let i=0;i<n;i++){const an=i/n*TAU+tick*(.013+pul*.05),q=(150-pul*64)+Math.sin(tick*.05+i*2)*6,x=240+Math.cos(an)*q,y=cy+18+Math.sin(an)*q*.36-Math.sin(tick*.04+i*1.9)*7,f=Math.sin(an)>0;if(f!=fr||a<=0)continue;const z=f?3:2;pxGlow(x,y,17*z*.8,pxCol(C[2]).slice(0,3).join(),.5*a);g.globalAlpha=a;if(ty=='F')pxFlame(x,y+12*z*.6,.33*z*(.9+.1*Math.sin(tick*.3+i)),tick*.3+i*2,[C[2],C[3],C[1]]);else{const v=evZnak(ty,z);g.drawImage(v,Math.round(x-v.width/2),Math.round(y-v.height/2));}g.globalAlpha=1;}}
 function pxPapr(cx,cy,n,rot,f){for(let i=0;i<n;i++){const a=rot+(i+1)*TAU/n,c=Math.cos(a),q=Math.sin(a),y0=-24-((i%3)*13),P=[[430,y0],[430,22]];g.fillStyle=f(i);g.beginPath();g.moveTo(cx,cy);for(const[x,y]of P)g.lineTo(cx+x*c-y*q,cy+x*q+y*c);g.fill();}}
 /* celá scéna; S = stav, který mění evolve() */
-function evKres(S,m,from,to,god,ty,sea){const C=sea!=null?EVB['LFGI'[sea]]:KIM(from)&&!god?EVK:god?[EVB[ty][0],EVB[ty][1],EVG[2],EVG[3]]:EVB[ty],cy=god?138:142,yb=god?200:202,p=S.p||0,fin=S.fin,bt=fin?tick-(S.t1||(S.t1=tick)):0;
+function evKres(S,m,from,to,god,ty,sea){const C=sea!=null?EVB[KTY[sea]]:KIM(from)&&!god?EVK:god?[EVB[ty][0],EVB[ty][1],EVG[2],EVG[3]]:EVB[ty],cy=god?138:142,yb=god?200:202,p=S.p||0,fin=S.fin,bt=fin?tick-(S.t1||(S.t1=tick)):0;
  g.save();if(S.sh)g.translate(Math.round(Math.sin(tick*2.3)*S.sh),Math.round(Math.cos(tick*1.9)*S.sh*.6));
  evVir(C,tick*(1+(fin?0:p*3.4)),fin?.5:S.ray*(.5+p*.9),fin?1.35:.95+S.ray*.35+p*.3,cy);
  if(S.ray>0||fin){const v=pxCol(C[3]).slice(0,3).join();pxPapr(240,cy,god?14:10,tick*(god?.007:.004),i=>pxHalf(god&&i%2?'255,226,140':v,(fin?.10:.06+.08*p)*S.ray*(i%2?1:.6)));}
@@ -45,6 +45,6 @@ function evKres(S,m,from,to,god,ty,sea){const C=sea!=null?EVB['LFGI'[sea]]:KIM(f
  drawParts();if(S.fl>0)r(-12,OY-12,504,344-OY,`rgba(255,255,255,${S.fl})`);g.restore();}
 
 /* evoluce šutrem: stejný kruh, kámen obletí Milmona a vsákne se */
-function evKamen(s,from,q){const ty='LFGI'[s],C=EVB[ty],yb=202;evVir(C,tick,.25+q.gl*.7,1.1,142);const v=pxCol(C[3]).slice(0,3).join();pxPapr(240,142,10,tick*.004,i=>pxHalf(v,.05*q.a*(i%2?1:.6)));g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(240,yb+20,134,22,0,0,7);g.fill();g.drawImage(evKruh(C),114,yb-30);evRuny(C,q.a*(.4+q.gl),yb,0);evVeci(ty,C,q.gl,142,0,false);
+function evKamen(s,from,q){const ty=KTY[s],C=EVB[ty],yb=202;evVir(C,tick,.25+q.gl*.7,1.1,142);const v=pxCol(C[3]).slice(0,3).join();pxPapr(240,142,10,tick*.004,i=>pxHalf(v,.05*q.a*(i%2?1:.6)));g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(240,yb+20,134,22,0,0,7);g.fill();g.drawImage(evKruh(C),114,yb-30);evRuny(C,q.a*(.4+q.gl),yb,0);evVeci(ty,C,q.gl,142,0,false);
  const X=240+Math.cos(q.gl*9)*(1-q.gl)*96,Y=34+q.a*22+q.gl*74+Math.sin(tick*.08)*4;drawMon(from,240,yb+6-Math.abs(Math.sin(tick*.16))*q.j*9,{w:q.gl*.9});pxGlow(X,Y,58*(1-q.gl*.5),v,.7);if(q.gl<1){const z=q.gl>.55?36:72;g.drawImage(IMG.stones,s*36,0,36,36,Math.round(X-z/2),Math.round(Y-z/2),z,z);}evVeci(ty,C,q.gl,142,0,true);
  if(tick%3==0)part({x:R()*480,y:s==1?240:OY-6,vx:R()*2-1,vy:s==1?-1.4-R():1+R(),l:130,c:R()<.5?C[3]:C[2],leaf:s!=3&&s!=1?1:0,s:3});drawParts();}
