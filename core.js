@@ -21,14 +21,16 @@ const R=Math.random,ri=(a,b)=>a+Math.floor(R()*(b-a+1)),clamp=(v,a,b)=>Math.max(
 const FNTS={cit:{font:["600 16.8px Baloo",.93,16],fonts:["600 13.6px Baloo",.94,11.9]},retro:{font:["20px Jersey",1,16.1],fonts:["15.5px Jersey",1,11.9]}};let FNT=FNTS.cit;
 const mcx=document.createElement('canvas').getContext('2d'),TWC=new Map();
 function tw(s,f){s=String(s);const q=FNT[f||'font'],k=q[0]+s;let w=TWC.get(k);if(w==null){mcx.font=q[0];w=mcx.measureText(s).width*q[1];if(TWC.size>4000)TWC.clear();TWC.set(k,w);}return w;}
-function txt(s,x,y,c,o){if(PXD)return pxTxt(()=>txt(s,x,y,c,o));o=o||{};const f=o.f||'font',q=FNT[f];s=String(s);if(o.al=='center')x-=tw(s,f)/2;if(o.al=='right')x-=tw(s,f);g.save();g.font=q[0];g.translate(RP(x),RP(y+q[2]));g.scale(q[1],1);
+function txt(s,x,y,c,o){if(PXD)return pxTxt(()=>txt(s,x,y,c,o));o=o||{};if(SVT){c=SVT[c]||c;if(o.sh&&SVT[o.sh])o=Object.assign({},o,{sh:SVT[o.sh]});}const f=o.f||'font',q=FNT[f];s=String(s);if(o.al=='center')x-=tw(s,f)/2;if(o.al=='right')x-=tw(s,f);g.save();g.font=q[0];g.translate(RP(x),RP(y+q[2]));g.scale(q[1],1);
  if(o.sh){g.fillStyle=o.sh;g.fillText(s,.9/q[1],.9);}g.fillStyle=c||'#303848';g.fillText(s,0,0);g.restore();}
 const small=(s,x,y,c,o)=>txt(s,x,y,c,Object.assign({f:'fonts'},o||{}));
 const bigW=(s,k)=>{mcx.font='20px Jersey';return mcx.measureText(s).width*k;};
 function big(s,x,y,k,c){if(PXD)return pxTxt(()=>big(s,x,y,k,c));g.save();g.font=20*k+'px Jersey';g.textAlign='center';g.fillStyle=c;g.fillText(s,x,y+20*k);g.restore();}
 function wrap(t,w,f){const out=[];for(const p of String(t).split('\n')){let l='';for(const a of p.split(' ')){const n=l?l+' '+a:a;if(tw(n,f)>w&&l){out.push(l);l=a;}else l=n;}out.push(l);}return out;}
 /* ---------- okna ---------- */
-const r=(x,y,w,h,c)=>{if(EX&&y<=0&&y+h>=320){if(OY<0&&w>=480&&c&&c[0]=='#')FSC=1;y+=OY;h+=EX;}g.fillStyle=c;g.fillRect(RP(x),RP(y),RP(w),RP(h));};
+/* přebarvení obrazovek, plní vzhled.js, platí jen po dobu jednoho snímku */
+let SVR=null,SVT=null;
+const r=(x,y,w,h,c)=>{if(SVR&&SVR[c])c=SVR[c];if(EX&&y<=0&&y+h>=320){if(OY<0&&w>=480&&c&&c[0]=='#')FSC=1;y+=OY;h+=EX;}g.fillStyle=c;g.fillRect(RP(x),RP(y),RP(w),RP(h));};
 function rr(x,y,w,h,c){r(x+2,y,w-4,h,c);r(x,y+2,w,h-4,c);}
 function win(x,y,w,h){rr(x,y,w,h,'#3a4258');rr(x+2,y+2,w-4,h-4,'#e8bc68');rr(x+4,y+4,w-8,h-8,'#6a7088');rr(x+8,y+6,w-16,h-12,'#ffffff');r(x+8,y+6,w-16,2,'#dfe4ee');}
 function navy(x,y,w,h){r(x,y,w,h,'#30343c');rr(x+4,y+4,w-8,h-8,'#c8a048');rr(x+8,y+8,w-16,h-16,'#e4e0ec');r(x+12,y+12,w-24,h-24,'#2c5068');r(x+12,y+12,w-24,2,'#24425a');}
@@ -38,7 +40,8 @@ function arrow(x,y,c){for(let i=0;i<5;i++)r(x+i*2,y+i,2,10-i*2,c||'#303848');}
 function hpBar(x,y,w,f,num){rr(x,y,w+26,10,'#485860');small('HP',x+4,y-3,'#f8b040');r(x+20,y+2,w+4,6,'#ffffff');r(x+22,y+3,w,4,'#485058');const c=f>.5?'#58d080':f>.2?'#f8c830':'#f05838',c2=f>.5?'#38a860':f>.2?'#d09818':'#b83820';const p=f<=0?0:Math.max(1,Math.round(w*clamp(f,0,1)));r(x+22,y+3,p,4,c);r(x+22,y+6,p,1,c2);}
 /* znaky typů: 15 bodů do štítků, 26 bodů samostatně (assets/typy.png) */
 const ZNT='NLFWEIGASHDPKMBCOT';function znakT(t,x,y,v){const i=ZNT.indexOf(t),n=v?26:15;if(i>=0&&IMG.typy)g.drawImage(IMG.typy,i*26,v?17:0,n,n,RP(x-n/2),RP(y-n/2),n,n);}
-function badge(t,x,y,w){w=w||48;rr(x,y,w,14,'#38405a');rr(x+1,y+1,w-2,12,TYPES[t].c);r(x+3,y+2,w-6,2,'rgba(255,255,255,.35)');znakT(t,x+5.5,y+7);const n=TYPES[t].n,W_=w-16,q=Math.min(1,W_/tw(n,'fonts')),X=x+13.5+W_/2;if(q<1){g.save();g.translate(X,0);g.scale(q,1);g.translate(-X,0);}small(n,X,y-1,'#ffffff',{al:'center',sh:'#38405a'});if(q<1)g.restore();}
+function badge(t,x,y,w){const sv=[SVR,SVT];SVR=SVT=null;badge1(t,x,y,w||48);[SVR,SVT]=sv;}
+function badge1(t,x,y,w){rr(x,y,w,14,'#38405a');rr(x+1,y+1,w-2,12,TYPES[t].c);r(x+3,y+2,w-6,2,'rgba(255,255,255,.35)');znakT(t,x+5.5,y+7);const n=TYPES[t].n,W_=w-16,q=Math.min(1,W_/tw(n,'fonts')),X=x+13.5+W_/2;if(q<1){g.save();g.translate(X,0);g.scale(q,1);g.translate(-X,0);}small(n,X,y-1,'#ffffff',{al:'center',sh:'#38405a'});if(q<1)g.restore();}
 function stBadge(s,x,y){if(!STN[s])return;rr(x,y,28,12,STN[s][1]);small(STN[s][0],x+14,y-2,'#fff',{al:'center'});}
 /* ---------- vstup ---------- */
 const keys={},pressed={},hold={},DK=['down','up','left','right'],DX=[0,0,-1,1],DY=[1,-1,0,0];

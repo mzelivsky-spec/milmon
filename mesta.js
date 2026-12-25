@@ -3,7 +3,7 @@
 FILES.push('domy','teren','stola');
 const DOV=150,DOM={house:[0,112,98],house2:[112,112,98],house_b:[224,112,98],house_y:[336,112,98],house_p:[448,112,98],lab:[560,196,141],obs:[756,110,119],kolo:[866,224,150]};
 for(const k in DOM)ATLAS[k]=[0,0,DOM[k][1],DOM[k][2]];
-const domX=b=>b.img=='obs'?Math.round((b.cx||b.x+1.5)*28-55):Math.round(b.x*28+b.w*14-DOM[b.img][1]/2);
+const domX=b=>typeof DMK!='undefined'&&DMK[b.img]?Math.round(((b.dv==null?b.x+1:b.dv)+.5)*28-DMK[b.img][3]):b.img=='obs'?Math.round((b.cx||b.x+1.5)*28-55):Math.round(b.x*28+b.w*14-DOM[b.img][1]/2);
 const obj65=obj;obj=(n,x,y)=>{const d=DOM[n];if(!d)return obj65(n,x,y);if(IMG.domy)g.drawImage(IMG.domy,d[0],G.season*DOV,d[1],d[2],RP(x),RP(y),d[1],d[2]);if(n=='kolo'){const n6=Math.min(6,G.badge||0);for(let i=0;i<n6;i++){const[a,b]=[[93.6,85.8],[99.6,80.4],[107.6,77.5],[116.2,77.5],[124.2,80.4],[130.3,85.8]][i],c=['#ffd860','#58b0ff','#6c8cff','#58d878','#ff6848','#c078ff'][i];r(x+a-1.5,y+b-1.5,3,3,c);r(x+a-1,y+b-1,1,1,'#ffffff');}}};
 /* laboratoř a síň mají dveře uprostřed */
 for(const k in WORLDS){const w=WORLDS[k];for(const b of w.buildings)if(b.img=='lab'||b.img=='kolo'){const y=b.y+2,a=b.x+1,c=b.x+3;if(w.doors[a+','+y]!=b.img)continue;delete w.doors[a+','+y];w.doors[c+','+y]=b.img;const p=(x,yy,q)=>{const l=[...w.grid[yy]];l[x]=q;w.grid[yy]=l.join('');};p(a,y,'B');p(c,y,'D');for(let j=y+1;j<y+4&&w.grid[j]&&w.grid[j][a]=='#'&&w.grid[j][a+1]!='#';j++){p(a,j,w.grid[j][c]);p(c,j,'#');}}}
