@@ -6,6 +6,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
+- **Spolu do trávy, nové Milbally a pořádek v boxu (6.8):** když jeden ve hře ve dvou potká divokého Milmona, druhý se tlačítkem R přidá i uprostřed souboje. Milmon patří tomu, kdo ho potkal, pomocník ho jen zeslabuje, zkušenosti dostanou oba a výpadek spojení nic nepokazí. Všech 14 Milballů má novou podobu, točí se, kývou, otevírají a každý má při chycení vlastní efekt. Milmon vyskakuje z míčku, ve kterém se chytil. V boxu jde řadit podle levelu, typu, jména a čísla a hledat podle typu, jména, třpytu, vzhledu a opakování.
 - **Klidné nabídky (6.7.5):** při přepínání kapes v batohu, v týmu, v boxu ani v souboji už neproblikne mapa a zprávy se píšou přímo přes otevřenou nabídku.
 - **Zkušenosti si musí zasloužit (6.7.4):** zbytek týmu už jen pomalu odkoukává (10 %, jde vypnout v Nastavení). Polovinu dostane, kdo se v souboji vystřídal, nebo kdo nese nový Učební batůžek. Opravené zasekávání filmu Ledová stopa u Shiblizzarda (a stejného filmu u Borealiska).
 - **Stín se nedává zadarmo (6.7.3):** stínovou podobu jde získat až od tří odznaků a levelu 30, stín má o třetinu víc HP a neměkne, na noc jsou tři pokusy a za úplněk jde přemoct jediný stín. Měsíční střep je vzácnější. Kdo podobu už má, tomu zůstává.
