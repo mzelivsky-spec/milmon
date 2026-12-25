@@ -12,7 +12,7 @@ const SWMA={
   ['strasak',20,39],['seno',30,35],['vozik',24,43],['ul',31,36],['piknik',30,28],['mlynek',9,31],
   ['fontana',19,16],['lavicka',12,17],['vestnik',5,16],['packa',5,14],['kvetvuz',22,23],['stanek',25,23],['bedny',26,22],
   ['oblouk',12,11],['brectan',8,10],['rozhledna',36,12],['dumstrom',53,16],['stan',55,16],['ohen',51,16],['balon',51,23],['kamlampa',18,17],['kamlampa',21,17]],
- w1:[['strasak',13,14],['ul',11,11],['ul',25,14],['seno',25,10],['stan',31,9],['ohen',34,9],['vozik',8,10],['studna',36,9],['kvetvuz',59,28],['schranka',55,23],['lavicka',54,28],['vestnik',38,28],['stanek',40,28],['bedny',54,30],
+ w1:[['strasak',9,18],['ul',14,16],['ul',25,14],['seno',25,10],['stan',31,9],['ohen',34,9],['vozik',8,10],['studna',36,9],['kvetvuz',59,28],['schranka',55,23],['lavicka',54,28],['vestnik',38,28],['stanek',40,28],['bedny',54,30],
   ['destnik',21,30],['piknik',19,30],['destnik',30,31],['utes',28,38],['utes',5,37],['utes',12,42],['chaluha',35,36],['chaluha',9,38],['chaluha',27,37],['chaluha',57,41],['boje',31,42],['boje',61,44],['boje',11,45],['vrak',2,41],['clun',36,35],['clun',55,43],['clun',61,34]],
  w2:[['vodopad',4,20],['pramen',2,15],['lavicka',6,14],['dulni',34,8],['bedny',36,8],['muzik',12,9],['muzik',17,30],['muzik',42,43],['vestnik',27,13],['ohen',21,10],
   ['skalnik',5,26],['hnizdo',9,26],['muzik',14,26],['skalnik',34,20],['rozhledna',39,20],['hnizdo',45,20],['zlatokam',49,20],['skalnik',34,26],['muzik',40,25],['hnizdo',46,25],
@@ -138,7 +138,7 @@ const SWA={
 {const f=interact;interact=async function(){const x=G.x+DX[G.dir],y=G.y+DY[G.dir],q=!npcAt(x,y)&&!itemAt(x,y)&&swNaM(x,y);if(q){const k=[G.map,q[1],q[2]].join(),h=SWN[k];if(h&&!(G.f.sw||{})[k]){(G.f.sw=G.f.sw||{})[k]=1;await say(h[2]);give(h[0],h[1]);AU.sfx('item');await say(`Našel jsi: ${h[1]}× ${ITEMS[h[0]].n}!`);save();return;}if(SWA[q[0]]){await SWA[q[0]](q);return;}if(SWT[q[0]]&&SWT[q[0]].length){await say(VR(...SWT[q[0]]));return;}}
  /* velký mlýn nemá otevřeno */if(!q&&G.map=='world'&&cell(x,y)=='B'&&x>=5&&x<8&&y>=31&&y<34){await say(VR('Větrný mlýn. Na dveřích visí: Mlynář je na obědě. Lopatky ne.','Lopatky se točí a tiše si počítají. Zrovna mají osmdesát tři.'));return;}return f.apply(this,arguments);};}
 /* rozehraná hra: kdo by stál tam, kde teď něco stojí, posune se na nejbližší volné místo */
-{const f=haLoad;haLoad=function(){f();if(!G||!SWMA[G.map]&&!WORLDS[G.map])return;const zle=(x,y)=>solid(x,y)||W()&&cell(x,y)=='D';if(!zle(G.x,G.y))return;const S=new Set([G.x+','+G.y]),Q=[[G.x,G.y]];while(Q.length&&S.size<900){const[x,y]=Q.shift();if(!solid(x,y)&&!npcAt(x,y)&&!zle(x,y)){G.x=x;G.y=y;fol=null;return;}for(let d=0;d<4;d++){const k=(x+DX[d])+','+(y+DY[d]);if(!S.has(k)){S.add(k);Q.push([x+DX[d],y+DY[d]]);}}}};}
+{const f=haLoad;haLoad=function(){f();if(!G||!SWMA[G.map]&&!WORLDS[G.map])return;const zle=(x,y)=>solid(x,y)||!!npcAt(x,y)||W()&&cell(x,y)=='D';if(!zle(G.x,G.y))return;const S=new Set([G.x+','+G.y]),Q=[[G.x,G.y]];while(Q.length&&S.size<900){const[x,y]=Q.shift();if(!solid(x,y)&&!npcAt(x,y)&&!zle(x,y)){G.x=x;G.y=y;fol=null;return;}for(let d=0;d<4;d++){const k=(x+DX[d])+','+(y+DY[d]);if(!S.has(k)){S.add(k);Q.push([x+DX[d],y+DY[d]]);}}}};}
 /* ---------- novinky, průvodce, trofeje ---------- */
 const swN=()=>Object.keys(G.f.sw||{}).length,SWNC=Object.keys(SWN).length;
 TROF.push(['slid','Slídil','Najdi 5 věcí schovaných v krajině.',()=>[swN(),5],[['mapa2',2],['candy',10]]],['slid2','Nos jako šiba',`Najdi všech ${SWNC} věcí schovaných v krajině.`,()=>[swN(),SWNC],[['mist',1],['star',5]]]);

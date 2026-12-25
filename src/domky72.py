@@ -85,11 +85,14 @@ P=c[c[...,3]>.6][:,:3]; pal=S.km(P,14); tm=pal[(pal@np.array([.3,.59,.11],np.flo
 for q in range(NV):
     C,A=S.stred(np.pad(c,((60,60),(60,60),(0,0))),0,L0+60,L0+60,SC,N,90*q/NV); F.append(S.obrys(C,A,pal,tm))
 hub=(round((HX-X0)*k),round((HY-Y0)*k))
+# ---------- 7.4: líheň: doškový domek s obřím vejcem v hnízdě na střeše
+import lihen74 as LH
+out['lihen']=LH.budova(*out['dosek'],S)
 # ---------- arch: řádky = období
 HM=max(b.shape[0] for b,_,_ in out.values()); W=sum(b.shape[1]+2 for b,_,_ in out.values()); im=np.zeros((HM*4+N+2,max(W,N*NV),4),np.uint8); x=0; pos={}
 for n,(b,m,dv) in out.items():
     h,w=b.shape[:2]
-    for s,q in enumerate(obdobi(b,m,len(n)*7+w)): im[s*HM:s*HM+h,x:x+w]=q
+    for s,q in enumerate(LH.cepice(n,obdobi(b,m,len(n)*7+w))): im[s*HM:s*HM+h,x:x+w]=q
     pos[n]=[x,w,h,dv]; x+=w+2
 for q,f in enumerate(F): im[HM*4+2:HM*4+2+N,q*N:q*N+N]=f
 cv2.imwrite(D+'assets/domky.png',cv2.cvtColor(im,cv2.COLOR_RGBA2BGRA))
