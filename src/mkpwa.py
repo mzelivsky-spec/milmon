@@ -20,14 +20,17 @@ M=dict(id='./',name='MILMON: Seasons of Legends',short_name='MILMON',description
  icons=[dict(src=f'assets/icon{n}{m}.png',sizes=f'{n}x{n}',type='image/png',purpose='maskable' if m else 'any') for n in(192,512) for m in('','m')])
 if os.path.exists(G+'assets/shot1.png'): M['screenshots']=[dict(src='assets/shot1.png',sizes='960x640',type='image/png',form_factor='wide',label='Souboj'),dict(src='assets/shot2.png',sizes='412x892',type='image/png',form_factor='narrow',label='Hra na mobilu')]
 json.dump(M,open(G+'manifest.json','w'),ensure_ascii=False,indent=1)
-F=sorted([f for f in os.listdir(G) if f.endswith('.js') and f!='sw.js']+['index.html','manifest.json']+['assets/'+f for f in os.listdir(G+'assets') if not f.startswith('shot')]); h=hashlib.sha1()
-for f in F: h.update(f.encode()); h.update(open(G+f,'rb').read())
+F=sorted([f for f in os.listdir(G) if f.endswith('.js') and f!='sw.js']+['index.html','manifest.json']+['assets/'+f for f in os.listdir(G+'assets') if not f.startswith('shot')]); h=hashlib.sha1(); O={}
+for f in F: b=open(G+f,'rb').read(); h.update(f.encode()); h.update(b); O[f]=hashlib.sha1(b).hexdigest()[:12]
 V=h.hexdigest()[:10]
-open(G+'sw.js','w').write("""/* MILMON: hra funguje i bez internetu. Nová verze se stáhne na pozadí a naskočí při dalším spuštění. */
+open(G+'sw.js','w').write("""/* MILMON: hra funguje i bez internetu. Nová verze se stáhne na pozadí: co se nezměnilo, vezme se z té staré, přerušené stahování naváže a každý soubor se zkontroluje podle otisku. */
 const C='milmon-%s',F=%s;
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(['./'].concat(F).map(u=>fetch(new Request(u,{cache:'reload'})).then(r=>{if(!r.ok)throw new Error(u);return c.put(u,r);})))));});
+const otisk=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-1',b))].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,12),sedi=async(r,u)=>!!r&&r.ok&&await otisk(await r.clone().arrayBuffer())==F[u];
+async function vezmi(c,old,u){if(await c.match(u))return;for(const k of old){const r=await k.match(u);if(await sedi(r,u))return c.put(u,r);}for(let i=0;;i++)try{const r=await fetch(new Request(u,{cache:'reload'}));if(!await sedi(r,u))throw new Error(u);return await c.put(u,r);}catch(e){if(i>3)throw e;await new Promise(q=>setTimeout(q,1500*(i+1)));}}
+async function stahni(){const c=await caches.open(C),old=await Promise.all((await caches.keys()).filter(n=>n.startsWith('milmon-')&&n!=C).map(n=>caches.open(n))),L=Object.keys(F);await Promise.all([1,2,3,4,5,6].map(async()=>{while(L.length)await vezmi(c,old,L.shift());}));await c.put('./',await c.match('index.html'));}
+self.addEventListener('install',e=>{e.waitUntil(stahni());});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('milmon-')&&n!=C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()));});
 self.addEventListener('message',e=>{if(e.data=='hned')self.skipWaiting();});
 self.addEventListener('fetch',e=>{if(e.request.method!='GET'||new URL(e.request.url).origin!=location.origin)return;e.respondWith(caches.open(C).then(c=>c.match(e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request)));});
-"""%(V,json.dumps(F)))
+"""%(V,json.dumps(O,separators=(",",":"))))
 print(V,len(F),sum(os.path.getsize(G+f) for f in F)//1024,'KB')

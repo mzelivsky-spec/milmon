@@ -1,0 +1,4 @@
+'use strict';
+/* nábytek do pokoje, dělá ho src/nabytek73.py */
+FILES.push('nabytek','pokoj','pokojm');
+const NAB={"postel":[0,0,61,89],"knihovna":[63,0,69,80],"kamna":[134,0,38,76],"dvere":[174,0,52,68],"skrabadlo":[228,0,46,62],"stul":[276,0,118,61],"akvarium":[396,0,48,56],"televize":[446,0,46,54],"cinky":[0,91,57,54],"zpantofle":[59,91,50,54],"bouda":[111,91,52,52],"vana":[165,91,53,48],"pohovka":[220,91,61,48],"pohovkac":[283,91,61,48],"pohovkam":[346,91,61,48],"stolek":[409,91,31,46],"sit":[0,147,81,44],"koberec":[83,147,76,43],"koberecv":[161,147,76,43],"koberecz":[239,147,76,43],"inkub0":[317,147,29,42],"inkub1":[348,147,29,42],"susistul":[379,147,58,40],"sud":[439,147,27,36],"kytka":[468,147,23,35],"truhla":[0,193,23,34],"pelisek":[25,193,46,30],"hnizdo":[73,193,44,30],"peliser":[119,193,46,30],"projektor":[167,193,24,30],"bednicka":[193,193,32,25],"hracka":[227,193,31,20],"miska1":[260,193,27,19],"miska0":[289,193,26,17],"micek":[317,193,14,14]};
