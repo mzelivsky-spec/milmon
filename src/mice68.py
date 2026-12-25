@@ -36,22 +36,23 @@ def dopix(C,a,pal,tm):
     o[~a]=0; return np.dstack([np.clip(o,0,255),a*255]).astype(np.uint8)
 def zivs(C,s=1.22,k=1.16):
     m=C@np.array([.3,.59,.11],np.float32); C=m[...,None]+(C-m[...,None])*s; return np.clip((C-128)*k+130,0,255)
-N1,N2=44,24
-A1=np.zeros((14*N1,10*N1,4),np.uint8); A2=np.zeros((14*N2,8*N2,4),np.uint8)
-for i,L in PLAN.items():
-    I,a=rd(i); H,W=a.shape; n=len(L); py=int(H*.47)
-    for j,k in enumerate(L):
-        r=RAD.index(k); x0,x1=W*j//n,W*(j+1)//n; c,b=kus(I,a,x0,x1,0,py); o,bo=kus(I,a,x0,x1,py,H)
-        D={1:186,2:192,3:264,4:264}[i]; cx=b[0]+b[2]/2; cy={'cball':b[1]+b[3]-98,'royal':b[1]+b[3]-98,'rychl':b[1]+b[3]-98,'noc':b[1]+b[3]-98}.get(k,b[1]+b[3]/2)
-        if k in KLID:
-            for z in(c,o): z[...,:3]=cv2.cvtColor(cv2.pyrMeanShiftFiltering(cv2.cvtColor(np.clip(z[...,:3],0,255).astype(np.uint8),cv2.COLOR_RGB2BGR),KLID[k][0],KLID[k][1]),cv2.COLOR_BGR2RGB)
-        c[...,:3]=zivs(c[...,:3]); o[...,:3]=zivs(o[...,:3])
-        for Nn,Dn,At,npal in((N1,31,A1,15),(N2,20.4,A2,11)):
-            sc=Dn/D; F=[stred(c,0,cx,cy,sc,Nn,45*q) for q in range(8)]; vz=np.concatenate([F[0][0][F[0][1]],F[1][0][F[1][1]]]); pal=km(vz,npal); lum=pal@np.array([.3,.59,.11],np.float32); tm=pal[lum.argmin()]*.42+np.array([10,8,16])
-            for q,(C,al) in enumerate(F): At[r*Nn:(r+1)*Nn,q*Nn:(q+1)*Nn]=dopix(C,al,pal,tm)
-            if Nn==N1:
-                ox=bo[0]+bo[2]/2; oy=bo[1]+bo[3]/2; C,al=stred(o,0,ox,oy,sc,Nn); po=km(np.concatenate([C[al],vz]),20); Z=dopix(C,al,po,tm); At[r*Nn:(r+1)*Nn,9*Nn:]=Z
-                # pootevřený: horní a dolní půlka z otevřeného o kus blíž k sobě
-                m=Nn//2-1; h=Z[:m].copy(); d=Z[m:].copy(); P=np.zeros_like(Z); s=4; P[s:m+s]=h; dd=np.zeros_like(Z); dd[m-s+0:m-s+len(d)]=d; u=dd[...,3]>0; P[u]=dd[u]; At[r*Nn:(r+1)*Nn,8*Nn:9*Nn]=P
 def ul(p,A): cv2.imwrite(p,cv2.cvtColor(A,cv2.COLOR_RGBA2BGRA))
-ul(OUT+'mic.png',A1); ul(OUT+'balls.png',A2)
+if __name__=='__main__':
+    N1,N2=44,24
+    A1=np.zeros((14*N1,10*N1,4),np.uint8); A2=np.zeros((14*N2,8*N2,4),np.uint8)
+    for i,L in PLAN.items():
+        I,a=rd(i); H,W=a.shape; n=len(L); py=int(H*.47)
+        for j,k in enumerate(L):
+            r=RAD.index(k); x0,x1=W*j//n,W*(j+1)//n; c,b=kus(I,a,x0,x1,0,py); o,bo=kus(I,a,x0,x1,py,H)
+            D={1:186,2:192,3:264,4:264}[i]; cx=b[0]+b[2]/2; cy={'cball':b[1]+b[3]-98,'royal':b[1]+b[3]-98,'rychl':b[1]+b[3]-98,'noc':b[1]+b[3]-98}.get(k,b[1]+b[3]/2)
+            if k in KLID:
+                for z in(c,o): z[...,:3]=cv2.cvtColor(cv2.pyrMeanShiftFiltering(cv2.cvtColor(np.clip(z[...,:3],0,255).astype(np.uint8),cv2.COLOR_RGB2BGR),KLID[k][0],KLID[k][1]),cv2.COLOR_BGR2RGB)
+            c[...,:3]=zivs(c[...,:3]); o[...,:3]=zivs(o[...,:3])
+            for Nn,Dn,At,npal in((N1,31,A1,15),(N2,20.4,A2,11)):
+                sc=Dn/D; F=[stred(c,0,cx,cy,sc,Nn,45*q) for q in range(8)]; vz=np.concatenate([F[0][0][F[0][1]],F[1][0][F[1][1]]]); pal=km(vz,npal); lum=pal@np.array([.3,.59,.11],np.float32); tm=pal[lum.argmin()]*.42+np.array([10,8,16])
+                for q,(C,al) in enumerate(F): At[r*Nn:(r+1)*Nn,q*Nn:(q+1)*Nn]=dopix(C,al,pal,tm)
+                if Nn==N1:
+                    ox=bo[0]+bo[2]/2; oy=bo[1]+bo[3]/2; C,al=stred(o,0,ox,oy,sc,Nn); po=km(np.concatenate([C[al],vz]),20); Z=dopix(C,al,po,tm); At[r*Nn:(r+1)*Nn,9*Nn:]=Z
+                    # pootevřený: horní a dolní půlka z otevřeného o kus blíž k sobě
+                    m=Nn//2-1; h=Z[:m].copy(); d=Z[m:].copy(); P=np.zeros_like(Z); s=4; P[s:m+s]=h; dd=np.zeros_like(Z); dd[m-s+0:m-s+len(d)]=d; u=dd[...,3]>0; P[u]=dd[u]; At[r*Nn:(r+1)*Nn,8*Nn:9*Nn]=P
+    ul(OUT+'mic.png',A1); ul(OUT+'balls.png',A2)

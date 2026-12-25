@@ -1,0 +1,37 @@
+'use strict';
+/* MILMON 6.9: nabídka START jako celá obrazovka. Ikony, rámy a tapety podle Milanových obrázků dělá menu69.py. */
+const mnk=(n,x,y)=>{const a=MNK[n];if(a&&IMG.menu)g.drawImage(IMG.menu,a[0],a[1],a[2],a[3],Math.round(x-a[2]/2),Math.round(y-a[3]/2),a[2],a[3]);};
+const medail=(t,x,y)=>mnk('t_'+t,x,y);
+/* rám podle období: x, y, w, h je dřevěný okraj, květy a rampouchy přesahují o šest bodů ven */
+function ram(x,y,w,h,s,bg){const S=s==null?G?G.season:0:s,a=MNK['r'+S],I=IMG.menu;if(!I)return win(x,y,w,h);r(x+4,y+4,w-8,h-8,bg||'#f8f4e4');const o=6,X=x-o,Y=y-o,W_=w+o*2,H=h+o*2,c=Math.min(36,W_>>1),v=Math.min(36,H>>1),D=(sx,sy,sw,sh,dx,dy)=>g.drawImage(I,a[0]+sx,a[1]+sy,sw,sh,dx,dy,sw,sh),mx=(a[2]>>1)-24,my=(a[3]>>1)-14;
+ g.save();g.beginPath();g.rect(X+c,Y,W_-2*c,H);g.clip();for(let i=c;i<W_-c;i+=48){D(mx,0,48,16,X+i,Y);D(mx,a[3]-16,48,16,X+i,Y+H-16);}g.restore();g.save();g.beginPath();g.rect(X,Y+v,W_,H-2*v);g.clip();for(let i=v;i<H-v;i+=28){D(0,my,16,28,X,Y+i);D(a[2]-16,my,16,28,X+W_-16,Y+i);}g.restore();
+ D(0,0,c,v,X,Y);D(a[2]-c,0,c,v,X+W_-c,Y);D(0,a[3]-v,c,v,X,Y+H-v);D(a[2]-c,a[3]-v,c,v,X+W_-c,Y+H-v);}
+/* tapeta, která pomalu ujíždí šikmo */
+function tapeta(s){const S=s==null?G.season:s,a=MNK['w'+S];r(0,0,480,320,['#c4e6ae','#b4d8f0','#f4c090','#c4d2e4'][S]);if(!IMG.menu)return;const w=a[2],h=a[3],ox=Math.floor(tick*.12)%w,oy=Math.floor(tick*.08)%h;for(let y=OY-oy;y<320;y+=h)for(let x=-ox;x<480;x+=w)g.drawImage(IMG.menu,a[0],a[1],w,h,x,y,w,h);}
+/* ---------- dlaždice ---------- */
+const STD={Milmoni:['tym','Tvůj tým: pořadí, vzhled, předměty a pouto.'],Milmodex:['dex','Všichni Milmoni, které jsi viděl nebo chytil.'],Batoh:['batoh','Míčky, léky, svitky a všechno ostatní.'],Mapa:['mapa','Mapa kraje. S prvním odznakem po ní jde létat.'],'Deník':['denik','Co je potřeba udělat a co už máš za sebou.'],'S kamarádem':['kamarad','Hraj ve dvou: souboje, výměny, titán, tráva.','Ve dvou'],'Výpravy':['vypravy','Pošli Milmony z boxu na výpravu.'],'Kdo kde žije':['kde','Která louka komu patří.','Kdo kde'],'Události':['udalosti','Co se děje dnes a kdy bude úplněk.'],Odznaky:['odznaky','Pouzdro s odznaky a co který umí.'],Trofeje:['trofeje','Velké i úplně zbytečné úspěchy.'],'Typy a vlohy':['typy','Co na koho platí a co který typ umí.','Typy'],'Polštář snů':['mesic','Usneš a jdeš. Titán dne, Věž snů a Říše.'],'Líheň':['hodiny','Vejce se líhnou, když chodíš.'],'Průvodce':['pruvodce','Všechno, co hra umí, hezky po kapitolách.'],'Nastavení':['nastaveni','Rychlost, zvuk, písmo, efekty.'],'Uložit':['ulozit','Uloží hru. Jinak se ukládá i sama.'],'Záloha':['zaloha','Kód nebo soubor, kdyby se něco stalo s telefonem.'],'Zavřít':['zavrit','Zpátky do trávy.'],Karta:['karta','Tvoje karta. A: změnit jméno a vzhled.']};
+let STI=1;
+function stMisto(){if(!W())return RN[G.map]||'Uvnitř';const w=WORLDS[G.map];return ZN[zone(G.x,G.y)]?cap1(ZN[zone(G.x,G.y)]):w.name||'';}
+const cap1=t=>t.toLowerCase().replace(/(^|\s)(\p{L})/gu,(a,b,c)=>b+c.toUpperCase()).replace(/ (Ostrov|Pláň|Pláž|Šampionů|Soutěska)/g,a=>a.toLowerCase());
+function drawStart(q,it){if(OY<0)FSC=2;const S=G.season,on0=q==0;tapeta();
+ /* karta hráče */ram(12,12,456,76,S,on0?'#fff6d0':null);const bg=['#bfe8b0','#a8dcf8','#f8d0a0','#d8e6f6'][S];rr(24,20,60,60,on0?'#f0b030':'#8c6c4c');r(26,22,56,56,bg);r(26,62,56,16,['#8cc870','#7cb858','#d89850','#f4faff'][S]);g.save();g.beginPath();g.rect(26,22,56,56);g.clip();g.drawImage(IMG.chars,(G.look||0)*256,0,64,64,22,19+(on0&&(tick>>3)&1?-1:0),64,64);g.restore();
+ txt(G.name,96,18,'#303848',{sh:'#dcd4bc'});small(stMisto()+' · '+SEASONS[S].n,96,38,'#807058');const h=Math.floor(G.t/3600),m=Math.floor(G.t/60)%60;drawItem('mince',93,53,24/9);txt(G.money,120,56,'#a86c10',{sh:'#ecdcb0'});small(`Milmodex ${Object.keys(G.got).length} z ${SP.length}`,196,59,'#50586c');small(`${h}:${String(m).padStart(2,'0')} h`,454,20,'#807058',{al:'right'});for(let b=0;b<6;b++)drawBdg(b,316+b*26,59,24,(G.badge||0)<=b);
+ /* dlaždice */
+ const TB=['#d87898','#e0983c','#b85c30','#7c98c0'][S];it.forEach((e,k)=>{if(!k)return;const n=k-1,X=12+(n%6)*77,Y=99+Math.floor(n/6)*64,on=k==q,d=STD[e.t];rr(X+1,Y+2,71,60,'rgba(60,40,40,.25)');rr(X,Y,71,60,on?'#f8b820':TB);rr(X+2,Y+2,67,56,on?'#fff2b8':'#f8f4e4');r(X+4,Y+3,63,2,on?'#ffffff':'#fffdf4');const by=Y+22-(on?Math.round(Math.abs(Math.sin(tick*.12))*4):0);
+  if(d[0]=='typy'){medail('F',X+24,by-4);medail('W',X+47,by-4);medail('L',X+35,by+5);}else mnk('i_'+d[0],X+35,by);small(d[2]||e.t,X+36,Y+42,on?'#a04810':'#50483c',{al:'center'});
+  if(e.r){const w=Math.max(14,tw(e.r,'fonts')+8);rr(X+73-w,Y-3,w,14,'#a02838');rr(X+74-w,Y-2,w-2,12,e.r=='on'?'#38a058':'#e84858');small(e.r,X+73-w/2,Y-4,'#ffffff',{al:'center'});}});
+ rr(12,293,456,23,'#5a4434');rr(13,294,454,21,'#f8f4e4');small(STD[it[q].t][1],240,296,'#50483c',{al:'center'});}
+const stNav=n=>(i,k)=>{const j=i-1;if(i==0)return k==0?Math.min(n-1,STP||1):0;if(k==1){if(j<6){STP=i;return 0;}return i-6;}if(k==0)return i+6<n?i+6:Math.floor(j/6)<Math.floor((n-2)/6)?n-1:i;if(k==2)return j%6?i-1:i;return j%6<5&&i+1<n?i+1:i;};
+let STP=1;
+/* věci, které se dějí na mapě, nesmějí mít nabídku za zády */
+async function mimoNab(f){const d=ui.dp,l=ui.last;ui.dp=0;ui.last=null;try{return await f();}finally{ui.dp=d;ui.last=l;}}
+startMenu=async function(){AU.sfx('ok');let i=STI;for(;;){ui.msg=null;const nx=G.exp.filter(e=>e.t<=Date.now()).length,pol=G.bag.polst,lih=(G.eggs||[]).length,it=[{t:'Karta'},{t:'Milmoni'},{t:'Milmodex'},{t:'Batoh'},{t:'Mapa'},{t:'Deník'},{t:'S kamarádem',r:NET.on?'on':''},{t:'Výpravy',r:nx?'!':G.exp.length?String(G.exp.length):''},{t:'Kdo kde žije',r:''},{t:'Události',r:evNow()||moonI().on?'!':''},{t:'Odznaky'},{t:'Trofeje'},{t:'Typy a vlohy'},...(pol?[{t:'Polštář snů',r:G.f.tit==dayKey()?'':'!'}]:[]),...(lih?[{t:'Líheň',r:String(lih)}]:[]),{t:'Průvodce'},{t:'Nastavení'},{t:'Uložit'},{t:'Záloha'},...(pol&&lih?[]:[{t:'Zavřít'}])];
+  i=await choose(it,{i:Math.min(i,it.length-1),draw:q=>drawStart(q,it),nav:stNav(it.length)});if(i<0||it[i].t=='Zavřít')return;STI=i;const c=it[i].t;
+  if(c=='Milmodex')await dex();else if(c=='Milmoni'){if(G.party.length)await partyMenu();else await say('Ještě nemáš žádného Milmona.');}else if(c=='Batoh'){if(await bagMenu(false)=='x')return;}else if(c=='Deník')await diary();else if(c=='Trofeje')await trofScr();else if(c=='Odznaky')await badgeScr();else if(c=='Události')await evScr();else if(c=='Kdo kde žije')await mistaScr();else if(c=='Nastavení')await setScr();else if(c=='Typy a vlohy')await typesScr();else if(c=='Průvodce')await guide();else if(c=='Karta')await card();
+  else if(c=='S kamarádem'){if(await mimoNab(netMenu))return;}else if(c=='Polštář snů'){if(await mimoNab(dreamMenu))return;}else if(c=='Líheň')await mimoNab(eggScr);else if(c=='Výpravy'){if(G.party.length)await expMenu();else await say('Nejdřív potřebuješ parťáka.');}
+  else if(c=='Mapa'){const m=G.map,x=G.x;await mimoNab(mapScr);if(G.map!=m||G.x!=x)return;}
+  else if(c=='Uložit'){if(save()){AU.sfx('save');await say(`${G.name} uložil hru. Jinak se ukládá i sama, průběžně.`);}else await say('Uložení se nepovedlo. Prohlížeč ho tady nepovolil. Vezmi si aspoň Zálohu jako kód.');}else if(c=='Záloha'){if(await backupScr())return;}}};
+startMenu=scena(startMenu);
+/* zprávy na mapě mají rám podle období */
+let RAMZ=0;const win69=win;win=function(x,y,w,h){if(RAMZ&&IMG.menu&&G)return ram(x+2,y,w-4,h);return win69(x,y,w,h);};
+{const f=drawMsg;drawMsg=function(){RAMZ=mode!='battle'?1:0;try{f();}finally{RAMZ=0;}};}

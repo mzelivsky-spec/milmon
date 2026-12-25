@@ -17,7 +17,7 @@ const dvTit=(id,w,n)=>{const W_=VAHY[w],m=mk(id,W_.cap);m.iv=[12,12,12,12,12];/*
 const dv0=()=>({atk:0,def:0,mag:0,spd:0});
 let dvNew=function(T0,X,w){return{T:T0,X,w,i:[0,0],sg:[dv0(),dv0(),dv0()],en:[...T0.map(t=>t[0].it=='baterka'?25:0),0],kr:[0,0],fl:[0,0,0],prn:[0,0],sh:0,ph:0,wind:0,n:1,nf:new Set(),ge:new Set(),ws:new Set()};}
 function dvTurn(S,A){const E=[],W_=VAHY[S.w],X=S.X,M=s=>s==2?X:S.T[s][S.i[s]],put=(k,o)=>E.push(Object.assign({k},o)),V=s=>vl(M(s)),live=s=>M(s).hp>0,HX=stats(X).hp,en=(s,v)=>{if(s<2&&M(s).it=='prsten')v*=1.5;S.en[s]=clamp(S.en[s]+v,0,100);};
- const setSt=(s,st)=>{const m=M(s),t=tOf(m);if(m.st||m.hp<=0||(st=='brn'&&t.includes('F'))||(st=='par'&&t.includes('E'))||(st=='psn'&&(t.includes('P')||t.includes('K'))))return false;m.st=st;if(st=='slp')m.sl=s==2?1:ri(2,3);put('st',{s,st});return true;},
+ const setSt=(s,st)=>{const m=M(s),t=tOf(m);if(m.st||m.hp<=0||(st=='slp'&&m.it=='termoska')||(st=='brn'&&t.includes('F'))||(st=='par'&&t.includes('E'))||(st=='psn'&&(t.includes('P')||t.includes('K'))))return false;m.st=st;if(st=='slp')m.sl=s==2?1:ri(2,3);put('st',{s,st});return true;},
   stage=(s,k,by)=>{if(by<0&&V(s)=='W'){put('vl',{s});put('say',{w:'klid',s});return;}const q=S.sg[s],o=q[k];q[k]=clamp(q[k]+by,s==2?-3:-6,6);if(q[k]!=o)put('sg',{s,q:k,by});},
   enter=s=>{if(V(s)=='S'&&S.sg[2].atk>-2){put('vl',{s});stage(2,'atk',-1);}},
   calc=(a,d,m,x,y)=>{const B0=B;B={bg:12,nf:S.nf,me:null,pvp:1};try{return dmg(a,d,m,x,y);}finally{B=B0;}},
@@ -29,7 +29,7 @@ function dvTurn(S,A){const E=[],W_=VAHY[S.w],X=S.X,M=s=>s==2?X:S.T[s][S.i[s]],pu
  for(const s of[0,1]){const a=A[s],o=1-s;if(a.a=='sw'){sw(s,a.i);enter(s);}else if(a.a=='kr'){S.kr[s]=1;en(s,8);put('kr',{s});}else if(a.a=='pod'&&live(o)){const m=M(o),H=stats(m).hp;m.hp=Math.min(H,m.hp+Math.round(H*.16));en(o,20);if(m.st&&dvR()<.5)m.st=null;put('pod',{s,o,hp:m.hp,st:m.st});}else if(a.a=='fan'&&live(o)){en(o,18);put('fan',{s,o});}}
  const spo=A[0].a=='spo'&&A[1].a=='spo'&&S.en[0]>=100&&S.en[1]>=100&&live(0)&&live(1);
  if(spo){S.en[0]=S.en[1]=0;let d=0,e=1;for(const s of[0,1]){const h=calc(M(s),X,Object.assign({},MV[ultOf(M(s))],{p:150}),S.sg[s],S.sg[2]);d+=Math.max(h.d,1);e=Math.max(e,h.e);}if(S.sh){S.sh=0;put('shb',{n:0,q:1});}d=Math.min(X.hp,Math.round(d*1.55));X.hp-=d;S.fl[2]=1;put('spo',{hp:X.hp,d,e});en(2,18);faze();}
- const rych=s=>{const m=M(s);return stats(m).spd*sm(S.sg[s].spd)*(m.st=='par'?.5:1)*(m.it=='boty'?1.25:1)*(.92+dvR()*.16);},pri=s=>s<2&&A[s].a=='mv'?MV[M(s).mv[A[s].i].id].fx.pri||0:0;
+ const rych=s=>{const m=M(s);return stats(m).spd*sm(S.sg[s].spd)*(m.st=='par'?.5:1)*(m.it=='boty'?1.25:m.it=='cinka'?.8:1)*(.92+dvR()*.16);},pri=s=>s<2&&A[s].a=='mv'?MV[M(s).mv[A[s].i].id].fx.pri||0:0;
  const O=[0,1,2].filter(s=>s==2||(!spo&&live(s)&&['mv','ult','spo'].includes(A[s].a))).map(s=>[s,pri(s)*1e6+rych(s)]).sort((a,b)=>b[1]-a[1]).map(q=>q[0]);
  const stat=s=>{const a=M(s);if(S.fl[s]){put('say',{w:s==2?'omam':'lek',s});return false;}if(a.st=='slp'){if(--a.sl<=0){a.st=null;put('cure',{s,w:'vzbudil'});}else{put('say',{w:'spi',s});return false;}}if(a.st=='par'&&dvR()<(s==2?.15:.25)){put('say',{w:'par',s});return false;}return true;};
  const hrac=(s,act)=>{const o=2;if(!live(s)||X.hp<=0||!stat(s))return;const a=M(s),ult=act.a=='ult',q=ult?null:a.mv[act.i],m=ult?MV[ultOf(a)]:q&&q.pp>0?MV[q.id]:MV.naraz;if(ult)S.en[s]=0;else if(q&&q.pp>0&&!(V(s)=='T'&&dvR()<.33))q.pp--;put('use',{s,o,m:m.id});

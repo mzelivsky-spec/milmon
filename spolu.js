@@ -32,7 +32,7 @@ function spUl(S){for(const c of S.A){const m=c._o;m.hp=c.hp;m.st=c.st;m.sl=c.sl;
 const spOk=(a,S)=>{const t=S.T[1],i=S.i[1];if(!a||typeof a!='object')return{a:'kr'};if(a.a=='kr'||a.a=='pod')return{a:a.a};if(a.a=='ult')return S.en[1]>=100?{a:'ult'}:{a:'mv',i:0};const n=nInt(a.i,0,5,0);if(a.a=='sw')return t[n]&&t[n].hp>0&&n!=i?{a:'sw',i:n}:{a:'kr'};return{a:'mv',i:t[i].mv[n]?n:0};};
 function spTurn(S,A){const E=[],X=S.X,M=s=>s==2?X:S.T[s][S.i[s]],put=(k,o)=>E.push(Object.assign({k},o)),V=s=>vl(M(s)),live=s=>M(s).hp>0,kr=[0,0,0],pr=[0,0,0],fl=[0,0,0],hot=new Set(),
   en=(s,v)=>{if(M(s).it=='prsten')v*=1.5;S.en[s]=clamp(S.en[s]+v,0,100);},
-  setSt=(s,st,od)=>{const m=M(s),t=tOf(m);if(m.st||m.hp<=0||(st=='brn'&&t.includes('F'))||(st=='par'&&t.includes('E'))||(st=='psn'&&(t.includes('P')||t.includes('K'))))return false;m.st=st;if(st=='slp')m.sl=ri(2,3);if(s==2)S.stH=od==1?1:0;put('st',{s,st});return true;},
+  setSt=(s,st,od)=>{const m=M(s),t=tOf(m);if(m.st||m.hp<=0||(st=='slp'&&m.it=='termoska')||(st=='brn'&&t.includes('F'))||(st=='par'&&t.includes('E'))||(st=='psn'&&(t.includes('P')||t.includes('K'))))return false;m.st=st;if(st=='slp')m.sl=ri(2,3);if(s==2)S.stH=od==1?1:0;put('st',{s,st});return true;},
   stage=(s,k,by,own)=>{if(by<0&&!own&&V(s)=='W'){put('vl',{s});put('say',{w:'klid',s});return;}const q=S.sg[s],o=q[k];q[k]=clamp(o+by,-6,6);if(q[k]!=o)put('sg',{s,q:k,by});},
   calc=(s,o,m)=>{const B0=B,a=M(s);B=Object.assign({},B0,{nf:S.nf,me:s==0?a:null,pvp:s==0?0:1});try{return dmg(a,M(o),m,S.sg[s],S.sg[o]);}finally{B=B0;}},
   sw=(s,i)=>{S.i[s]=i;S.sg[s]=dv0();S.prn[s]=0;put('sw',{s,i});if(V(s)=='S'&&live(2)){put('vl',{s});stage(2,'atk',-1);}},
@@ -49,7 +49,7 @@ function spTurn(S,A){const E=[],X=S.X,M=s=>s==2?X:S.T[s][S.i[s]],put=(k,o)=>E.pu
  /* divoký si vybere, na koho půjde; kdo se kryje, toho si všímá míň */
  const L=[0,1].filter(live),cil=L.length>1?(dvR()<(kr[1]?.75:.5)?0:1):L[0],xq=ai(X,M(cil)),
   pri=s=>s==2?(xq&&MV[xq.id].fx.pri||0):A[s].a=='mv'&&M(s).mv[A[s].i]?MV[M(s).mv[A[s].i].id].fx.pri||0:0,
-  rych=s=>{const m=M(s);return stats(m).spd*sm(S.sg[s].spd)*(m.st=='par'?.5:1)*(m.it=='boty'?1.25:1)*(m.it=='pero'&&dvR()<.2?99:1)*(.98+dvR()*.04);};
+  rych=s=>{const m=M(s);return stats(m).spd*sm(S.sg[s].spd)*(m.st=='par'?.5:1)*(m.it=='boty'?1.25:m.it=='cinka'?.8:1)*(m.it=='pero'&&dvR()<.2?99:1)*(.98+dvR()*.04);};
  const tah=(s,o,act)=>{hot.add(s);if(!live(s)||!live(o))return;const a=M(s),d=M(o);if(fl[s]){put('say',{w:fl[s]==2?'smich':'lek',s});return;}if(a.st=='slp'){if(--a.sl<=0){a.st=null;put('cure',{s,w:'vzbudil'});}else{put('say',{w:'spi',s});return;}}if(a.st=='par'&&dvR()<.25){put('say',{w:'par',s});return;}
   const ult=act.a=='ult',q=ult?null:s==2?xq:a.mv[act.i],m=ult?MV[ultOf(a)]:q&&q.pp>0?MV[q.id]:MV.naraz,id=m.id||'naraz';if(ult)S.en[s]=0;else if(q&&q.pp>0&&!(V(s)=='T'&&dvR()<.33))q.pp--;put('use',{s,o,m:id});
   if(m.a&&V(s)!='B'&&dvR()*100>m.a){put('say',{w:'vedle',s});return;}if(m.p&&!ult&&(V(o)=='A'||d.it=='dymka')&&dvR()<.1){if(V(o)=='A')put('vl',{s:o});put('say',{w:'uhyb',s:o});return;}if(pr[o]&&(m.p||m.fx.st||m.fx.foe)&&!ult){put('say',{w:'stit',s:o});return;}
@@ -64,7 +64,8 @@ function spTurn(S,A){const E=[],X=S.X,M=s=>s==2?X:S.T[s][S.i[s]],put=(k,o)=>E.pu
   if(m.k=='p'&&tot>0&&a.it!='kridlo'&&a.hp>0){if((V(o)=='E'||V(o)=='P')&&dvR()<.25&&setSt(s,V(o)=='E'?'par':'psn',o))put('vl',{s:o});if(d.it=='trny'){a.hp=Math.max(s==2&&o==1?1:0,a.hp-Math.max(1,Math.round(stats(a).hp/8)));put('hp',{s,hp:a.hp,w:'trny'});}}
   if(m.fx.rec&&a.hp>0&&tot>0){a.hp=Math.max(0,a.hp-Math.max(1,Math.round(tot*m.fx.rec)));put('hp',{s,hp:a.hp,w:'zpet'});}if(m.fx.drain&&a.hp>0&&a.hp<stats(a).hp&&tot>0){a.hp=Math.min(stats(a).hp,a.hp+Math.round(tot*m.fx.drain));put('hp',{s,hp:a.hp,w:'vysal'});}
   if(d.hp>0&&!hot.has(o)){if(m.fx.fl&&dvR()<m.fx.fl)fl[o]=1;if(a.it=='pantof'&&dvR()<.14)fl[o]=2;}if(d.hp>0&&m.fx.ch&&dvR()<m.fx.ch){if(m.fx.st)setSt(o,m.fx.st,s);else stage(o,m.fx.foe,m.fx.by);}};
- const O=[0,1,2].filter(s=>s==2?a0.a!='jah':['mv','ult'].includes(A[s].a)).map(s=>[s,pri(s)*1e6+rych(s)]).sort((a,b)=>b[1]-a[1]).map(q=>q[0]);
+ const O=[0,1,2].filter(s=>s==2?a0.a!='jah'&&!(B.kach>0):['mv','ult'].includes(A[s].a)).map(s=>[s,pri(s)*1e6+rych(s)]).sort((a,b)=>b[1]-a[1]).map(q=>q[0]);
+ if(B.kach>0){B.kach--;put('say',{w:'kachna',s:2});}
  for(const s of O){if(!live(2))break;tah(s,s==2?cil:2,A[s]||{});}
  if(live(2))for(const s of[0,1,2]){const m=M(s),H=stats(m).hp,mn=s==2&&S.stH?1:0;if(m.hp<=0||!live(2))continue;if(m.it=='boruvka'&&m.hp<H/2){delete m.it;m.hp=Math.min(H,m.hp+Math.round(H/3));put('hp',{s,hp:m.hp,w:'boruvka'});}if(m.it=='malina'&&m.st){delete m.it;m.st=null;put('cure',{s,w:'malina'});}if((m.it=='plast'||V(s)=='L')&&m.hp<H){m.hp=Math.min(H,m.hp+Math.max(1,Math.round(H/16)));put('hp',{s,hp:m.hp,w:''});}if(V(s)=='H'&&m.st&&dvR()<.34){m.st=null;put('vl',{s});put('cure',{s,w:'zare'});}
   if((m.st=='brn'||m.st=='psn')&&m.hp>mn){m.hp=Math.max(mn,m.hp-Math.max(1,Math.round(H/(m.st=='brn'?14:10))));put('hp',{s,hp:m.hp,w:m.st});}}
@@ -72,6 +73,7 @@ function spTurn(S,A){const E=[],X=S.X,M=s=>s==2?X:S.T[s][S.i[s]],put=(k,o)=>E.pu
  const al=s=>S.T[s].some(m=>m.hp>0);for(const s of[0,1])if(!live(s)){put('ko',{s});if(V(2)=='D'){put('vl',{s:2});stage(2,'atk',1,1);stage(2,'mag',1,1);}}
  kon();if(!al(0))put('end',{w:'l'});else if(!al(1))put('end',{w:'p'});return E;}
 /* ---------- přehrání, stejné na obou stranách ---------- */
+PVT.kachna=s=>`${who(s)} poslouchá pískací kachnu a na útok zapomněl.`;
 PVT.krot=s=>`${who(s)} se v poslední chvíli zkrotil. ${nm(B.foe)} zůstává na 1 HP!`;
 async function spPlay(E,my,TT){let res=null;const om=my==0;for(const e of E){if(!B)return res;
   if(e.k=='run'){if(e.ok){AU.sfx(e.d?'thr':'door');if(e.d)for(let i=0;i<40;i++)part({x:180+R()*200,y:100+R()*110,vx:R()*2-1,vy:-.6-R(),l:50,c:['#c8ccd8','#9aa0b0','#e8ecf4'][i%3],s:ri(6,14),shr:1});await say(om?'Zavelel jsi k ústupu. Jste pryč!':`${FN()} zavelel k ústupu. Jste pryč!`,auto);}else await say(om?'Útěk se nepovedl!':`${FN()} chtěl utéct, ale nepovedlo se to!`,auto);}

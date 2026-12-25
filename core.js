@@ -54,7 +54,7 @@ function choose(items,o){return new Promise(res=>{ui.menu=Object.assign({items,i
 async function yes(q){show(q);const i=await choose(['Ano','Ne'],{x:380,y:172,w:90});ui.msg=null;return i==0;}
 async function run(f){if(!busy&&G&&G.party&&G.party.length&&mode=='world'&&performance.now()-savAt>1500)autoSave(1);busy++;try{await f();}catch(e){console.error(e);}finally{busy--;if(!busy)ui.msg=null;}}
 async function fadeTo(a,ms,c){fadeC=c||'10,12,24';const f=fade;await anim(ms||260,t=>{fade=f+(a-f)*t;});}
-function drawMsg(){const m=ui.msg;if(!m)return;const bt=mode=='battle';const L=m.p[m.i];let n=m.n;let x,y,c,sh;if(bt){x=22;y=247;c='#f8f8f8';sh='#685870';}else{win(8,234,464,80);x=24;y=242;c='#303848';sh='#d0d4e0';}
+function drawMsg(){const m=ui.msg;if(!m)return;const bt=mode=='battle';const L=m.p[m.i];let n=m.n;let x,y,c,sh;if(bt){x=22;y=247;c='#f8f8f8';sh='#685870';}else{win(8,234,464,80);x=24;y=244;c='#303848';sh='#d0d4e0';}
  L.forEach((l,i)=>{if(n>0)txt(l.slice(0,Math.floor(n)),x,y+i*21,c,{sh});n-=l.length;});
  if(m.res&&n>=0&&!m.auto&&(tick>>4)&1){const X=bt?452:446,Y=bt?298:296;for(let i=0;i<4;i++)r(X+i,Y+i*2,8-i*2,2,'#e05858');}}
 function drawMenu(){const u=ui.menu;if(!u)return;if(u.draw){u.draw(u.i,u);return;}const h=u.rows*22+18;if(u.cols>1){return;}gold(u.x,u.y,u.w,h);
