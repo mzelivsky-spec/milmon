@@ -22,7 +22,7 @@ function drawBattle(){BGY=9*EX/88;FX0[1]=137+BGY;const b=B,sh=shake?Math.round(M
 ;g.save();g.translate(ox*.9,oy*1.2);if(b.pl<260){g.drawImage(IMG.chars,(G.look||0)*256+(b.pl>10?64*((tick>>3)%2?1:3):0),b.pl>10?128:192,64,64,Math.round(48-b.pl)+sl,112+Math.round(meY()),128,128);}
  if(b.dv&&!b.fx.al.hide){const q=b.fx.al,p=pos('al');drawMon(b.al.id,p[0]-mof(b.al.id,1)*q.s*dvZ(b.al,1)+q.x,p[1]+q.y,{back:1,a:q.a,s:q.s*dvZ(b.al,1),w:q.w,sh:SH(b.al)});}
  if(!me.hide)drawMon(b.me.id,pos('me')[0]-mof(b.me.id,1)*me.s*(b.dv?dvZ(b.me):1)+me.x,pos('me')[1]+me.y,{back:1,a:me.a,s:me.s*(b.dv?dvZ(b.me):1),w:me.w,sh:SH(b.me)});g.restore();
- for(const q of b.lay)q();drawParts();if(b.bg>8)wxB(b);
+ /* efekty útoků se kreslí do stejně velkých bodů jako Milmoni */if(b.lay.length||parts.length)pixl(()=>{g.clearRect(0,OY,480,320-OY);PXU=1;try{for(const q of b.lay)q();drawParts();}finally{PXU=0;}});if(b.bg>8)wxB(b);
  if(b.hit){const q=FXT[b.hit.t],p=b.hit.me?[104,170]:[FX0[0],92],f=Math.min(3,Math.floor(b.hit.f*4));g.save();if(q[1]&&'filter'in g)g.filter=q[1];g.drawImage(IMG.fx,f*192,q[0]*192,192,192,p[0]-96,p[1]-96,192,192);g.restore();}
  if(b.ber)drawItem('jahoda',b.ber[0]-13,b.ber[1]-13,3);
  if(b.beam){const q=b.beam,w=q.w;for(let i=0;i<5;i++){const k=w*(1-i*.2);g.globalAlpha=[.25,.35,.55,.8,1][i];r(q.x-k/2+Math.sin(tick*.9+i*2)*2,-4,k,q.y+8,q.c[[0,2,1,1,3][i]]||'#ffffff');}g.globalAlpha=1;g.fillStyle=q.c[1];g.globalAlpha=.6;g.beginPath();g.ellipse(q.x,q.y,w*.95,w*.28,0,0,7);g.fill();g.globalAlpha=1;}
