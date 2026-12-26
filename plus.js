@@ -1,6 +1,6 @@
 'use strict';
 /* MILMON 2.7: míčky, vlohy, typy, trofeje, třpytivá místa, denní dárek, průvodce, zálohy a appka */
-const VER='7.5',N1=(k,n)=>{G.n=G.n||{};G.n[k]=(G.n[k]||0)+(n==null?1:n);},NC=k=>(G.n&&G.n[k])||0;
+const VER='7.6',N1=(k,n)=>{G.n=G.n||{};G.n[k]=(G.n[k]||0)+(n==null?1:n);},NC=k=>(G.n&&G.n[k])||0;
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
 async function rew(L,pre){for(const[k,n]of L)give(k,n);AU.sfx('item');await say((pre||'Dostal jsi: ')+L.map(([k,n])=>`${n}× ${ITEMS[k].n}`).join(', ')+'!');}
 /* ---------- chytání ---------- */
@@ -15,7 +15,7 @@ async function aimThrow(){let hit=null,rad=60;const x=FX0[0],y=FX0[1]-44;show('Z
 function drawAim(){const a=B.aim;if(!a)return;g.lineWidth=3;g.strokeStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(a.x,a.y,24,0,7);g.stroke();const d=Math.abs(a.r-24);g.strokeStyle=d<4.5?'#58e080':d<11?'#ffd84a':'#ff7a5a';g.lineWidth=a.h?5:3;g.beginPath();g.arc(a.x,a.y,Math.max(2,a.r),0,7);g.stroke();}
 /* ---------- vlohy v souboji ---------- */
 function vlBan(s){if(!B)return;B.vb={s,t:VL[vl(B[s])][0],n:70};}
-function drawVb(){const v=B.vb;if(!v)return;if(--v.n<=0){B.vb=null;return;}const w=tw(v.t)+30,x=v.s=='foe'?22:458-w,y=v.s=='foe'?80+OY*.94:122;rr(x,y,w,22,'#303848');rr(x+2,y+2,w-4,18,TYPES[vl(B[v.s])].c);txt(v.t,x+w/2,y+1,'#fff',{al:'center',sh:'#303848'});}
+function drawVb(){const v=B.vb;if(!v)return;if(--v.n<=0){B.vb=null;return;}const w=tw(v.t)+30,mi=B.tr&&!B.dv&&!B.cut&&Array.isArray(B.foes),x=v.s=='foe'?mi?158:22:458-w,y=v.s=='foe'?80+OY*.94:111;/* vedle řady míčků trenéra, ne přes ni */rr(x,y,w,22,'#303848');rr(x+2,y+2,w-4,18,TYPES[vl(B[v.s])].c);txt(v.t,x+w/2,y+1,'#fff',{al:'center',sh:'#303848'});}
 async function enterFx(s){const o=s=='me'?'foe':'me';if(!B||!B[s]||B[s].hp<=0||!B[o]||B[o].hp<=0)return;if(vl(B[s])=='S'){vlBan(s);await chg(o,'atk',-1);}}
 const isNC=()=>isNight()||(B&&B.bg==5);
 const vAtk=(a,e)=>{const v=vl(a);let k=1;if(v=='F'&&a.hp<stats(a).hp/3)k*=1.33;if(v=='C'&&a.st)k*=1.33;if(v=='O'&&isNC())k*=1.17;if(a.it=='lupa'&&e>1)k*=1.2;return k;};
