@@ -213,4 +213,8 @@ const FACT=[
 'Na podzim opadá a stydí se. Do jara chodí jen v noci.',
 'Karty s ním nikdo nehraje. Nejen že podvádí, ale ještě si podává sám sobě.',
 'Suši k němu patří. Tsunamaki má u něj stálý účet a ještě nikdy ho nezaplatil.',
-'Lampy nesnáší. Vždycky ji to k nim táhne a pokaždé je z toho trapas.'];
+'Lampy nesnáší. Vždycky ji to k nim táhne a pokaždé je z toho trapas.',
+'Na letní čas nadává nejvíc ze všech. Dvakrát do roka ho z toho bolí celý ciferník.',
+'Dalekohled ji nemá rád. Kdo se do něj podívá zblízka, vidí jen její oko.',
+'Kašlat na jejím koncertě se nevyplácí. Šustit bonbonem taky ne.',
+'Na Velikonoční pondělí chodí na pomlázku ona. Všichni sousedé jsou ten den náhodou na chatě.'];
