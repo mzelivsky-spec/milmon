@@ -207,4 +207,10 @@ const FACT=[
 'Uvnitř je pořád dusno. Mumie si nechávají na noc otevřené dveře.',
 'Přítelkyni přinesl perlu. Vrtal ji sám, tak je z ní korálek.',
 'Zmrzlinu si ohřívá. Jinak mu přijde teplá.',
-'Prostírání nepoužívá. Jednou ho zkusil a byl to fotbalový trávník.'];
+'Prostírání nepoužívá. Jednou ho zkusil a byl to fotbalový trávník.',
+'Horalové mu na zádech pořád pečou brambory. Teď už jsou ale hotové za vteřinu.',
+'V pravé mušli bydlí krab. V levé taky, ale nebaví se spolu.',
+'Na podzim opadá a stydí se. Do jara chodí jen v noci.',
+'Karty s ním nikdo nehraje. Nejen že podvádí, ale ještě si podává sám sobě.',
+'Suši k němu patří. Tsunamaki má u něj stálý účet a ještě nikdy ho nezaplatil.',
+'Lampy nesnáší. Vždycky ji to k nim táhne a pokaždé je z toho trapas.'];
