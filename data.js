@@ -5,6 +5,12 @@ const EFF={F:{L:2,I:2,W:.5,G:.5,F:.5,D:.5,K:2,B:2},W:{F:2,G:2,W:.5,L:.5,D:.5},L:
 const SEASONS=[{n:'JARO',c:'#f48fb1',b:'LHAB',d:'Vše kvete. Sílí List, Světlo, Vítr a Hmyz.'},{n:'LÉTO',c:'#f5b301',b:'FEC',d:'Slunce pálí. Sílí Oheň, Blesk a Boj.'},{n:'PODZIM',c:'#e07a28',b:'GSNP',d:'Padá listí. Sílí Země, Stín, Zvěř a Jed.'},{n:'ZIMA',c:'#6fc3ee',b:'IWOK',d:'Voda zamrzla, dá se po ní chodit! Sílí Led, Voda, Ocel a Kosmos.'}];
 // n,typ,síla,přesnost,PP,k(p/s/x),efekt
 const MV={
+ sezrkap:['Sežraná kapitola','M',90,95,10,'s',{drain:.3}],konpri:['Konec příběhu','S',130,90,5,'s',{god:2}],smichpl:['Smích a pláč','S',90,95,10,'s',{foe:'atk',by:-1,ch:.3}],derniera:['Derniéra','M',130,90,5,'s',{god:2}],
+ delostup:['Dělová stupnice','K',29,95,12,'s',{multi:1}],fortiss:['Fortissimo','K',130,90,5,'s',{god:2}],utrzret:['Utržený řetěz','F',90,95,10,'p',{st:'brn',ch:.25}],nebudmed:['Nebuď medvěda','C',130,90,5,'p',{god:2}],
+ dynecel:['Dýňové čelisti','S',85,95,10,'p',{drain:.3}],dozinky:['Dožínky','F',130,90,5,'s',{god:2}],zlatnuz:['Zlaté nůžky','B',90,95,10,'p',{crit:1}],poslcvak:['Poslední cvaknutí','O',130,90,5,'s',{god:2}],
+ vterin:['Vteřinová ručička','T',90,95,10,'p',{foe:'spd',by:-1,ch:.3}],poslzrn:['Poslední zrnko','G',130,90,5,'s',{god:2}],raketsal:['Raketová salva','K',29,95,12,'p',{multi:1}],pretizeni:['Přetížení','E',130,90,5,'s',{god:2}],
+ proklhrob:['Prokletí hrobky','S',85,95,10,'s',{foe:'def',by:-1,ch:.3}],sedmydiv:['Sedmý div','G',130,90,5,'p',{god:2}],dvojvrt:['Dvojitý vrták','W',90,95,10,'p',{foe:'def',by:-1,ch:.3}],zhlubin:['Z hlubin','S',130,90,5,'s',{god:2}],
+ ledvrt:['Ledový vrták','I',90,95,10,'p',{crit:1}],dobaled:['Doba ledová','I',130,90,5,'p',{god:2}],hulkstisk:['Hůlkový stisk','C',90,95,10,'p',{foe:'spd',by:-1,ch:.3}],vlnamaki:['Vlna tsunamaki','W',130,90,5,'p',{god:2}],
  zvonpul:['Půlnoční zvon','T',85,95,10,'s',{foe:'spd',by:-1,ch:.3}],posluc:['Poslední lucerna','S',130,90,5,'p',{god:2}],cervmod:['Červená, modrá','C',32,95,10,'p',{multi:1}],patapest:['Pátá pěst','E',130,90,5,'p',{god:2}],
  kvetvej:['Květový vějíř','L',80,100,12,'s',{heal:.25}],jarprulet:['Jarní průlet','A',110,90,6,'s',{fl:.15}],fazmes:['Fáze měsíce','O',26,95,12,'s',{multi:1}],mespero:['Měsíční pera','A',85,95,10,'s',{foe:'spd',by:-1,ch:.3}],
  slunroh:['Sluneční roh','B',95,95,10,'p',{crit:1}],seminka:['Palba semínek','L',26,95,14,'p',{multi:1}],mrakkap:['Mrak na krku','E',95,95,8,'s',{st:'par',ch:.2}],bourust:['Bouřkové uštknutí','E',80,100,12,'p',{st:'par',ch:.2}],
@@ -92,6 +98,7 @@ const LS={pavobl:'poryv trn 7rychly 11vysati 16zotav 22kvetvej 28kridlo 34sakura
  snow:'naraz osvih 5snehkoule 11zablesk 17koulovka 22zrcadlo 27ledkopi 33hojzar 38vanice 44svato 52kalamita',pump:'skrab vrceni 5jiskra 11drap 17posmech 22lumparna 27kolo 33temna 38kosa 44zar 52sklizen',bunny:'naraz osvih 5rychly 11zablesk 17pomlazka 22zoomies 27prekvap 33hojzar 38kvetkopi 44svato 52zlatvej',
  smrt:'drap vrceni 6hypno 11lucduse 17posmech 22hojzar 28zendusi 34temna 39nocmura 45svato 52kridsoum',iluze:'skrab pyl 6mysl 11list 17klamlist 22hypno 28karttrik 34psych 39kvet 45oko 52velkailu',rohov:'vyboj vrceni 5pest 11jiskrhak 16rychly 21hrom 27dvojdir 33nabiti 38uder 44bleskoule 52ctyrnar'};
 LS.nocni=LS.ghost+' 55zvonpul 55posluc';LS.paty=LS.rohov+' 55cervmod 55patapest';
+LS.knihoz=LS.book+' 55sezrkap 55konpri';LS.drama=LS.mask+' 55smichpl 55derniera';LS.delo=LS.dech+' 55delostup 55fortiss';LS.ragn=LS.bear+' 55utrzret 55nebudmed';LS.hallow=LS.pump+' 55dynecel 55dozinky';LS.atrop=LS.nit+' 55zlatnuz 55poslcvak';LS.eschat=LS.chrono+' 72vterin 72poslzrn';LS.arsen=LS.robot+' 55raketsal 55pretizeni';LS.ziggu=LS.clay+' 55proklhrob 55sedmydiv';LS.ammarch=LS.ammon+' 55dvojvrt 55zhlubin';LS.yetit=LS.snow+' 55ledvrt 55dobaled';LS.tsuna=LS.sushi+' 55hulkstisk 55vlnamaki';
 for(const k in LS)LS[k]=LS[k].split(' ').map(q=>{const m=q.match(/^(\d*)(\w+)$/);return[+m[1]||1,m[2]];});
 // jméno, typy, [hp,atk,def,mag,spd], evoluce[level,id], xp, chytatelnost, sezóna, learnset, popis, kategorie
 const SPD=[
@@ -142,7 +149,7 @@ const SPD=[
  ['Tiamaris','W','D',[132,142,126,146,112],0,340,3,3,LD,'Bohyně oceánů. Jedna hlava pamatuje minulost, druhá vidí teď a třetí budoucnost.','Božský',2],
  ['Claymite','G','S',[52, 48, 62, 52, 40],[16,46],64,90,2,LS.clay,'Hliněná váza, ze které jedním okem kouká zvědavý duch. Na mrkanou hraje s každým a pokaždé vyhraje.','Hliněný'],
  ['Idolith','G','S',[70, 66, 86, 74, 48],[36,47],142,50,2,LS.clay,'Dvě tváře totemu se pořád hádají. Shodnou se, jen když jde do tuhého.','Totemový'],
- ['Colossherd','G','S',[96, 88, 122, 104, 54],0,215,25,2,LS.clay,'Létající pyramida, v níž spí celé ztracené město. V dlaních drží jeho duše.','Pyramidový'],
+ ['Colossherd','G','S',[96, 88, 122, 104, 54],[55,276],215,25,2,LS.clay,'Létající pyramida, v níž spí celé ztracené město. V dlaních drží jeho duše.','Pyramidový'],
  ['Sloppy','P','W',[60, 44, 46, 54, 46],[16,49],64,90,1,LS.slime,'Usměvavý sliz. Projde každou škvírou a pokaždé tam po sobě nechá čisto.','Slizový'],
  ['Oozeling','P','M',[84, 62, 64, 78, 50],[36,50],142,50,1,LS.slime,'Oko, které mu létá u hlavy, vidí za roh. Slizem si pamatuje, kudy šel.','Sliznatý'],
  ['Amorphex','P','M',[112, 80, 84, 112, 66],0,215,25,1,LS.slime,'Změní se v cokoliv, na co pomyslí. Krystaly kolem něj jsou jeho sny.','Beztvarý'],
@@ -163,10 +170,10 @@ const SPD=[
  ['Pandemort','S','',[82, 102, 76, 118, 92],[55,266],215,25,2,LS.ghost,'Pán půlnočního průvodu. Kdo se s ním zasměje, tomu nic neudělá.','Půlnoční'],
  ['Orbitron','K','E',[44, 46, 64, 58, 54],[16,67],64,90,1,LS.robot,'Létající jádro dávného stroje. Prstencem si počítá, kolikrát obletělo svět.','Jádrový'],
  ['Magnecore','K','E',[60, 64, 92, 82, 60],[36,68],142,50,1,LS.robot,'Kostky drží pohromadě magnetismus. Klíče od domu radši schovej.','Magnetický'],
- ['Titanoid','K','E',[86, 96, 126, 108, 62],0,215,25,1,LS.robot,'Skládá se sám ze sebe. Když mu díl upadne, přiletí si pro něj blesk.','Titánový'],
+ ['Titanoid','K','E',[86, 96, 126, 108, 62],[55,275],215,25,1,LS.robot,'Skládá se sám ze sebe. Když mu díl upadne, přiletí si pro něj blesk.','Titánový'],
  ['Tentapop','W','P',[54, 42, 52, 58, 50],[16,70],64,90,3,LS.ammon,'Kulatá hlava mu slouží jako bublina i jako polštář.','Bublinový'],
  ['Nautiblaze','W','P',[72, 60, 92, 78, 48],[36,71],142,50,3,LS.ammon,'V ulitě si schovává poklady z potopených lodí a nerad je ukazuje.','Ulitový'],
- ['Abyssarch','W','S',[98, 92, 118, 106, 54],0,215,25,3,LS.ammon,'Vládce propasti. Kolem něj se točí malé galaxie z mořské pěny.','Propastný'],
+ ['Abyssarch','W','S',[98, 92, 118, 106, 54],[55,277],215,25,3,LS.ammon,'Vládce propasti. Kolem něj se točí malé galaxie z mořské pěny.','Propastný'],
  ['Mantikid','B','C',[46, 60, 44, 38, 64],[16,73],64,90,0,LS.mantis,'Trénuje na stéblech trávy. Před každým bojem se zdvořile ukloní.','Kudlankový'],
  ['Scytheon','B','C',[64, 90, 68, 50, 82],[36,74],142,50,0,LS.mantis,'Mistr klidu a jediné rány. Zelené čepele dostal od učitele, kterého nikdy neporazil.','Bojový'],
  ['Kronomantis','B','D',[86, 124, 92, 72, 104],0,215,25,0,LS.mantis,'Z kudlanky se stal drak. Čepelemi prý rozřízne i minutu na dvě půlky.','Dračí'],
@@ -175,7 +182,7 @@ const SPD=[
  ['Astronova','O','H',[102, 92, 98, 138, 102],0,300,5,3,LS.cosmo,'Křídla má ze čtyř galaxií. Když jimi mávne, někde se rozsvítí slunce.','Galaktický',1],
  ['Chroni','T','S',[54, 50, 58, 60, 52],[30,79],90,45,2,LS.chrono,'Přesýpací hodiny, které se samy otáčejí. Nikdy nepřijdou pozdě.','Časový',1],
  ['Temporus','T','S',[74, 70, 76, 96, 80],[60,80],180,25,2,LS.chrono,'Duch ztracených hodin. Kdo se nudí, tomu nějakou vrátí.','Hodinový',1],
- ['Kronoverse','T','S',[104, 96, 104, 132, 96],0,300,5,2,LS.chrono,'Vládce času a prostoru. Jednou otočí hodinami a včerejšek je zase dnes.','Věčný',1],
+ ['Kronoverse','T','S',[104, 96, 104, 132, 96],[72,274],300,5,2,LS.chrono,'Vládce času a prostoru. Jednou otočí hodinami a včerejšek je zase dnes.','Věčný',1],
  ['Shibble','N','',[55,55,52,50,66],0,72,90,2,LS.shiba,'Tvrdohlavé štěně s ocasem jako preclík. Když se mu nechce, lehne si a nikdo s ním nehne.','Štěněcí'],
  ['Shibloom','L','H',[88,72,78,104,84],0,190,45,0,LS.shjaro,'Kudy projde, tam rozkvete sakura. Na jaře se nechá hladit, jindy dělá, že tě nevidí.','Sakurový'],
  ['Shiblaze','F','C',[76,112,70,82,96],0,190,45,1,LS.shleto,'Ocas mu plane jako slunce. Posvátné lano nosí hrdě, i když ho ráno celé oslintal.','Sluneční'],
@@ -191,7 +198,7 @@ const SPD=[
  ['Kimigeddon','F','S',[116,162,98,118,108],0,320,3,1,LS.kimi,'Postavila se na zadní a nebe zčernalo. Kolem ní krouží žhavé balvany. A pořád chce podrbat.','Zkázonosný',2],
  ['Cubrawl','C','',[58,62,50,36,52],[18,95],68,90,2,LS.bear,'Čelenku mu uvázal děda. Od té doby si myslí, že je mistr světa, a trénuje i ve spánku.','Zápasnický'],
  ['Grizzlam','C','K',[76,88,74,46,60],[38,96],148,50,2,LS.bear,'Kovové rukavice si vykoval sám. Medem je maže každé ráno, aby nevrzaly.','Rohovnický'],
- ['Ursamaul','C','K',[104,128,104,58,66],0,222,25,2,LS.bear,'Jednou ranou přesune skálu, ale vajíčko rozklepne tak jemně, že žloutek zůstane celý.','Obrněný'],
+ ['Ursamaul','C','K',[104,128,104,58,66],[55,271],222,25,2,LS.bear,'Jednou ranou přesune skálu, ale vajíčko rozklepne tak jemně, že žloutek zůstane celý.','Obrněný'],
  ['Larvini','B','',[50,38,52,50,44],[12,98],62,100,0,LS.moth,'Housenka s lucerničkami na tykadlech. Svítí jimi ostatním na cestu ke sladkým listům.','Lucerničkový'],
  ['Cocoluna','B','M',[62,40,96,70,28],[30,99],138,50,0,LS.moth,'V hedvábí spí s očima otevřenýma. Měsíc na zádech mu roste a ubývá jako ten na nebi.','Kuklový'],
  ['Mothessa','B','M',[84,62,78,126,98],0,220,25,0,LS.moth,'Oči na křídlech vidí sny. Ty hezké nechá být a z těch zlých utká novou šálu.','Můří'],
@@ -215,7 +222,7 @@ const SPD=[
  ['Excalibrand','K','S',[76,138,112,58,96],0,238,50,null,LS.sword,'Čeká v kameni na pravého krále. Zatím se tu vystřídalo osm turistů.','Mečový'],
  ['Pagelet','B','M',[50,38,46,66,58],[17,119],60,200,2,LS.book,'Prokousal se třemi encyklopediemi. Všechno si pamatuje, jen ne to, co snědl.','Knihomolí'],
  ['Tomelin','B','M',[68,54,72,92,64],[36,120],144,95,2,LS.book,'Chodí, aby se četl i cestou. Uvnitř pořád bydlí ten červík a platí nájem v písmenkách.','Svazkový'],
- ['Grimoirex','M','S',[88,72,88,138,96],0,240,45,2,LS.book,'Kdo ho otevře, toho si přečte on. Poslední kapitola je pokaždé jiná.','Kouzelný'],
+ ['Grimoirex','M','S',[88,72,88,138,96],[55,268],240,45,2,LS.book,'Kdo ho otevře, toho si přečte on. Poslední kapitola je pokaždé jiná.','Kouzelný'],
  ['Cratlet','F','G',[58,60,66,54,32],[20,122],62,190,1,LS.volc,'Škytá lávou. Nejlepší lék je leknutí, ale pak vybuchne.','Kráterový'],
  ['Calderon','F','G',[82,84,96,72,40],[38,123],146,90,1,LS.volc,'Na rameni mu roste jediná kytka na světě, která má ráda sopky. Zalévá ji slzami dojetí.','Sopečný'],
  ['Magmatitan','F','G',[114,122,124,98,46],0,240,45,1,LS.volc,'Když se protáhne, mapy se musí překreslit. Omlouvá se za to každé pondělí.','Titánský'],
@@ -252,7 +259,7 @@ const SPD=[
  ['Eluni','M','H',[112,92,104,134,122],0,330,5,null,LS.eluni,'Rozsvěcí sny a nosí měsíc na tenké niti. Pokaždé si vybere jen jednoho člověka, se kterým si zahraje.','Mýtický',2],
  ['Maskling','S','M',[50,44,48,66,58],[22,156],64,160,2,LS.mask,'Pod maskou je další maska. Pod tou taky. A pod tou už se jen někdo stydí.','Maskový'],
  ['Masquerath','S','M',[74,66,70,98,84],[42,157],150,80,2,LS.mask,'Na každém plese zatančí s každým a nikdo si ráno nevzpomene, jak vypadal.','Plesový'],
- ['Personarch','S','M',[98,86,94,134,92],0,246,45,2,LS.mask,'Osm masek, osm nálad, jeden herec. Když se nakonec ukloní, spadne opona i na soupeře.','Divadelní'],
+ ['Personarch','S','M',[98,86,94,134,92],[55,269],246,45,2,LS.mask,'Osm masek, osm nálad, jeden herec. Když se nakonec ukloní, spadne opona i na soupeře.','Divadelní'],
  ['Nordlit','I','D',[54,58,52,58,52],[24,159],66,120,3,LS.north,'Vylíhl se pod polární září a kousek si jí schoval do křídel, aby se ve tmě nebál.','Zářivý'],
  ['Fjordrake','I','D',[80,90,76,84,72],[46,160],156,60,3,LS.north,'Runy na bocích se mu rozsvítí pokaždé, když někdo na severu mluví pravdu.','Fjordový'],
  ['Borealisk','I','D',[106,122,96,118,92],0,258,30,3,LS.north,'Rozepne šest křídel a noc je najednou zelená. Seveřani mu říkají Ten, který zhasíná tmu.','Severní'],
@@ -261,7 +268,7 @@ const SPD=[
  ['Shishultan','W','A',[112,84,104,128,72],0,240,45,1,LS.shish,'Čtyři ruce, tři uhlíky a nikam nespěchá. Kdo usedne vedle něj, vstane až za svítání.','Sultánský'],
  ['Nigirin','W','C',[54,60,58,38,52],[20,165],62,180,null,LS.sushi,'Nosí na zádech plátek lososa jako plášť. Kdo se zeptá, jestli je čerstvý, dostane hůlkou.','Rýžový'],
  ['Makironin','W','C',[74,96,80,52,78],[38,166],146,90,null,LS.sushi,'Samuraj bez pána, zato se dvěma hůlkami. Slíbil, že nikdy nepoužije vidličku.','Samurajský'],
- ['Omakaiju','W','C',[116,134,114,74,64],0,242,45,null,LS.sushi,'Vynoří se z moře jednou za sto let, vždycky přesně na večeři. Wasabi si nosí vlastní.','Hodovní'],
+ ['Omakaiju','W','C',[116,134,114,74,64],[55,279],242,45,null,LS.sushi,'Vynoří se z moře jednou za sto let, vždycky přesně na večeři. Wasabi si nosí vlastní.','Hodovní'],
  ['Duorion','H','D',[122,126,108,126,118],0,350,3,null,LS.duo,'Jeden drak by to nezvládl. Druhý taky ne. Proto k sobě přirostli srdcem a od té doby zvládnou všechno.','Bratrský',2],
  ['Symphoniel','H','A',[104,82,96,144,108],0,250,45,0,LS.symf,'Diriguje i ticho. Kdo ji jednou slyšel, píská si její melodii celý život a neví, odkud ji zná.','Nebeský'],
  ['Terrorix','T','E',[114,118,114,160,140],0,340,3,null,LS.terr,'Chyba, která dostudovala. Čtyři ruce má na to, aby zmáčkla Ctrl, Alt, Delete a ještě ti zamávala.','Kritický',2],
@@ -270,10 +277,10 @@ const SPD=[
  ['Cryofernus','I','F',[98,116,88,120,100],0,250,40,3,LS.mraz,'Postavil se na zadní, aby měl volné tlapy na oba plameny. Kudy projde, tam jezero zároveň mrzne i vaří.','Ledožárný'],
  ['Silkit','B','O',[46,54,48,60,66],[22,174],70,130,2,LS.nit,'Pavouček, který si přede z hvězdného prachu. Na niti nosí vlastní měsíc, protože se ve tmě trochu bojí.','Nitkový'],
  ['Silkassin','B','O',[70,96,66,76,106],[44,175],160,60,2,LS.nit,'Chodí po niti tak tiše, že o něm neví ani ta niť. Kápi si upletl sám. Osm rukávů vzdal.','Tichošlápký'],
- ['Moirachne','B','O',[102,102,104,138,94],0,255,35,2,LS.nit,'Na cívkách má namotaný osud úplně každého. Ten tvůj se jí trochu zacuchal, tak buď trpělivý.','Osudový'],
+ ['Moirachne','B','O',[102,102,104,138,94],[55,273],255,35,2,LS.nit,'Na cívkách má namotaný osud úplně každého. Ten tvůj se jí trochu zacuchal, tak buď trpělivý.','Osudový'],
  ['Jinglet','K','A',[54,50,58,56,52],[22,177],70,150,3,LS.dech,'Natahovací zvoneček. Když mu dojde klíček, usne uprostřed písničky a ráno ji přesně odtamtud dohraje.','Natahovací'],
  ['Phonodrake','K','A',[84,90,82,86,76],[42,178],164,65,3,LS.dech,'Místo hlavy má gramofon a místo ohně chrlí dechovku. Sousedi by brali radši ten oheň.','Dechovkový'],
- ['Orchestron','K','A',[112,104,122,128,66],0,255,35,3,LS.dech,'Celý orchestr v jednom těle, i s dirigentem. Kdo mu jednou málo tleskal, tleská dodnes.','Orchestrální'],
+ ['Orchestron','K','A',[112,104,122,128,66],[55,270],255,35,3,LS.dech,'Celý orchestr v jednom těle, i s dirigentem. Kdo mu jednou málo tleskal, tleská dodnes.','Orchestrální'],
  ['Zaplet','L','E',[48,54,44,56,66],[18,180],66,130,1,LS.bourl,'Kouše do zásuvek, protože mu prý chutná elektřina. Lístek na ocase mu pak svítí jako lampička na čtení.','Jiskřivý'],
  ['Fulynx','L','E',[66,78,60,74,96],[36,181],150,70,1,LS.bourl,'Loví jen za bouřky. Nejdřív uvidíš blesk, potom rysa, a zahřmí, až když je po večeři.','Bouřný'],
  ['Cervolt','L','E',[88,102,86,100,104],[52,182],215,40,1,LS.bourl,'Parohy má jako hromosvod celého lesa. V hrudi mu svítí kousek slunce, který spadl do dubu.','Hromosvodný'],
@@ -329,9 +336,9 @@ const SPD=[
  ['Stovimp','F','N',[72,96,72,78,80],[42,232],156,70,3,LS.pekar,'Kamna na zádech topí i v létě. Do pytle ještě nikoho nedal, do trouby zatím jen chleba.','Kamnový'],
  ['Bakemoth','F','N',[116,140,112,88,68],0,250,35,3,LS.pekar,'Na zádech nese celou pekárnu i se dvěma učni. Kdo zlobí, dostane patku. Kdo je hodný, dostane ji taky.','Pekařský'],
  ['Frostvale','I','H',[90,92,92,88,68],[44,234],182,55,3,LS.snow,'Sněhulák, který letos odmítl roztát. Mrkev si nechal, rampouch si přibral a na sáňkování už s nikým nečeká.','Mrazivý'],
- ['Blizzagon','I','H',[116,124,112,104,74],0,262,30,3,LS.snow,'Kde dupne, tam zítra nejezdí vlaky. V hrudi mu ale pořád svítí to vánoční světýlko z prvního sněhu.','Kalamitní'],
+ ['Blizzagon','I','H',[116,124,112,104,74],[55,278],262,30,3,LS.snow,'Kde dupne, tam zítra nejezdí vlaky. V hrudi mu ale pořád svítí to vánoční světýlko z prvního sněhu.','Kalamitní'],
  ['Jack-O-Ghoul','S','F',[80,88,78,106,82],[44,236],184,55,2,LS.pump,'Kosu si půjčil na plevel. Zatím ji nevrátil a na plevel se nikdo radši neptá.','Strašidelný'],
- ['Harvesthorn','S','F',[102,108,92,136,94],0,264,30,2,LS.pump,'O půlnoci obchází pole a počítá dýně. Když mu jedna chybí, vezme si místo ní první hlavu, která jde kolem.','Sklizňový'],
+ ['Harvesthorn','S','F',[102,108,92,136,94],[55,272],264,30,2,LS.pump,'O půlnoci obchází pole a počítá dýně. Když mu jedna chybí, vezme si místo ní první hlavu, která jde kolem.','Sklizňový'],
  ['Leporivort','N','H',[82,96,76,78,106],[44,238],184,55,0,LS.bunny,'Rytíř řádu Velikého pátku. Kopí má kvetoucí, zbroj ze skořápky a trénuje na čokoládových soupeřích.','Rytířský'],
  ['Ostarares','N','H',[108,110,98,108,108],0,264,30,0,LS.bunny,'Sedí na zlatém vejci a nikdo neví, co je uvnitř. Ona to ví, ale prozradí to až po koledě.','Jarní'],
  ['Mornie','S','H',[52,46,52,64,54],[22,240],66,130,3,LS.smrt,'Malý duch s velkou lucernou. Chodí si pro ztracené dušičky, a když žádnou nenajde, vezme aspoň ztracenou ponožku.','Lucernička'],
@@ -362,7 +369,19 @@ const SPD=[
  ['Shroudmare','S','M',[78,80,66,118,100],0,194,45,2,LS.shroud,'Strašidlo, které má svoje vlastní strašidlo. To vzadu mu hlídá záda a zhasíná.','Přízračný'],
  ['Midnice','T','S',[80,84,82,96,98],0,192,45,null,LS.midnic,'O půlnoci se hodí sám sebou a ráno tvrdí, že padla šestka. Nikdo to neviděl, všichni spali.','Půlnoční'],
  ['Nocturnival','S','T',[104,142,98,136,112],0,270,15,2,LS.nocni,'Půlnoční průvod teď vozí rovnou na ocase. Kdo jde poslední, zhasíná. Zatím se nikdo nevrátil, aby řekl, jaké to bylo.','Půlnoční',2],
- ['Pentavolt','E','C',[118,162,112,92,108],0,270,15,1,LS.paty,'Narostla mu pátá ruka. Čtyřmi boxuje a v páté drží tréninkový plán. Den nohou v něm chybí.','Pětiruký',2]];
+ ['Pentavolt','E','C',[118,162,112,92,108],0,270,15,1,LS.paty,'Narostla mu pátá ruka. Čtyřmi boxuje a v páté drží tréninkový plán. Den nohou v něm chybí.','Pětiruký',2],
+ ['Librivore','M','S',[102,104,104,166,116],0,275,15,2,LS.knihoz,'Nejdřív se začte do něj a pak si ho dá. Knihovna mu už průkaz neprodlouží.','Knihožravý',2],
+ ['Dramaturgon','S','M',[112,100,112,160,108],0,275,15,2,LS.drama,'Obří maska za ním hlídá, jestli se tleská. Kdo netleská, hraje příště hlavní roli.','Hlavní role',2],
+ ['Cannoncerto','K','A',[126,124,136,142,64],0,275,15,3,LS.delo,'Píšťaly se mu rozrostly na děla a klaviatura se naučila usmívat. Přídavek si nikdo nepřeje, a stejně ho dá.','Dělostřelecký',2],
+ ['Ragnurs','C','F',[128,168,116,84,96],0,275,15,2,LS.ragn,'Přetrhl řetěz, kterým ho chtěli uspat na zimu. Od té doby hoří a na zimu si netroufne ani zima.','Probuzený',2],
+ ['Hallowreap','S','F',[114,138,100,146,94],0,275,15,2,LS.hallow,'Kosa mu narostla do čtyř a dýně teď koušou samy. Na poli po něm zůstane čisto a trochu to křupe.','Dožínkový',2],
+ ['Atropachne','B','O',[110,130,112,144,96],0,275,15,2,LS.atrop,'Nit osudu už nepřede, jen stříhá. Slibuje, že vezme jenom konečky.','Střihačský',2],
+ ['Eschatron','T','G',[116,112,120,144,100],0,275,15,2,LS.eschat,'Přesýpací hodiny praskly a čas se z nich vysypal. Místo rukou má ručičky a chodí na vteřinu přesně.','Vysypaný',2],
+ ['Arsenoid','K','E',[112,126,150,134,70],0,275,15,1,LS.arsen,'Konečně ho někdo složil celého. Dva šroubky zbyly a on o nich nechce mluvit.','Složený',2],
+ ['Zigguron','G','S',[132,128,160,120,52],0,275,15,2,LS.ziggu,'Pyramida po čtyřech tisících letech vstala, protože ji bolela záda. Vstupenky platí jen tam.','Vzpřímený',2],
+ ['Ammonarch','W','S',[126,136,138,126,66],0,275,15,3,LS.ammarch,'Ulitu nosí jako přilbu a z chapadel si stočil vrtáky. Mořské dno je po něm samá díra.','Hlubinný',2],
+ ['Yetitan','I','H',[136,152,126,104,74],0,275,15,3,LS.yetit,'Kopí mu přimrzlo k ruce, tak ho přestal shánět. V druhé drží poslední kousek jara, zmrzlý na kost.','Doba ledová',2],
+ ['Tsunamaki','W','C',[134,160,126,92,80],0,275,15,null,LS.tsuna,'Je velký jako hora a hůlky má jako stromy. Pálivost wasabi měří na domy.','Přílivový',2]];
 const SP=SPD.map((d,i)=>({id:i,n:d[0],t:d[2]?[d[1],d[2]]:[d[1]],b:{hp:d[3][0],atk:d[3][1],def:d[3][2],mag:d[3][3],spd:d[3][4]},ev:d[4]||null,xp:d[5],cr:d[6],s:d[7],ls:d[8],d:d[9],k:d[10],lg:d[11]||0}));
 const SPR=SP,SPN=SP.length;
 const ID={};SP.forEach(s=>ID[s.n]=s.id);
@@ -373,7 +392,7 @@ for(const[z,k,na]of[['Plumfinch','k_jaro','Pavobloom'],['Plumfinch','k_mesic','E
 const KTY='LFGIWEOHA';
 const SHIB=id=>id>=ID.Shibble&&id<=ID.Kimigeddon,TAY=id=>id>=ID.Taya&&id<=ID.Tayastella||id==ID.Tayanova,KIM=id=>id>=ID.Kimi&&id<=ID.Kimifreak||id==ID.Kimigeddon,FEMI=id=>TAY(id)||KIM(id);
 // ženský rod: „Taya se vyvinul“ -> „vyvinula“
-const femV=v=>/(^|[^a-z])(na|při|vy|za)?šel$/.test(v)?v.replace('šel','šla'):v+'a',femAll=s=>s.replace(/[\p{L}]+?(?:al|il|el|ěl|ul|yl|hl|ál|ítl|ízl)(?=[\s.,!?]|$)/gu,femV).replace(/ mu /g,' jí '),FEMG=id=>FEMI(id)||id==261||id==154||id==127||id==168||id==175||id==238,femT=t=>/Taya|Kimi|Eluni|Operaphon|Symphoniel|Moirachne|Ostarares|Ballerosa|Barča/.test(t)?t.replace(/((?:Taya(?:pup|luna|stella|nova)?|Kimi(?:pup|rage|freak|geddon)?|Eluni|Operaphon|Symphoniel|Moirachne|Ostarares|Ballerosa|Barča)(?: \([^)]*\))?(?: (?:se|si|ti|tě|to|už|teď|něco|na|nám|radostně|spokojeně|cestou))*) ([\p{L}]+l)(?=[\s.,!?])/gu,(_,a,v)=>a+' '+femV(v)):t;const evoFrom=b=>SP.find(s=>(s.ev&&s.ev[1]==b)||(s.sv&&Object.values(s.sv).includes(b)));
+const femV=v=>/(^|[^a-z])(na|při|vy|za)?šel$/.test(v)?v.replace('šel','šla'):v+'a',femAll=s=>s.replace(/[\p{L}]+?(?:al|il|el|ěl|ul|yl|hl|ál|ítl|ízl)(?=[\s.,!?]|$)/gu,femV).replace(/ mu /g,' jí '),FEMG=id=>FEMI(id)||id==261||id==273||id==154||id==127||id==168||id==175||id==238,femT=t=>/Taya|Kimi|Eluni|Operaphon|Symphoniel|Moirachne|Atropachne|Ostarares|Ballerosa|Barča/.test(t)?t.replace(/((?:Taya(?:pup|luna|stella|nova)?|Kimi(?:pup|rage|freak|geddon)?|Eluni|Operaphon|Symphoniel|Moirachne|Atropachne|Ostarares|Ballerosa|Barča)(?: \([^)]*\))?(?: (?:se|si|ti|tě|to|už|teď|něco|na|nám|radostně|spokojeně|cestou))*) ([\p{L}]+l)(?=[\s.,!?])/gu,(_,a,v)=>a+' '+femV(v)):t;const evoFrom=b=>SP.find(s=>(s.ev&&s.ev[1]==b)||(s.sv&&Object.values(s.sv).includes(b)));
 const ITEMS={
 ball:{n:'Milball',d:'Základní míček na chytání Milmonů. Uvnitř je prý překvapivě útulno.',p:100,ball:1,k:0},super:{n:'Superball',d:'Chytá o polovinu líp než Milball.',p:300,ball:1.6,k:1},uball:{n:'Ultraball',d:'Chytá víc než dvakrát líp než Milball.',p:700,ball:2.3,k:3},season:{n:'Sezónní ball',d:'Třikrát účinnější na druhy, které jsou právě v sezóně.',p:350,ball:1,k:2},cball:{n:'Hlubinný ball',d:'Třikrát účinnější v jeskyni a na Milmony chycené na udici.',p:400,ball:1,k:5},royal:{n:'Královský ball',d:'Vzácný míček. Chytí skoro každého, i legendu.',p:0,ball:6,k:4},
 rychl:{n:'Rychlý ball',d:'Pětkrát účinnější, když ho hodíš hned v prvním kole.',p:450,ball:1,k:6},noc:{n:'Noční ball',d:'Třikrát účinnější v noci (20–6 h) a v jeskyních.',p:400,ball:1,k:7},sit:{n:'Síťový ball',d:'Třikrát účinnější na typy Voda a Hmyz.',p:400,ball:1,k:8},cas:{n:'Časový ball',d:'S každým kolem souboje chytá líp, až pětkrát.',p:450,ball:1,k:11},tez:{n:'Těžký ball',d:'Třikrát účinnější na vyvinuté Milmony a na legendy.',p:650,ball:1,k:12},leci:{n:'Léčivý ball',d:'Chytá o kousek líp a chyceného hned celého uzdraví.',p:220,ball:1.2,k:9},srdce:{n:'Srdíčkový ball',d:'Kdo se v něm chytí, má tě rád od první chvíle. Začíná se 3 srdíčky.',p:500,ball:1.2,k:10},mist:{n:'Mistrovský ball',d:'Nejvzácnější míček na světě. Nikdy nemine. Ani kdybys zavřel oči a zakopl.',p:0,ball:999,k:13},

@@ -195,4 +195,16 @@ const FACT=[
 'Spí se zhasnutým světlem. To jeho strašidlo potřebuje lampičku.',
 'Sedmičku na něm nikdo nenašel, ale tvrdí, že tam je. Vespod.',
 'Podávat mu ruku se nedoporučuje. Zkusil to jeden holič a odešel sám ostříhaný.',
-'Rukavice kupuje po párech, takže doma leží jedna navíc. Čeká, kdyby něco.'];
+'Rukavice kupuje po párech, takže doma leží jedna navíc. Čeká, kdyby něco.',
+'Kuchařky má nejradši. Říká, že jsou dvakrát lepší, protože se u nich dá číst i jíst.',
+'Obří maska mu napovídá text. Občas mu schválně napoví z jiné hry.',
+'Ladí ho kovář. Dirigent se bojí a řídí ho radši po telefonu.',
+'V březnu se omlouvá celému lesu. V dubnu zapomene, za co.',
+'Sousedům nechává za plotem dýně na polévku. Ty, co nekoušou.',
+'Vlasy si sama nestříhá. Neumí si dozadu dosáhnout.',
+'Jednou přišel o vteřinu pozdě. Vrátil se a přišel o vteřinu dřív.',
+'Návod k sestavení měl tři sta stran. Kočka si na něj lehla a dál se to dělalo od oka.',
+'Uvnitř je pořád dusno. Mumie si nechávají na noc otevřené dveře.',
+'Přítelkyni přinesl perlu. Vrtal ji sám, tak je z ní korálek.',
+'Zmrzlinu si ohřívá. Jinak mu přijde teplá.',
+'Prostírání nepoužívá. Jednou ho zkusil a byl to fotbalový trávník.'];
