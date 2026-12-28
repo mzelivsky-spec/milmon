@@ -5,6 +5,7 @@ const EFF={F:{L:2,I:2,W:.5,G:.5,F:.5,D:.5,K:2,B:2},W:{F:2,G:2,W:.5,L:.5,D:.5},L:
 const SEASONS=[{n:'JARO',c:'#f48fb1',b:'LHAB',d:'Vše kvete. Sílí List, Světlo, Vítr a Hmyz.'},{n:'LÉTO',c:'#f5b301',b:'FEC',d:'Slunce pálí. Sílí Oheň, Blesk a Boj.'},{n:'PODZIM',c:'#e07a28',b:'GSNP',d:'Padá listí. Sílí Země, Stín, Zvěř a Jed.'},{n:'ZIMA',c:'#6fc3ee',b:'IWOK',d:'Voda zamrzla, dá se po ní chodit! Sílí Led, Voda, Ocel a Kosmos.'}];
 // n,typ,síla,přesnost,PP,k(p/s/x),efekt
 const MV={
+ zvonpul:['Půlnoční zvon','T',85,95,10,'s',{foe:'spd',by:-1,ch:.3}],posluc:['Poslední lucerna','S',130,90,5,'p',{god:2}],cervmod:['Červená, modrá','C',32,95,10,'p',{multi:1}],patapest:['Pátá pěst','E',130,90,5,'p',{god:2}],
  kvetvej:['Květový vějíř','L',80,100,12,'s',{heal:.25}],jarprulet:['Jarní průlet','A',110,90,6,'s',{fl:.15}],fazmes:['Fáze měsíce','O',26,95,12,'s',{multi:1}],mespero:['Měsíční pera','A',85,95,10,'s',{foe:'spd',by:-1,ch:.3}],
  slunroh:['Sluneční roh','B',95,95,10,'p',{crit:1}],seminka:['Palba semínek','L',26,95,14,'p',{multi:1}],mrakkap:['Mrak na krku','E',95,95,8,'s',{st:'par',ch:.2}],bourust:['Bouřkové uštknutí','E',80,100,12,'p',{st:'par',ch:.2}],
  zkrat:['Zkrat ocasem','E',75,100,14,'p',{st:'par',ch:.2}],salva:['Toustová salva','F',28,95,12,'p',{multi:1}],kosik:['Košík na hlavu','N',70,100,15,'p',{fl:.2}],vetprou:['Větrný proud','A',95,95,8,'s',{foe:'spd',by:-1,ch:.25}],
@@ -90,6 +91,7 @@ const LS={pavobl:'poryv trn 7rychly 11vysati 16zotav 22kvetvej 28kridlo 34sakura
  bear:'naraz vrceni 5pest 9skrab 13rychly 18smrst 24kop 30ozubi 36medpest 42ocel 46uder 52perlik',moth:'naraz hedvabi 6hryz 12pancir 16mysl 22muriprach 30snovlna 36motvir 42psych 48oko 54hvezda',drake:'naraz vrceni 6jiskradr 11jiskra 16kousnuti 24drak 30ohntan 36spar 44plamen 50drbou 56vyhen',cact:'naraz vrceni 5trn 10pest 15jehlici 20rust 26objeti 32kop 38slunpap 44uder 50zotav',
  snow:'naraz osvih 5snehkoule 11zablesk 17koulovka 22zrcadlo 27ledkopi 33hojzar 38vanice 44svato 52kalamita',pump:'skrab vrceni 5jiskra 11drap 17posmech 22lumparna 27kolo 33temna 38kosa 44zar 52sklizen',bunny:'naraz osvih 5rychly 11zablesk 17pomlazka 22zoomies 27prekvap 33hojzar 38kvetkopi 44svato 52zlatvej',
  smrt:'drap vrceni 6hypno 11lucduse 17posmech 22hojzar 28zendusi 34temna 39nocmura 45svato 52kridsoum',iluze:'skrab pyl 6mysl 11list 17klamlist 22hypno 28karttrik 34psych 39kvet 45oko 52velkailu',rohov:'vyboj vrceni 5pest 11jiskrhak 16rychly 21hrom 27dvojdir 33nabiti 38uder 44bleskoule 52ctyrnar'};
+LS.nocni=LS.ghost+' 55zvonpul 55posluc';LS.paty=LS.rohov+' 55cervmod 55patapest';
 for(const k in LS)LS[k]=LS[k].split(' ').map(q=>{const m=q.match(/^(\d*)(\w+)$/);return[+m[1]||1,m[2]];});
 // jméno, typy, [hp,atk,def,mag,spd], evoluce[level,id], xp, chytatelnost, sezóna, learnset, popis, kategorie
 const SPD=[
@@ -158,7 +160,7 @@ const SPD=[
  ['Gaiarchon','L','M',[108, 78, 98, 116, 54],0,215,25,0,LS.mush,'Sedí na kousku pralesa a poslouchá, jak roste svět.','Prastromový'],
  ['Fumeling','S','P',[44, 48, 42, 62, 60],[16,64],64,90,2,LS.ghost,'Bludička se usadila ve staré lucerně. Čepici si ušila z kouře.','Lucernový'],
  ['Vaporwraith','S','P',[60, 66, 58, 86, 76],[36,65],142,50,2,LS.ghost,'Nosí lucerny svých malých bratříčků, aby se nikdo z nich neztratil.','Mlžný'],
- ['Pandemort','S','',[82, 102, 76, 118, 92],0,215,25,2,LS.ghost,'Pán půlnočního průvodu. Kdo se s ním zasměje, tomu nic neudělá.','Půlnoční'],
+ ['Pandemort','S','',[82, 102, 76, 118, 92],[55,266],215,25,2,LS.ghost,'Pán půlnočního průvodu. Kdo se s ním zasměje, tomu nic neudělá.','Půlnoční'],
  ['Orbitron','K','E',[44, 46, 64, 58, 54],[16,67],64,90,1,LS.robot,'Létající jádro dávného stroje. Prstencem si počítá, kolikrát obletělo svět.','Jádrový'],
  ['Magnecore','K','E',[60, 64, 92, 82, 60],[36,68],142,50,1,LS.robot,'Kostky drží pohromadě magnetismus. Klíče od domu radši schovej.','Magnetický'],
  ['Titanoid','K','E',[86, 96, 126, 108, 62],0,215,25,1,LS.robot,'Skládá se sám ze sebe. Když mu díl upadne, přiletí si pro něj blesk.','Titánový'],
@@ -340,7 +342,7 @@ const SPD=[
  ['Illusior','L','M',[92,86,94,138,122],0,264,30,0,LS.iluze,'Jednou nechal zmizet celý les. Vrátil ho druhý den a o tři stromy víc. Čí jsou, to se dodnes neví.','Velký iluzionista'],
  ['Voltpup','E','C',[50,62,46,48,66],[20,246],66,130,1,LS.rohov,'Štěně, které se nabilo o koberec a už nepřestalo. Boxuje se vším, co se hýbe, a pak se tomu omluví olíznutím.','Jiskřivý'],
  ['Sparkblitz','E','C',[78,104,72,66,96],[42,247],182,55,1,LS.rohov,'Rukavice si nesundává ani na oběd. Polévku proto jí celkem dlouho a kousek od stolu.','Boxerský'],
- ['Voltastrike','E','C',[108,144,104,86,92],0,264,30,1,LS.rohov,'Má čtyři ruce a cvičí je všechny, každý den. Na nohy se ho radši neptej.','Čtyřruký'],
+ ['Voltastrike','E','C',[108,144,104,86,92],[55,267],264,30,1,LS.rohov,'Má čtyři ruce a cvičí je všechny, každý den. Na nohy se ho radši neptej.','Čtyřruký'],
  ['Capytide','W','N',[102,74,90,96,64],0,190,45,3,LS.capvod,'Teče z ní moře a jí je to jedno. Mandarinku na hlavě neumáčela ještě žádná vlna.','Lázeňský'],
  ['Capyshroom','L','N',[108,96,98,70,50],0,190,45,2,LS.caphoub,'Hřiby na zádech jí rostou samy. Houbaře nechá sbírat, jen si pak chodí na smaženici.','Houbařský'],
  ['Lunapir','S','O',[92,78,76,112,78],0,192,45,2,LS.lunapir,'Za úplňku spolkne měsíc a do rána ho zase vrátí. Prý chutná jako tvaroh, jen víc svítí.','Měsíční'],
@@ -358,7 +360,9 @@ const SPD=[
  ['Pharocrab','W','H',[98,92,110,84,50],0,190,45,1,LS.pharoc,'Maják si nosí na zádech, takže přístav je vždycky tam, kde se rozhodne zaparkovat.','Přístavní'],
  ['Yetiklaus','I','C',[110,114,88,76,56],0,194,45,3,LS.yetik,'Dárky nerozdává, on si pro ně chodí. Čepici prý dostal. Nikdo se radši neptal od koho.','Zasněžený'],
  ['Shroudmare','S','M',[78,80,66,118,100],0,194,45,2,LS.shroud,'Strašidlo, které má svoje vlastní strašidlo. To vzadu mu hlídá záda a zhasíná.','Přízračný'],
- ['Midnice','T','S',[80,84,82,96,98],0,192,45,null,LS.midnic,'O půlnoci se hodí sám sebou a ráno tvrdí, že padla šestka. Nikdo to neviděl, všichni spali.','Půlnoční']];
+ ['Midnice','T','S',[80,84,82,96,98],0,192,45,null,LS.midnic,'O půlnoci se hodí sám sebou a ráno tvrdí, že padla šestka. Nikdo to neviděl, všichni spali.','Půlnoční'],
+ ['Nocturnival','S','T',[104,142,98,136,112],0,270,15,2,LS.nocni,'Půlnoční průvod teď vozí rovnou na ocase. Kdo jde poslední, zhasíná. Zatím se nikdo nevrátil, aby řekl, jaké to bylo.','Půlnoční',2],
+ ['Pentavolt','E','C',[118,162,112,92,108],0,270,15,1,LS.paty,'Narostla mu pátá ruka. Čtyřmi boxuje a v páté drží tréninkový plán. Den nohou v něm chybí.','Pětiruký',2]];
 const SP=SPD.map((d,i)=>({id:i,n:d[0],t:d[2]?[d[1],d[2]]:[d[1]],b:{hp:d[3][0],atk:d[3][1],def:d[3][2],mag:d[3][3],spd:d[3][4]},ev:d[4]||null,xp:d[5],cr:d[6],s:d[7],ls:d[8],d:d[9],k:d[10],lg:d[11]||0}));
 const SPR=SP,SPN=SP.length;
 const ID={};SP.forEach(s=>ID[s.n]=s.id);

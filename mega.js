@@ -82,7 +82,7 @@ let BXF={t:null,z:0,q:''};
 const bezHac=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 /* seznam k zobrazení: m = Milmon, i = jeho skutečné místo v G.box */
 function bxList(){let L=G.box.map((m,i)=>({m,i}));if(BXF.t)L=L.filter(q=>tOf(q.m).includes(BXF.t));if(BXF.z==1)L=L.filter(q=>q.m.sh);if(BXF.z==2)L=L.filter(q=>q.m.sk);if(BXF.z==3){const n={};for(const m of[...G.box,...G.party])n[m.id]=(n[m.id]||0)+1;L=L.filter(q=>n[q.m.id]>1);}if(BXF.q){const w=bezHac(BXF.q);L=L.filter(q=>bezHac(nm(q.m)+" "+SP[q.m.id].n).includes(w));}
- const c=G.bxr||0,jm=(a,b)=>nm(a.m).localeCompare(nm(b.m),"cs"),ty=q=>TL.indexOf(tOf(q.m)[0]),z=(a,b)=>b.m.lv-a.m.lv||a.i-b.i,F=[null,(a,b)=>b.m.lv-a.m.lv||jm(a,b)||a.i-b.i,(a,b)=>ty(a)-ty(b)||z(a,b),(a,b)=>jm(a,b)||z(a,b),(a,b)=>a.m.id-b.m.id||z(a,b)][c];return F?L.sort(F):L;}
+ const c=G.bxr||0,jm=(a,b)=>nm(a.m).localeCompare(nm(b.m),"cs"),ty=q=>TL.indexOf(tOf(q.m)[0]),z=(a,b)=>b.m.lv-a.m.lv||a.i-b.i,F=[null,(a,b)=>b.m.lv-a.m.lv||jm(a,b)||a.i-b.i,(a,b)=>ty(a)-ty(b)||z(a,b),(a,b)=>jm(a,b)||z(a,b),(a,b)=>DEXN[a.m.id]-DEXN[b.m.id]||z(a,b)][c];return F?L.sort(F):L;}
 const bxHl=()=>BXF.q?'„'+BXF.q+'“':['Vše','Třpytiví','Vzhledy','Víckrát'][BXF.z]||'Vše';
 /* kurzor: 0 až 2 jsou tlačítka nahoře, od 3 začínají Milmoni; L a R otáčejí stránky */
 const bxNav=n=>(i,k)=>{if(i<3)return k==0?(n?3+i*2:i):k==2?Math.max(0,i-1):k==3?Math.min(2,i+1):i;const j=i-3,C=x=>3+clamp(x,0,n-1);if(k==1)return j<6?Math.floor(j/2):i-6;if(k==0)return j+6<n?i+6:Math.floor(j/6)<Math.floor((n-1)/6)?C(n-1):i;if(k==2)return pressed.l?C(j-24):j%6?i-1:i;return pressed.r?C(j+24):j%6<5&&j+1<n?i+1:i;};

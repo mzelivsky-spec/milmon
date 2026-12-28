@@ -49,6 +49,10 @@ for s,o in R.items():
 E70=['Capytide','Capyshroom','Lunapir','Pavobloom','Eclipavo','Helianthorn','Nimbasp','Toasterrier','Mantaloon','Crystalibur','Krystruhl','Origrus','Cactorch','Ballerosa','Pharocrab','Yetiklaus','Shroudmare','Midnice']; g=np.load('src/gem70.npz'); M+=[[0]*4 for _ in E70]; r70=-(-(len(M)-240)//10); A2=[np.concatenate([a,np.zeros((max(0,r70*164-a.shape[0]),2360,4),np.uint8)]) for a in A2]
 for i,n_ in enumerate(E70):
     for b in(0,1): o=g[f'{n_}_{b}']; k=248+i; j=k-240; y,x=j//10*164,j%10*236; A2[b][y:y+164,x:x+236]=o; ys,xs=np.where(o[...,3]>127); M[k][2*b:2*b+2]=[int(xs.max()-xs.min()+1),int(164-ys.min())]
+# čtvrté podoby (7.8, gem78.py): Pandemort → Nocturnival, Voltastrike → Pentavolt
+E78=[('Pandemort','Nocturnival'),('Voltastrike','Pentavolt')]; g=np.load('src/gem78.npz'); M+=[[0]*4 for _ in E78]; r78=-(-(len(M)-240)//10); A2=[np.concatenate([a,np.zeros((max(0,r78*164-a.shape[0]),2360,4),np.uint8)]) for a in A2]
+for i,(z_,_n) in enumerate(E78):
+    for b in(0,1): o=g[f'{z_}_{b}']; k=266+i; j=k-240; y,x=j//10*164,j%10*236; A2[b][y:y+164,x:x+236]=o; ys,xs=np.where(o[...,3]>127); M[k][2*b:2*b+2]=[int(xs.max()-xs.min()+1),int(164-ys.min())]
 import stred
 MOF=stred.tabulka(At,240)+stred.tabulka(A2,len(M)-240)   # o kolik je tělo mimo střed obrázku (předek, záda), podle toho se staví na bojiště
 assert T.count(M0)==1; open(D+'/meta.js','w').write(T.replace(M0,json.dumps(M,separators=(',',':')))+'\nconst MOF='+json.dumps(MOF,separators=(',',':'))+';\n')

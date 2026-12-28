@@ -193,4 +193,6 @@ const FACT=[
 'Žárovku mění jednou za deset let. Pokaždé u toho spadne ze žebříku.',
 'Mrkev si dal na nos sám. Prý aby nevypadal tak přísně. Nepomohlo.',
 'Spí se zhasnutým světlem. To jeho strašidlo potřebuje lampičku.',
-'Sedmičku na něm nikdo nenašel, ale tvrdí, že tam je. Vespod.'];
+'Sedmičku na něm nikdo nenašel, ale tvrdí, že tam je. Vespod.',
+'Podávat mu ruku se nedoporučuje. Zkusil to jeden holič a odešel sám ostříhaný.',
+'Rukavice kupuje po párech, takže doma leží jedna navíc. Čeká, kdyby něco.'];
