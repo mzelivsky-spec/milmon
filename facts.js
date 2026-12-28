@@ -217,4 +217,6 @@ const FACT=[
 'Na letní čas nadává nejvíc ze všech. Dvakrát do roka ho z toho bolí celý ciferník.',
 'Dalekohled ji nemá rád. Kdo se do něj podívá zblízka, vidí jen její oko.',
 'Kašlat na jejím koncertě se nevyplácí. Šustit bonbonem taky ne.',
-'Na Velikonoční pondělí chodí na pomlázku ona. Všichni sousedé jsou ten den náhodou na chatě.'];
+'Na Velikonoční pondělí chodí na pomlázku ona. Všichni sousedé jsou ten den náhodou na chatě.',
+'Chleba krájí na jeden tah. I s prkýnkem, stolem a kouskem podlahy.',
+'Ruku mu nikdo nepodává. Kdo to jednou zkusil, píše od té doby levou.'];

@@ -5,6 +5,10 @@ const EFF={F:{L:2,I:2,W:.5,G:.5,F:.5,D:.5,K:2,B:2},W:{F:2,G:2,W:.5,L:.5,D:.5},L:
 const SEASONS=[{n:'JARO',c:'#f48fb1',b:'LHAB',d:'Vše kvete. Sílí List, Světlo, Vítr a Hmyz.'},{n:'LÉTO',c:'#f5b301',b:'FEC',d:'Slunce pálí. Sílí Oheň, Blesk a Boj.'},{n:'PODZIM',c:'#e07a28',b:'GSNP',d:'Padá listí. Sílí Země, Stín, Zvěř a Jed.'},{n:'ZIMA',c:'#6fc3ee',b:'IWOK',d:'Voda zamrzla, dá se po ní chodit! Sílí Led, Voda, Ocel a Kosmos.'}];
 // n,typ,síla,přesnost,PP,k(p/s/x),efekt
 const MV={
+ krsavle:['Křišťálové šavle','G',90,95,10,'p',{crit:1}],
+ lomsvet:['Lom světla','H',130,90,5,'s',{god:2}],
+ lavpesti:['Lávové pěsti','F',90,95,10,'p',{st:'brn',ch:.25}],
+ srdhory:['Srdce hory','G',130,90,5,'p',{god:2}],
  rafsek:['Ručičkový sek','K',90,95,10,'p',{crit:1}],
  dvanuder:['Dvanáctý úder','K',130,90,5,'s',{god:2}],
  kometvl:['Kometí vlečka','O',90,95,10,'s',{st:'brn',ch:.25}],
@@ -113,6 +117,7 @@ LS.knihoz=LS.book+' 55sezrkap 55konpri';LS.drama=LS.mask+' 55smichpl 55derniera'
 for(const k in LS)LS[k]=LS[k].split(' ').map(q=>{const m=q.match(/^(\d*)(\w+)$/);return[+m[1]||1,m[2]];});
 LS.c80_0=LF.concat([[55,'lavkrid'],[55,'remdih']]);LS.c80_1=LW.concat([[55,'muslpest'],[55,'zlomvlna']]);LS.c80_2=LL.concat([[55,'trndrap'],[55,'korles']]);LS.c80_3=LS.iluze.concat([[55,'ctyresa'],[55,'ctyrpotl']]);LS.c80_4=LS.shish.concat([[55,'zlathad'],[55,'pestdym']]);LS.c80_5=LS.moth.concat([[55,'srpcep'],[55,'nococi']]);
 LS.c81_0=LS.clock.concat([[55,'rafsek'],[55,'dvanuder']]);LS.c81_1=LS.cosmo.concat([[70,'kometvl'],[70,'zhrouhv']]);LS.c81_2=LS.symf.concat([[55,'faltone'],[55,'vykrik']]);LS.c81_3=LS.bunny.concat([[55,'vejsalva'],[55,'velpond']]);
+LS.c82_0=LG.concat([[55,'krsavle'],[55,'lomsvet']]);LS.c82_1=LS.volc.concat([[55,'lavpesti'],[55,'srdhory']]);
 // jméno, typy, [hp,atk,def,mag,spd], evoluce[level,id], xp, chytatelnost, sezóna, learnset, popis, kategorie
 const SPD=[
  ['Sproutlet','L','',[50,48,55,52,45],[16,1],64,90,0,LL,'Klíček v žaludové čepici. Když svítí slunce, lístek na hlavě se mu točí za světlem.','Žaludový'],
@@ -144,7 +149,7 @@ const SPD=[
  ['Tempestrion','E','A',[88,102,84,104,86],0,215,25,1,LE,'Hříva je skutečný bouřkový mrak. Když zařve, na druhé straně hor zahřmí.','Bouřný'],
  ['Pebblit','G','',[54,50,62,46,38],[16,28],64,90,2,LG,'Malý pásovec, který sbírá lesklé kamínky. Ten nejhezčí mu vyrostl na zádech.','Kamínkový'],
  ['Geodillo','G','',[70,72,90,60,48],[36,29],142,50,2,LG,'Hřbet mu obrostl ametysty. Podle jejich zvonění poznáš, jakou má náladu.','Geodový'],
- ['Amethyrax','G','H',[108,98,128,84,40],0,215,25,2,LG,'V jeho krunýři se otevřela geoda stará milion let. V noci tiše svítí.','Krystalový'],
+ ['Amethyrax','G','H',[108,98,128,84,40],[55,290],215,25,2,LG,'V jeho krunýři se otevřela geoda stará milion let. V noci tiše svítí.','Krystalový'],
  ['Lunik','I','',[50,44,50,60,52],[16,31],64,90,3,LO,'Soví mládě s měsícem na čele. Usíná, až když vyjde slunce.','Měsíčkový'],
  ['Nightalon','I','S',[64,66,62,80,76],[36,32],142,50,3,LO,'Letí bez jediného zvuku. Pod křídly mu padá první sníh.','Půlnoční'],
  ['Selenarch','I','S',[86,84,82,114,96],0,215,25,3,LO,'Vládkyně zimní noci. V peří nosí celou hvězdnou oblohu.','Úplňkový'],
@@ -238,7 +243,7 @@ const SPD=[
  ['Grimoirex','M','S',[88,72,88,138,96],[55,268],240,45,2,LS.book,'Kdo ho otevře, toho si přečte on. Poslední kapitola je pokaždé jiná.','Kouzelný'],
  ['Cratlet','F','G',[58,60,66,54,32],[20,122],62,190,1,LS.volc,'Škytá lávou. Nejlepší lék je leknutí, ale pak vybuchne.','Kráterový'],
  ['Calderon','F','G',[82,84,96,72,40],[38,123],146,90,1,LS.volc,'Na rameni mu roste jediná kytka na světě, která má ráda sopky. Zalévá ji slzami dojetí.','Sopečný'],
- ['Magmatitan','F','G',[114,122,124,98,46],0,240,45,1,LS.volc,'Když se protáhne, mapy se musí překreslit. Omlouvá se za to každé pondělí.','Titánský'],
+ ['Magmatitan','F','G',[114,122,124,98,46],[55,291],240,45,1,LS.volc,'Když se protáhne, mapy se musí překreslit. Omlouvá se za to každé pondělí.','Titánský'],
  ['Toastik','K','F',[50,58,66,54,52],[26,125],64,180,null,LS.toast,'Ráno je k nezastavení, večer jen drobí. Kabel si nosí s sebou, zásuvku taky hledá.','Toustový'],
  ['Toastron','K','F',[84,112,112,92,84],0,234,55,null,LS.toast,'Hrdina snídaní. Zachraňuje chléb před tvrdnutím a svět před hladem.','Topinkový'],
  ['Gramolin','N','A',[56,44,50,68,54],[25,127],62,180,0,LS.gram,'Umí jedinou písničku, ale zato pozpátku. Za bobuli i popředu.','Gramofonový'],
@@ -404,7 +409,9 @@ const SPD=[
  ['Orlochron','K','H',[102,112,142,138,98],0,280,15,3,LS.c81_0,'Král všech orlojů. Každou celou se mu klaní i budíky. Čtyřma rukama stíhá všechno, kromě oběda.','Korunní',2],
  ['Hypernova','O','H',[112,96,106,162,116],0,280,15,3,LS.c81_1,'Šest křídel, šest galaxií. Když jimi zamává, astronomové si musí koupit nové mapy.','Hvězdorodý',2],
  ['Requiel','S','A',[108,88,98,168,130],0,280,15,0,LS.c81_2,'Zpívala tak krásně, že jí to nikdo nevěřil. Teď už křičí. V první řadě zůstává vždycky volno.','Kvílivý',2],
- ['Ostaregina','N','H',[118,132,112,112,118],0,280,15,0,LS.c81_3,'Vejce konečně puklo. Co v něm bylo, neprozradila, jen si z něj nechala křídla.','Koledový',2]];
+ ['Ostaregina','N','H',[118,132,112,112,118],0,280,15,0,LS.c81_3,'Vejce konečně puklo. Co v něm bylo, neprozradila, jen si z něj nechala křídla.','Koledový',2],
+ ['Iridorax','G','H',[112,142,148,112,78],0,280,15,2,LS.c82_0,'Konečně se postavil a zjistil, že má místo rukou šavle. Drbání na zádech od té doby radši vynechává.','Čepelový',2],
+ ['Pyroclastor','F','G',[126,158,132,112,64],0,280,15,1,LS.c82_1,'Poprvé v životě se pořádně narovnal. Ruplo mu v zádech tak, že to v rádiu hlásili jako zemětřesení.','Vzpřímený',2]];
 const SP=SPD.map((d,i)=>({id:i,n:d[0],t:d[2]?[d[1],d[2]]:[d[1]],b:{hp:d[3][0],atk:d[3][1],def:d[3][2],mag:d[3][3],spd:d[3][4]},ev:d[4]||null,xp:d[5],cr:d[6],s:d[7],ls:d[8],d:d[9],k:d[10],lg:d[11]||0}));
 const SPR=SP,SPN=SP.length;
 const ID={};SP.forEach(s=>ID[s.n]=s.id);
