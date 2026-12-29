@@ -6,6 +6,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
+- **Pohled 3D při chození (8.3):** při chození venku jde přepnout mezi 2D a 3D (tlačítko 3D nahoře na konzoli nebo Nastavení → Pohled při chození). Kamera se skloní, domy mají boky, stromy a tráva stojí a všechno vrhá stín. Místnosti, jeskyně a souboje zůstávají ve 2D. Kód je v `pohled.js`.
 - **Poslední dvě čtvrté podoby (8.2):** Amethyrax se od levelu 55 vyvine v Iridoraxe, který má místo rukou krystalové šavle, a Magmatitan v Pyroclastora s pěstmi z lávy. K tomu čtyři nové útoky, živé efekty, třpytivé barvy a dva filmy: Hodina fyziky a Ranní rozcvička. Celkem je teď 292 druhů.
 - **Čtyři nové čtvrté podoby a dotažené linky (8.1):** Aethechron se od levelu 55 vyvine v Orlochrona, Symphoniel v Requiel, Ostarares v Ostareginu a Astronova od levelu 70 v Hypernovu. K tomu osm nových útoků, živé efekty, třpytivé barvy a čtyři filmy: Změna času, Příliš blízko, Poslední árie a Co bylo ve vejci. Sylvamil má nové tělo a stojí na čtyřech nohách. Přes osmdesát Milmonů dostalo souvislou tmavou linku kolem těla, takže se neztrácejí v pozadí. Celkem je teď 290 druhů.
 - **Dalších šest čtvrtých podob (8.0):** Volcanomil se od levelu 55 vyvine v Cataclysmila, Tsunamil v Maelstromila, Thornamil v Sylvamila, Illusior ve Phantasmagora, Shishultan v Shishanshaha a Mothessa v Lunathessu. K tomu dvanáct nových útoků, živé efekty, třpytivé barvy a šest filmů: Demolice, Slyšíš moře?, Letos zdobí strom, Kouzlo bez návodu, Tři přání a Zhasni, prosím. Celkem je teď 286 druhů.

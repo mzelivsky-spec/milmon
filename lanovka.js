@@ -14,7 +14,7 @@ const LAL=[[282,268],[182,150],[70,34],[-60,-70]];
  for(const o of[0,.5]){const u=(tick*.00075+o)%1;L.push({y:u<.2?(LAY+1)*T-9:9e5+1,d:()=>gon(u,o)});}
  L.push({y:9e5,d:()=>{g.strokeStyle='rgba(34,36,48,.85)';g.lineWidth=1;g.beginPath();LAL.forEach((p,i)=>i?g.lineTo(p[0]-cx,p[1]-cy):g.moveTo(p[0]-cx,p[1]-cy));g.stroke();}});};}
 /* v noci svítí stanice i kabinky */
-{const f=nebeTop;nebeTop=function(cx,cy){f(cx,cy);if(G.map!='w2'||noc()<.3)return;const X=LAX*T+14-cx,Y=(LAY+1)*T-20-cy;if(X<-60||Y<-60||X>540||Y>VE+60)return;g.save();g.globalCompositeOperation='lighter';glow(X,Y,40,'255,190,100',.5*noc());g.restore();};}
+{const f=nebeTop;nebeTop=function(cx,cy){f(cx,cy);if(G.map!='w2'||noc()<.3)return;const X=LAX*T+14-cx,Y=(LAY+1)*T-20-cy;if(PO.A?!poVid(X,Y):X<-60||Y<-60||X>540||Y>VE+60)return;g.save();g.globalCompositeOperation='lighter';na3(X,(LAY+1)*T-cy,()=>glow(X,Y,40,'255,190,100',.5*noc()));g.restore();};}
 {const f=doorGo;doorGo=async function(k){return k=='lanovka'?lanNahoru():f(k);};}
 /* ---------- jízda z vlastního pohledu ---------- */
 const LAW=[132,102,350,216];

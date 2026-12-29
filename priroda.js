@@ -22,7 +22,7 @@ function trava(x,y,X,Y,hyb){const y0=trDruh(G.map,x,y)*TRB,sx=(x&1)*28,sy=y0+(y&
  if(hyb){g.save();g.beginPath();g.rect(X,Y+2,28,24);g.clip();R_(0,sy,56,28,X+hyb-sx,Y+1);g.restore();}
  if(cell(x,y+1)!='g')R_(TRX+sx,y0,28,TRV.vd,X,Y+28-TRV.vd+3);if(cell(x,y-1)!='g')R_(TRB+sx,y0,28,TRV.vr,X+k,Y-9);}
 /* stébla přes nohy: horní řada stébel stojí před postavou */
-const ovl69=ovl;ovl=function(X,Y){if(!W()||!IMG.trava)return ovl69(X,Y);const c=cam(),x=Math.round((X+c.cx)/T),y=Math.round((Y+c.cy)/T);if(cell(x,y)!='g')return;const y0=trDruh(G.map,x,y)*TRB,sx=(x&1)*28,sy=y0+(y&1)*28,I=IMG.trava,a=Math.round(X),b=Math.round(Y);g.drawImage(I,TRB+sx,y0,28,TRV.vr,a,b+11,28,TRV.vr);g.drawImage(I,sx,sy+21,28,7,a,b+21,28,7);};
+const ovl69=ovl;ovl=function(X,Y){if(!W()||!IMG.trava)return ovl69(X,Y);const c=PO.A?PO:cam(),x=Math.round((X+c.cx)/T),y=Math.round((Y+c.cy)/T);if(cell(x,y)!='g')return;const y0=trDruh(G.map,x,y)*TRB,sx=(x&1)*28,sy=y0+(y&1)*28,I=IMG.trava,a=Math.round(X),b=Math.round(Y);g.drawImage(I,TRB+sx,y0,28,TRV.vr,a,b+11,28,TRV.vr);g.drawImage(I,sx,sy+21,28,7,a,b+21,28,7);};
 /* ---------- kreslení ---------- */
 function prKres(n,x,y,s){const a=PRI[n];if(s!=null&&KRA()&&!ECO()){const v=wxNow()==1?.03:.015,k=(Math.sin(tick*.022+s*.9)+.5*Math.sin(tick*.047+s*2.3))*v;g.save();g.translate(RP(x),RP(y));g.transform(1,0,k,1,0,0);g.drawImage(IMG.priroda,a[0],a[1],a[2],a[3],-(a[2]>>1),-a[3],a[2],a[3]);g.restore();}else g.drawImage(IMG.priroda,a[0],a[1],a[2],a[3],RP(x-(a[2]>>1)),RP(y-a[3]),a[2],a[3]);prZiv(n,x,y,a);}
 /* drobný život: žhavé praskliny pulzují, z průduchu jde pára, krystal se leskne */

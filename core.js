@@ -1,5 +1,5 @@
 'use strict';
-let WORLD=WORLDS.world;const VW=480,T=28,Z=3;/* EX = výška navíc na mobilu drženém na výšku, VE = výška celého obrazu, OY = jeho vršek, když se kreslí nabídky */let EX=0,VE=320,OY=0,BZ=1,FSC=0,LBX=0;
+let WORLD=WORLDS.world;let VW=480;const T=28,Z=3;/* EX = výška navíc na mobilu drženém na výšku, VE = výška celého obrazu, OY = jeho vršek, když se kreslí nabídky */let EX=0,VE=320,OY=0,BZ=1,FSC=0,LBX=0;
 const cv0=document.getElementById('c');let g=cv0.getContext('2d',{alpha:false});
 /* kreslí se rovnou ve vyšším rozlišení (KS bodů na jeden herní bod), aby bylo písmo i figurky ostré */
 let KS=3;function setRes(k){KS=k;cv0.width=VW*k;cv0.height=VE*k;g.setTransform(k,0,0,k,0,0);g.imageSmoothingEnabled=false;if(typeof WKC!='undefined')WKC.clear();}

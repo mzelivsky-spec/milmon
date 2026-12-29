@@ -10,7 +10,7 @@ const BLSV=[[10,63],[26,60],[42,52],[58,40],[70,27],[86,34],[104,33],[122,28],[1
   const S=BLSV;for(let i=0;i<S.length;i++)if(((tick>>4)+i)%3==0)glow(l+S[i][0],Y-b[3]+S[i][1],7+(noc()>.3?5:0),['255,240,170','255,190,120','170,255,220'][i%3],.62);
   if(tick%120<14)glint(l+30+(tick>>7)%4*44,Y-24);}});};}
 /* žárovky v noci svítí i přes tmu */
-{const f=nebeTop;nebeTop=function(cx,cy){f(cx,cy);const k=noc();if(G.map!='w1'||k<.3)return;const b=ZAZ.sal,l=BLX*T-17-cx-b[2]/2,t=9*T-1-cy-b[3];if(l>500||l<-260||t>VE||t<-220)return;g.save();g.globalCompositeOperation='lighter';BLSV.forEach((q,i)=>{const on=((tick>>4)+i)%3!=1,X=l+q[0],Y=t+q[1];if(on){glow(X,Y,13,['255,220,130','255,160,90','130,240,200'][i%3],.62*k);r(X-1,Y-1,2,2,'#fff4c8');}});glow(l+143,t+158,54,'255,190,110',.5*k);g.restore();};}
+{const f=nebeTop;nebeTop=function(cx,cy){f(cx,cy);const k=noc();if(G.map!='w1'||k<.3)return;const b=ZAZ.sal,l=BLX*T-17-cx-b[2]/2,t=9*T-1-cy-b[3];if(l>(PO.A?840:500)||l<-260||t>(PO.A?820:VE)||t<-220)return;g.save();g.globalCompositeOperation='lighter';na3(l+143,9*T-1-cy,()=>{BLSV.forEach((q,i)=>{const on=((tick>>4)+i)%3!=1,X=l+q[0],Y=t+q[1];if(on){glow(X,Y,13,['255,220,130','255,160,90','130,240,200'][i%3],.62*k);r(X-1,Y-1,2,2,'#fff4c8');}});glow(l+143,t+158,54,'255,190,110',.5*k);});g.restore();};}
 {const f=doorGo;doorGo=async function(k){return k=='zrcadla'?blVstup():f(k);};}
 /* ---------- bludiště na dnešní den ---------- */
 const BLN=5,BLM=BLN*2+1,BLR={1:3,3:0,0:2,2:1},BLL={1:2,2:0,0:3,3:1},BLA=[Math.PI/2,-Math.PI/2,Math.PI,0];
