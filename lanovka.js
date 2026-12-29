@@ -75,7 +75,7 @@ function hrKresli(L,cx,cy){const x0=Math.floor(cx/T)-2,x1=Math.ceil((cx+VW)/T)+1
  for(const[x,y]of HRT)if(x>=x0&&x<=x1&&y>=y0&&y<=y1)L.push({y:(y+2)*T-6,x:x*T+28,d:()=>prKres('smrksnih',x*T+28-cx,(y+2)*T-2-cy,x*3+y)});
  for(const[n,x,y,w]of HRV)L.push({y:(y+1)*T-6,x:(x+w/2)*T,d:()=>{const a=(x+w/2)*T-cx,b=(y+1)*T-3-cy;g.fillStyle='rgba(70,96,140,.22)';g.beginPath();g.ellipse(Math.round(a+1),Math.round(b-1),w*T*.42,5,0,0,7);g.fill();hrKus(n,a,b,x*3+y);}});
  zNoc(L,[[18.5*T-cx,8.2*T-cy,90,'255,150,60',.55],[14.5*T-cx,21*T-cy,60,'255,210,120',.5],[11.5*T-cx,16*T-cy,36,'110,190,255',.4],[9.5*T-cx,18*T-cy,36,'110,190,255',.4],[27.5*T-cx,11*T-cy,36,'110,190,255',.4]]);
- L.push({y:22*T-8,d:()=>zK('l_hor',14*T+14-24-cx,22*T-1-cy)});
+ L.push({y:22*T-8,x:14*T-10,xs:[322,446],zv:104,d:()=>zK('l_hor',14*T+14-24-cx,22*T-1-cy)});
  L.push({y:9e5,d:()=>{for(let i=0;i<60;i++){const x=((HB(i*1.7)*560-tick*(.5+i%3*.3)-cx*(.6+i%3*.2))%560+560)%560-30,y=((HB(i*3.1)*VE+tick*(.6+i%4*.25)-cy*(.6+i%3*.2))%(VE+20)+VE+20)%(VE+20)-10;r(x,y,i%4?2:3,i%4?2:3,i%5?'#ffffff':'#d4e6f8');}}});}
 {const f=mestaKresli;mestaKresli=function(L,cx,cy){f(L,cx,cy);if(G.map=='hreben')hrKresli(L,cx,cy);};}
 {const f=tryMove;tryMove=function(d){if(G.map=='hreben'&&d==1&&cell(G.x,G.y-1)=='D'){if(!lock){lock=true;run(lanDolu);}return;}return f(d);};}

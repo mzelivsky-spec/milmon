@@ -79,7 +79,7 @@ haAct=async function(x,y){const m=G.map,q=HA[m];if(!q)return false;if(q.sign2&&h
 function telKresli(L,cx,cy,m,p){const z=TEL[m],dn=haDone(m);z.forEach(([a,b,c,d,k])=>{for(const[x,y]of[[a,b],[c,d]]){const X=x*28+14-cx,Y=y*28+27-cy;if(X<-40||X>VW+40||Y<-20||Y>VE+60)continue;const on=(tick+x*31+y*17)%150>18||G.x==x&&G.y==y;ark(p+k+(on?'b':'a'),X,Y);if(on){glow(X,Y-12,22+Math.sin(tick*.06+x)*3,TELC[k],.30);if((tick+x*9+y*5)%26==0)part({x:X-9+R()*18,y:Y-10,vy:-.8,l:30,c:['#ffe890','#a8d4ff','#a8f0b8','#ffb0a8','#dcb0ff','#ffcc98'][k],star:p=='tel'?1:0,s:p=='tel'?4:2});}}});}
 haDraw=function(L,cx,cy){const m=G.map,q=HA[m];if(!q)return;const h=haS(),dn=haDone(m);
  for(const[k,x,y]of ARD[m]||[]){const X=x-cx,Y=y-cy;if(X>-60&&X<VW+60&&Y>-10&&Y<VE+90)L.push({y:y-3,d:()=>ark(k,X,Y)});}
- for(const p of ROOMS[m].pred||[])L.push({y:p[4],d:()=>g.drawImage(IMG[m],p[0],p[1],p[2],p[3],p[0]-cx,p[1]-cy,p[2],p[3])});
+ (ROOMS[m].pred||[]).forEach((p,i)=>L.push({pr:i,y:p[4],d:()=>g.drawImage(IMG[m],p[0],p[1],p[2],p[3],p[0]-cx,p[1]-cy,p[2],p[3])}));
  if(m=='gym'){q.pl.forEach(p=>{const X=p[0]*28+28-cx,Y=p[1]*28+28-cy,on=dn||p[2]<h.p,na=HAN.na==p[2]?1:0;ark('pec'+p[2]+(on?'b':'a'),X,Y+24+na);if(on){glow(X,Y,34+Math.sin(tick*.07+p[2])*4,['255,150,200','255,220,90','255,160,80','150,220,255'][p[2]],.42);if((tick+p[2]*9)%22==0)part({x:X-20+R()*40,y:Y,vy:-.7,l:36,c:HAC[p[2]][0],star:1,s:4});}});
   [[98,124],[406,124],[98,280],[406,280]].forEach(([x,y],i)=>{const on=dn||i<h.p;L.push({y:y-2,d:()=>{ark('socha'+i+(on?'b':''),x-cx,y-cy);if(on)glow(x-cx,y-cy-36,30+Math.sin(tick*.05+i)*3,['255,150,200','255,220,90','255,160,80','150,220,255'][i],.34);}});});
   const Y=q.bar*28+30-cy,X=252-cx,a=dn?0:HAN.bar!=null&&h.p>=4?HAN.bar:h.p>=4?0:1;ark('hraz0',X,Y);
