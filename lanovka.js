@@ -50,7 +50,7 @@ const LAKO=()=>[ID.Nordlit,ID.Glacub,ID.Flurriball,ID.Fogling,ID.Lunik,ID.Foldey
 function laDnes(){const rn=rngOf('lan'+dayKey()),L=LAKO(),o=[];while(o.length<3)o.push(L.splice(Math.floor(rn()*L.length),1)[0]);return o;}
 async function laJed(nah){const pm=mode,ps=SCR,um=ui.msg,d=laD(),hl=nah&&d.d!=dayKey(),ko=hl?laDnes():[];ui.msg=null;await fadeTo(1,320);
  const S=LA={u:nah?0:1,s:0,sm:nah?1:-1,st:[260,900,1540,2180],sn:nah?3:-3,pr:null,vid1:null,ok:0,txt:'',nap:hl?'Koukej z okna. Zahlédneš někoho? A!':'B: rychleji',v:1},ot=[.17,.45,.72];let cek=0,vz=0,t0=0;
- mode='show';parts=[];SCR=()=>pixl(()=>laKresli(S));AU.sfx('shake');fadeTo(0,420);
+ mode='show';parts=[];SCR=()=>pixl(()=>laKresli(S));if(G.mus)AU.play('lanovka');AU.sfx('shake');fadeTo(0,420);
  await anim(17000,t=>{const dt=t-t0;t0=t;S.u=nah?eInOut(t):1-eInOut(t);S.s+=dt*2600*(t<.06?t/.06:t>.95?Math.max(.1,(1-t)/.05):1);if(t>.3&&t<.46)S.pr=(t-.3)/.16;else S.pr=null;S.sn=nah?2:-3;if(cek>0)cek--;
   const i=ot.findIndex(a=>t>=a&&t<a+.115);if(hl&&i>=0){if(!S.vid1||S.vid1.i!=i){S.vid1={i,id:ko[i],a:0,x:170+HB(i*7+zlDen())*130,sh:0};AU.sfx('grass');}const q=(t-ot[i])/.115;S.vid1.a=Math.min(1,Math.sin(q*Math.PI)*1.5);S.vid1.x-=.32*S.sm;if(vz===i+1)S.vid1.a=Math.max(S.vid1.a,.9);}else S.vid1=null;
   if(pressed.a&&!cek&&hl){cek=30;if(S.vid1&&S.vid1.a>.3&&vz!==i+1){const nv=!vz;vz=i+1;d.id=S.vid1.id;d.d=dayKey();d.h=0;AU.sfx('see');AU.cry(d.id);S.txt=(nv?'Zahlédl jsi: ':'A teď: ')+SP[d.id].n+'!';S.ok=90;S.nap='';for(let k=0;k<10;k++)part({x:S.vid1.x+R()*40-20,y:OY+180+R()*20,vy:-1-R(),vx:R()*2-1,l:30,c:'#fff0a0',star:1,s:4});}else{AU.sfx('bump');}}

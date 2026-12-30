@@ -48,7 +48,7 @@ async function barDuel(){const top=Math.max(...G.party.map(m=>m.lv));if(!await y
  if(w=='win'){N1('bard');if(G.f.bad!=dayKey()){G.f.bad=dayKey();await rew([['kolac',1],['srdceb',1]],'Barča ti podává: ');}}else await say(`Umyl jsi čtrnáct talířů. ${KZ()} fandil z gauče.`);save();}
 async function barca(){if(!G.f.bar){G.f.bar=1;
   for(const t of TK2(['Ahoj, Milane! Přišla jsem na kafe. Zůstala jsem jako rozhodčí.','Ty a DomiDick jste desáté koleno. Já jsem ta, co vás obě kolena udrží na židli.'],[`Ahoj, Milane! ${KZ()} říkal, že přijdeš na skok. Kufr vidím, skok ne.`,'Kdykoliv jste vy dva spolu, něco hoří. Tak tu radši sedím. S kbelíkem.']))await say(BA(t));
-  await say(CS(TK2('Zmude, já ji mám rád, ale ona má vždycky pravdu! To je nefér výhoda!','Já to říkal první! Teda ona. Teda oba. Teda ona.')));await say(BA('Přesně tak. Když se vy dva nebudete moct dohodnout, přijď za mnou.'));await rew([['kolac',2],['srdceb',1]],'Barča ti podává: ');save();return;}
+  await say(CS(TK2('No jo, já ji mám rád, ale ona má vždycky pravdu! To je nefér výhoda!','Já to říkal první! Teda ona. Teda oba. Teda ona.')));await say(BA('Přesně tak. Když se vy dva nebudete moct dohodnout, přijď za mnou.'));await rew([['kolac',2],['srdceb',1]],'Barča ti podává: ');save();return;}
  show(BA(VR('Tak co zase provedli?','Poslouchám. Čaj mám, čas mám.','Kdo začal? …To byla řečnická otázka.')));const c=await choose(['Pokecat','Rozsoudit spor','Souboj','Zpět'],{x:282,y:110,w:190});ui.msg=null;if(c==0)return say(BA(BCH()));if(c==1)return spor();if(c==2)return barDuel();}
 NPC.push({id:'barca',map:'home',x:3,y:4,ch:CHB,dir:0,when:()=>G.party.length>0&&barOn(),talk:()=>barca()});
 /* výlety: k oběma bratrancům na pláž a na ostrov */
@@ -69,7 +69,7 @@ VEC.t.push('Kdybych měl minci za každé tvoje „příště zvu já“, koupí
 VEC.k.push('Tvoje peněženka a můj žaludek. To je dokonalá fúze.','Příště zvu já! Neříkám kdy. Jen ať máš radost.','Říkám všem, že mám bohatého bratránka. A oni se ptají, jestli u stolu nezbylo místo.');
 async function jidlo(){const C=CS,ja=myDog()=='t'||CZ()!='Milan';if(G.f.jid==dayKey()){await say(C(ja?'Dneska už jsme jedli. Moje peněženka je na rehabilitaci.':'Dneska už jsme jedli. Ale zítra mám čas! Jen tak mezi řečí.'));return;}
  const pm=mode,ps=SCR,top=Math.max(...G.party.map(m=>m.lv)),n=100*Math.round(clamp(top*16,300,1500)/100);let q=0;await say(C(ja?VR('Jdeme na jídlo? Dobře. Ať hádám, kdo platí.','Máš hlad? Zvláštní. Ty máš hlad vždycky, když mám u sebe peněženku.'):VR('Hele, bratránku… není ti taky smutno po jídle?','Taya říká, že bys nás měl pozvat. Já bych si to nedovolil.')));
- await fadeTo(1,350);await nactiSc('s_jid','s_stul');mode='show';ui.msg=null;SCR=()=>kresJidlo(q);AU.play('center');await fadeTo(0,350);
+ await fadeTo(1,350);await nactiSc('s_jid','s_stul');mode='show';ui.msg=null;SCR=()=>kresJidlo(q);AU.play('perlov');await fadeTo(0,350);
  show('Co si dáte?');const c=await choose(['Suši','Něco velkého','To nejdražší'],{x:292,y:130,w:180,cancel:false});ui.msg=null;
  await say(C((ja?['Suši. Dobrá volba. Peněženka jen lehce zaplakala.','Něco velkého. Jako třeba tvůj dluh?','To nejdražší?! Kimi, hlídej mi ledvinku!']:['Suši! To jsem chtěl říct. Teda řekl jsem to. Nahlas. Třikrát.','Něco velkého! Vidíš, proto tě máme rádi. Mimo jiné.','To nejdražší! Já si dám totéž. A Taya taky. A ten vedlejší stůl taky.'])[c]));
  if(barOn())await say(BA(VR('Já si dám totéž. A dezert.','Nejdřív jíst. Potom vtipy o penězích.','Číšníku, prosím. Pro ty dva dětské židličky.')));

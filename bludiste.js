@@ -65,7 +65,7 @@ async function blVstup(){const d=blD();if(!G.party.some(m=>m.hp>0)){await say('P
  await blHra();}
 async function blHra(){const pm=mode,ps=SCR,um=ui.msg,d=blD(),MP=blMapa(dayKey());ui.msg=null;await fadeTo(1,300);if(!BLT)BLT=blPrip();if(BLT.ml!=(G.look||0)){BLT.me=blPost(G.look||0);BLT.ml=G.look||0;}
  const mi=blMilmon(),S=BLU={MP,d,x:1,y:BLM-2,s:MP.sd,ax:1.5,ay:BLM-1.5,an:BLA[MP.sd],mv:null,ak:null,ko:0,mi,mm:blMon(mi.id,mi.sh),P:null,vid:0,vd:0,mp:1,dt:1,ms:[],nk:0,ba:{}};
- const J=()=>{blD();blKresli(S);};mode='show';parts=[];fol=null;SCR=()=>G.map=='w1'?J():drawWorld();AU.play('cave');fadeTo(0,360);blNav(S);
+ const J=()=>{blD();blKresli(S);};mode='show';parts=[];fol=null;SCR=()=>G.map=='w1'?J():drawWorld();AU.play('bludiste');fadeTo(0,360);blNav(S);
  if(!G.f.blu2){G.f.blu2=1;await say('Nahoru jdeš dopředu, doleva a doprava se otáčíš, dolů couváš. A je na prohlížení, SELECT schová mapku.');ui.msg=null;}
  let v='';while(!S.ko){if(S.ak){const f=S.ak;S.ak=null;v=await f();ui.msg=null;if(v=='lose'){BLU=null;mode='world';SCR=ps;return;}S.dt=1;}else await anim(30,()=>{});}
  await fadeTo(1,320);BLU=null;mode=pm;SCR=ps;ui.msg=um;parts=[];G.dir=0;mapMusic();await fadeTo(0,320);save();if(S.po)await S.po();}
@@ -98,7 +98,7 @@ function blKrok(S){const d=S.d,x=S.x,y=S.y;blNav(S);if((S.st=(S.st||0)+1)%2)AU.s
  if(!d.k&&S.MP.kl[0]==x&&S.MP.kl[1]==y){d.k=1;AU.sfx('caught');S.ak=async()=>{await say('Stříbrný klíč! Někde tu musí stát truhla, do které pasuje.');};return;}
  if(!d.m&&S.MP.mi[0]==x&&S.MP.mi[1]==y){S.ak=()=>blSouboj(S);return;}
  const q=S.MP.de.find(q=>q[1]==x&&q[2]==y);if(q&&!S.ba['v'+q[0]]){S.ba['v'+q[0]]=0;if(S['b_'+q[0]])return;S['b_'+q[0]]=1;if(q[0]=='sasek'){S.ba.sasek=80;AU.sfx('see');S.ak=async()=>{await say('BAF! Z krabičky vyskočil šašek. Vyskočil jsi taky.');};}}}
-async function blSouboj(S){const m=mk(S.mi.id,S.mi.lv);m.iv=m.iv.map(v=>Math.max(v,ri(8,15)));if(S.mi.sh)m.sh=1;m.hp=stats(m).hp;const res=await battle([m],{bg:7,intro:`Vzduch před tebou se zavlnil. ${nm(m)} tu stál celou dobu!`});if(res=='lose')return'lose';AU.play('cave');if(res!='run'){S.d.m=1;N1('blm');S.dt=1;save();await say(res=='caught'?'V zrcadlech je teď o jeden odraz míň. A v týmu o jednoho kamaráda víc.':'Odraz se rozplynul jako pára na skle.');}else await say('Zase zmizel. V zrcadle ho ale pořád uvidíš.');}
+async function blSouboj(S){const m=mk(S.mi.id,S.mi.lv);m.iv=m.iv.map(v=>Math.max(v,ri(8,15)));if(S.mi.sh)m.sh=1;m.hp=stats(m).hp;const res=await battle([m],{bg:7,intro:`Vzduch před tebou se zavlnil. ${nm(m)} tu stál celou dobu!`});if(res=='lose')return'lose';AU.play('bludiste');if(res!='run'){S.d.m=1;N1('blm');S.dt=1;save();await say(res=='caught'?'V zrcadlech je teď o jeden odraz míň. A v týmu o jednoho kamaráda víc.':'Odraz se rozplynul jako pára na skle.');}else await say('Zase zmizel. V zrcadle ho ale pořád uvidíš.');}
 /* A: co mám před sebou */
 async function blAkce(S){const d=S.d,x=S.x+DX[S.s],y=S.y+DY[S.s],t=S.MP.tr;
  if(x==t[0]&&y==t[1]&&!S.MP.M[S.y*BLM+S.x]){if(d.t){await say('Truhla je prázdná. Na dně je zrcátko a v něm ty.');return;}if(!d.k){await say('Truhla se zrcadlem na víku. Je zamčená a klíč nikde.');return;}d.t=1;AU.sfx('open');await wait(300);AU.sfx('caught');await say('Klíč cvakl a truhla se otevřela!');const L=[[['royal',2]],[['star',2]],[['strepm',1]],[['uball',5],['ether',1]],[['listekz',1],['hyper',2]],[['strip',3]],[['v_mag',1],['v_spd',1]]];await rew(L[Math.floor(rngOf('blt'+dayKey())()*L.length)]);save();return;}
