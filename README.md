@@ -6,6 +6,7 @@ Retro pixel RPG pro mobil i počítač: chytání tvorů, evoluce, tahové soubo
 
 ## Novinky ve verzi 4
 
+- **Efekty prostředních podob (8.6):** 54 prostředních podob má slabší živý efekt podle toho, co jsou zač (pár uhlíků, lístků, bublinek). Poslední podoby se nezměnily, základní zůstávají schválně čisté. Tabulka je `ZVS` v `efekty86.js`, kreslí je stejný kód v `zive.js`.
 - **Hudba pro každé místo (8.5):** 35 nových skladeb a delší verze těch dosavadních. Vlastní hudbu mají města, cesty, ostrovy, jeskyně, arény i místnosti, divocí podle kraje, trenéři, Tým Zatmění a legendy. Ve druhém kole hraje jiný nástroj, po souboji hudba naváže tam, kde přestala, v domcích hraje tišeji a venku se v noci zklidní. Skladby a tabulky, co kde hraje, jsou v `hudba.js` (`HUD`, `HUZ`, `HUM`), přehrávač v `audio.js`.
 - **Celá hra ve 3D (8.4):** přepínač 2D / 3D platí i uvnitř. Stěny domů, arén a jeskyní stojí, nábytek taky, schody, terasy a plošiny mají skutečnou výšku. V soubojích kamera pomalu chodí kolem bojiště a při útoku se srovná. Naplocho zůstává zařizování pokoje, zrcadlové bludiště a lanovka mají vlastní pohled. Kód je v `mistnosti3d.js` (výšky a stěny v tabulce `M3D`, souboje `bo3`), výřezy nábytku v `m3kusy.js` a `assets/m3_*.png` dělá `src/dum84.py`.
 - **Pohled 3D při chození (8.3):** při chození venku jde přepnout mezi 2D a 3D (tlačítko 3D nahoře na konzoli nebo Nastavení → Pohled při chození). Kamera se skloní, domy mají boky, stromy a tráva stojí a všechno vrhá stín. Kód je v `pohled.js`.
